@@ -1,0 +1,55 @@
+---
+// Übersicht je Bereich: redaktionelle Seiten als Karten, dazu Vereine (Dorfleben) bzw. Orte (Zu Gast).
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Ort from '../../components/Ort.astro';
+import { getCollection } from 'astro:content';
+import { bereich, foto } from '../../data/site';
+
+export function getStaticPaths() {
+  return ['dorfleben', 'entdecken', 'zu-gast', 'buergerinfo'].map((b) => ({ params: { bereich: b } }));
+}
+const slug = Astro.params.bereich!;
+const b = bereich(slug);
+const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug)).sort((a, c) => a.data.order - c.data.order);
+const vereine = slug === 'dorfleben' ? (await getCollection('vereine')).sort((a, c) => a.data.order - c.data.order) : [];
+const orte = slug === 'zu-gast' ? await getCollection('orte') : [];
+const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
+  .sort((a, c) => (a.data.lage === c.data.lage ? a.data.name.localeCompare(c.data.name) : a.data.lage === 'im Ort' ? -1 : 1));
+---
+<Base title={b.label} description={b.intro} current={slug}>
+  <section class="hero small" style={`background-image:url('${foto(b.bild) ?? ''}')`}>
+    <div class="wrap"><h1>{b.label}</h1><p>{b.intro}</p></div>
+  </section>
+  <div class="wrap section">
+    <div class="grid">
+      {seiten.map((s) => <Card href={`/${slug}/${s.id}/`} title={s.data.title} text={s.data.teaser} bild={s.data.bild} icon={b.icon} status={s.data.status} />)}
+    </div>
+
+    {vereine.length > 0 && (
+      <>
+        <h2>Vereine</h2>
+        <div class="grid">
+          {vereine.map((v) => (
+            <div class="card"><div class="body">
+              <h3>{v.data.name}</h3>
+              {v.data.kurz ? <p>{v.data.kurz}</p> : <p><span class="badge fehlt">Text fehlt</span></p>}
+              {v.data.web && <p><a href={v.data.web}>{v.data.web.replace(/^https?:\/\/(www\.)?/, '')}</a></p>}
+            </div></div>
+          ))}
+        </div>
+      </>
+    )}
+
+    {slug === 'zu-gast' && (
+      <>
+        <h2>Unterkünfte</h2>
+        <div class="grid">{ofTyp('unterkunft').map((o) => <Ort o={o} />)}</div>
+        <h2>Gastronomie</h2>
+        <div class="grid">{ofTyp('gastronomie').map((o) => <Ort o={o} />)}</div>
+        <h2>Ausflüge in der Nähe</h2>
+        <div class="grid">{ofTyp('ausflug').map((o) => <Ort o={o} />)}</div>
+      </>
+    )}
+  </div>
+</Base>

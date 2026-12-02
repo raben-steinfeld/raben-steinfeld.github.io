@@ -1,0 +1,77 @@
+// Inhalte als Dateien, Schema wird beim Build geprüft. Neuer Eintrag = eine Datei + Rebuild.
+// status: 'fehlt' (Platzhalter) · 'entwurf' (aus Altseite, prüfen) · 'fertig'.
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const status = z.enum(['fehlt', 'entwurf', 'fertig']).default('entwurf');
+
+// Meldungen
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// Veranstaltungen (Kalender, ICS-Abo)
+const termine = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/termine' }),
+  schema: z.object({
+    title: z.string(),
+    start: z.coerce.date(),
+    ende: z.coerce.date().optional(),
+    ganztags: z.boolean().default(false),
+    ort: z.string().optional(),
+    veranstalter: z.string().optional(),
+    kurz: z.string().optional(),
+    status,
+  }),
+});
+
+// Redaktionelle Seiten der Bereiche (Schloss, Feuerwehr, Verwaltung …). URL: /<bereich>/<dateiname>/
+const seiten = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/seiten' }),
+  schema: z.object({
+    title: z.string(),
+    bereich: z.enum(['dorfleben', 'entdecken', 'zu-gast', 'buergerinfo']),
+    order: z.number().default(50),
+    teaser: z.string(),
+    bild: z.string().optional(),
+    fakten: z.array(z.string()).default([]),
+    status,
+  }),
+});
+
+// Orte mit Adresse: Unterkünfte, Gastronomie, Gewerbe, Ausflugsziele
+const orte = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/orte' }),
+  schema: z.object({
+    name: z.string(),
+    typ: z.enum(['unterkunft', 'gastronomie', 'gewerbe', 'ausflug']),
+    branche: z.string().optional(),
+    lage: z.enum(['im Ort', 'Umgebung']).default('im Ort'),
+    kurz: z.string().optional(),
+    adresse: z.string().optional(),
+    telefon: z.string().optional(),
+    email: z.string().optional(),
+    web: z.string().optional(),
+    status,
+  }),
+});
+
+const vereine = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/vereine' }),
+  schema: z.object({
+    name: z.string(),
+    kurz: z.string().optional(),
+    kontakt: z.string().optional(),
+    web: z.string().optional(),
+    order: z.number().default(50),
+    status,
+  }),
+});
+
+export const collections = { news, termine, seiten, orte, vereine };

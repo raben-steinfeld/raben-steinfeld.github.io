@@ -1,0 +1,22 @@
+{
+  "name": "Raben Steinfeld",
+  "short_name": "Raben Steinfeld",
+  "description": "Das Dorf am Schweriner See: Termine, Bürgerinfo, Vereine, Sehenswertes.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#24533e",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Termine", "url": "/aktuelles/" },
+    { "name": "Müllplan", "url": "/buergerinfo/muellplan/" },
+    { "name": "Busfahrplan", "url": "/buergerinfo/busfahrplan/" },
+    { "name": "Notrufe", "url": "/buergerinfo/notrufe/" }
+  ]
+}

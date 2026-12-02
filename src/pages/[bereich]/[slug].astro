@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { bereich, foto } from '../../data/site';
+
+export async function getStaticPaths() {
+  const seiten = await getCollection('seiten');
+  return seiten.map((entry) => ({ params: { bereich: entry.data.bereich, slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const b = bereich(entry.data.bereich);
+const { Content } = await render(entry);
+const geschwister = (await getCollection('seiten', (s) => s.data.bereich === entry.data.bereich))
+  .sort((a, c) => a.data.order - c.data.order);
+---
+<Base title={entry.data.title} description={entry.data.teaser} current={b.slug}>
+  {foto(entry.data.bild)
+    ? <section class="hero small" style={`background-image:url('${foto(entry.data.bild)}')`}>
+        <div class="wrap"><div class="eyebrow"><a href={`/${b.slug}/`} style="color:inherit">{b.label}</a></div><h1>{entry.data.title}</h1><p>{entry.data.teaser}</p></div>
+      </section>
+    : <div class="wrap" style="padding-top:2.5rem">
+        <div class="eyebrow"><a href={`/${b.slug}/`} style="color:inherit">{b.label}</a></div>
+        <h1>{entry.data.title}</h1><p class="lead">{entry.data.teaser}</p>
+      </div>}
+  <div class="wrap section">
+    <div class="split">
+      <article class="prose">
+        {entry.data.status !== 'fertig' && <p><span class={`badge ${entry.data.status}`}>{entry.data.status === 'fehlt' ? 'Inhalt folgt' : 'Entwurf, wird geprüft'}</span></p>}
+        {entry.data.fakten.length > 0 && <ul class="facts" style="margin-bottom:1.5rem">{entry.data.fakten.map((f) => <li>{f}</li>)}</ul>}
+        <Content />
+      </article>
+      <aside class="aside">
+        <h3>{b.label}</h3>
+        {geschwister.map((s) => <a href={`/${b.slug}/${s.id}/`} aria-current={s.id === entry.id ? 'page' : undefined} style={s.id === entry.id ? 'font-weight:700;color:var(--fg)' : ''}>{s.data.title}</a>)}
+      </aside>
+    </div>
+  </div>
+</Base>

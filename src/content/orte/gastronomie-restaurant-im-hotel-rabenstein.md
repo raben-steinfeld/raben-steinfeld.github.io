@@ -1,0 +1,11 @@
+---
+name: "Restaurant im Hotel Rabenstein"
+typ: "gastronomie"
+adresse: "Residence Park 1-7, 19065 Raben Steinfeld"
+telefon: "03860 5010270"
+web: "https://www.hotel-rabenstein.com"
+lage: "im Ort"
+status: "entwurf"
+---
+
+

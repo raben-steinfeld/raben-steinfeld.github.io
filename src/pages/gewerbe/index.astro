@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ort from '../../components/Ort.astro';
+import { getCollection } from 'astro:content';
+import { bereich, foto } from '../../data/site';
+
+const b = bereich('gewerbe');
+const betriebe = (await getCollection('orte', (o) => o.data.typ === 'gewerbe')).sort((a, c) => a.data.name.localeCompare(c.data.name));
+const branchen = [...new Set(betriebe.map((o) => o.data.branche ?? 'Sonstiges'))].sort();
+---
+<Base title={b.label} description={b.intro} current="gewerbe">
+  <section class="hero small" style={`background-image:url('${foto(b.bild) ?? ''}')`}>
+    <div class="wrap"><h1>{b.label}</h1><p>{b.intro}</p></div>
+  </section>
+  <div class="wrap section">
+    {betriebe.length === 0
+      ? <div class="empty">Das Verzeichnis wird gerade aufgebaut. Die Einträge aus der bisherigen App folgen.<br />Ihr Betrieb fehlt? Bald hier eintragen lassen.</div>
+      : branchen.map((br) => (
+          <>
+            <h2>{br}</h2>
+            <div class="grid">{betriebe.filter((o) => (o.data.branche ?? 'Sonstiges') === br).map((o) => <Ort o={o} />)}</div>
+          </>
+        ))}
+  </div>
+</Base>

@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Termin from '../components/Termin.astro';
+import { getCollection } from 'astro:content';
+import { site, bereiche, fmtDate, foto } from '../data/site';
+
+const now = new Date();
+const termine = (await getCollection('termine')).filter((t) => (t.data.ende ?? t.data.start) >= now)
+  .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf()).slice(0, 3);
+const news = (await getCollection('news', (n) => !n.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const highlights = (await getCollection('seiten', (s) => s.data.bereich === 'entdecken' && !!s.data.bild && s.data.status !== 'fehlt'))
+  .sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+---
+<Base>
+  <section class="hero" style={`background-image:url('${foto('/fotos/start5.jpg') ?? ''}')`}>
+    <div class="wrap">
+      <div class="eyebrow">Willkommen</div>
+      <h1>{site.name}</h1>
+      <p>Ein Dorf zwischen Schweriner und Pinnower See. Gestütswärterhäuser im englischen Stil, ein Jagdschloss, 34 uralte Eichen und Wald bis ans Ufer.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="quick" aria-label="Schnellzugriff">
+      <a href="/aktuelles/"><span>◷</span>Termine</a>
+      <a href="/buergerinfo/muellplan/"><span>♻</span>Müllplan</a>
+      <a href="/buergerinfo/busfahrplan/"><span>⇄</span>Busfahrplan</a>
+      <a href="/dorfleben/feuerwehr/"><span>⚑</span>Feuerwehr</a>
+      <a class="alarm" href="/buergerinfo/notrufe/"><span>✚</span>Notrufe</a>
+    </nav>
+
+    <section class="section">
+      <div class="split">
+        <div>
+          <div class="eyebrow">Demnächst</div>
+          <h2 style="margin-top:.3rem">Termine</h2>
+          <div class="list">
+            {termine.length ? termine.map((t) => <Termin t={t} />) : <div class="empty">Keine Termine eingetragen.</div>}
+          </div>
+          <p><a href="/aktuelles/">Alle Termine und Meldungen →</a></p>
+        </div>
+        <aside class="aside">
+          <h3>Neues aus dem Dorf</h3>
+          {news.map((n) => (
+            <a href={`/aktuelles/${n.id}/`}>{n.data.title}<br /><small style="color:var(--muted)">{fmtDate(n.data.date)}</small></a>
+          ))}
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Entdecken</div>
+      <h2 style="margin-top:.3rem">Sehenswertes im Dorf</h2>
+      <div class="grid">
+        {highlights.map((s) => <Card href={`/entdecken/${s.id}/`} title={s.data.title} text={s.data.teaser} bild={s.data.bild} />)}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Alles auf einen Blick</div>
+      <h2 style="margin-top:.3rem">Bereiche</h2>
+      <div class="grid">
+        {bereiche.map((b) => <Card href={`/${b.slug}/`} title={b.label} text={b.intro} bild={b.bild} />)}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Raben Steinfeld in Zahlen</h2>
+      <ul class="facts">
+        <li>rund 1.074 Einwohner</li><li>960 Hektar</li><li>Oberdorf und Unterdorf</li>
+        <li>65 % Laubmischwald</li><li>48 % Natur- und Landschaftsschutz</li><li>erwähnt seit 1410</li>
+      </ul>
+      <p class="meta" style="color:var(--muted);font-size:.85rem">Einwohnerzahl nicht amtlich, Stand 31.12.2022. Wird aktualisiert.</p>
+    </section>
+  </div>
+</Base>

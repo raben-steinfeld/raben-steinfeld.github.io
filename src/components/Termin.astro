@@ -1,0 +1,19 @@
+---
+import { fmtDate } from '../data/site';
+interface Props { t: any }
+const { t } = Astro.props;
+const d = t.data;
+const zeit = d.ganztags ? 'ganztägig' : fmtDate(d.start, { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+---
+<div class="event">
+  <div class="date">
+    <b>{fmtDate(d.start, { day: 'numeric' })}</b>
+    <small>{fmtDate(d.start, { month: 'short' })}</small>
+  </div>
+  <div>
+    <h3>{d.title} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{d.status}</span>}</h3>
+    <div class="meta">{fmtDate(d.start, { weekday: 'long' })} · {zeit}{d.ort && ` · ${d.ort}`}</div>
+    {d.kurz && <p style="margin:.3rem 0 0">{d.kurz}</p>}
+    {d.veranstalter && <div class="meta">Veranstalter: {d.veranstalter}</div>}
+  </div>
+</div>

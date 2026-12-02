@@ -1,0 +1,17 @@
+---
+interface Props { o: any }
+const d = Astro.props.o.data;
+const host = d.web ? d.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : undefined;
+---
+<div class="card"><div class="body">
+  <h3>{d.name} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{d.status}</span>}</h3>
+  {(d.branche || d.lage === 'Umgebung') && <div class="meta">{[d.branche, d.lage === 'Umgebung' ? 'Umgebung' : null].filter(Boolean).join(' · ')}</div>}
+  {d.kurz && <p>{d.kurz}</p>}
+  {d.adresse && <p>{d.adresse}</p>}
+  <p>
+    {d.telefon && <a href={`tel:${d.telefon.replace(/\s/g, '')}`}>{d.telefon}</a>}
+    {d.telefon && d.email && ' · '}
+    {d.email && <a href={`mailto:${d.email}`}>E-Mail</a>}
+  </p>
+  {host && <p><a href={d.web}>{host}</a></p>}
+</div></div>
