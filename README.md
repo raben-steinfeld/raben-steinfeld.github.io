@@ -33,5 +33,5 @@ Repo-Variablen (Settings › Secrets and variables › Actions › Variables):
 
 ## Fotos
 
-`public/fotos/` ist nicht im Repo: die Fotos der alten Seite (© Stefan Sturm) sind noch nicht freigegeben.
-Ohne Datei zeigt die Seite eine Farbfläche. Freigegebene Fotos kommen nach `public/bilder/` und werden eingecheckt.
+`public/fotos/`: Fotos der alten Seite, © Stefan Sturm. Nutzung mit ihm abstimmen.
+Neue Fotos ebenfalls nach `public/fotos/`, Fotograf im Footer bzw. auf der Seite nennen.

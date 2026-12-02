@@ -62,7 +62,7 @@ const tabs = ['aktuelles', 'dorfleben', 'entdecken', 'buergerinfo'];
   <footer class="foot">
     <div class="wrap foot-in">
       <div>
-        <b>{site.name}</b><br />Gemeinde im {site.amt.name}<br />Landkreis Ludwigslust-Parchim
+        <b>{site.name}</b><br />Gemeinde im {site.amt.name}<br />Landkreis Ludwigslust-Parchim<br><small>Fotos: © Stefan Sturm</small>
       </div>
       <nav aria-label="Bereiche">
         {bereiche.map((b) => <a href={`/${b.slug}/`}>{b.label}</a>)}
