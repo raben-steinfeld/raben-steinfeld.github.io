@@ -1,19 +1,25 @@
 ---
 import { fmtDate } from '../data/site';
-interface Props { t: any }
-const { t } = Astro.props;
+import { ui, tx, type Lang } from '../i18n';
+interface Props { t: any; lang?: Lang }
+const { t, lang = 'de' } = Astro.props;
 const d = t.data;
-const zeit = d.ganztags ? 'ganztägig' : fmtDate(d.start, { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+const u = ui[lang];
+const st = u.status as Record<string, string>;
+const f = (o: Intl.DateTimeFormatOptions) => fmtDate(d.start, o, lang);
+const zeit = d.ganztags ? u.allDay : f({ hour: '2-digit', minute: '2-digit' }) + u.oclock;
+const ort = tx(lang, d, 'ort');
+const kurz = tx(lang, d, 'kurz');
 ---
 <div class="event">
   <div class="date">
-    <b>{fmtDate(d.start, { day: 'numeric' })}</b>
-    <small>{fmtDate(d.start, { month: 'short' })}</small>
+    <b>{f({ day: 'numeric' })}</b>
+    <small>{f({ month: 'short' })}</small>
   </div>
   <div>
-    <h3>{d.title} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{d.status}</span>}</h3>
-    <div class="meta">{fmtDate(d.start, { weekday: 'long' })} · {zeit}{d.ort && ` · ${d.ort}`}</div>
-    {d.kurz && <p style="margin:.3rem 0 0">{d.kurz}</p>}
-    {d.veranstalter && <div class="meta">Veranstalter: {d.veranstalter}</div>}
+    <h3>{tx(lang, d, 'title')} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{st[d.status]}</span>}</h3>
+    <div class="meta">{f({ weekday: 'long' })} · {zeit}{ort && ` · ${ort}`}</div>
+    {kurz && <p style="margin:.3rem 0 0">{kurz}</p>}
+    {d.veranstalter && <div class="meta">{u.organiser}: {d.veranstalter}</div>}
   </div>
 </div>

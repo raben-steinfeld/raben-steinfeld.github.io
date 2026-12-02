@@ -1,0 +1,203 @@
+---
+// Startseite als Schaufenster: das Dorf erzählen, nicht verwalten. Services liegen in der Navigation.
+import Base from '../layouts/Base.astro';
+import Termin from '../components/Termin.astro';
+import { getCollection } from 'astro:content';
+import { site, fmtDate, foto } from '../data/site';
+import { url, home, other, tx, ui, type Lang } from '../i18n';
+import { seitenPaare, newsPaare } from '../data/paare';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = ui[lang];
+const { deZuEn } = await seitenPaare();
+const news2 = await newsPaare();
+// Link auf eine Themenseite per deutscher ID, in der aktuellen Sprache.
+const seite = (bereich: 'entdecken' | 'zu-gast', id: string) => url(lang, bereich, lang === 'en' ? deZuEn.get(id) : id);
+
+const T = {
+  de: {
+    eyebrow: 'Am Schweriner See · seit 1410',
+    hero: 'Zwischen zwei Seen. Ein Jagdschloss, zwölf Backsteinhäuser im englischen Stil, 34 uralte Eichen und Wald bis ans Ufer.',
+    ctaDiscover: 'Das Dorf entdecken', ctaVisit: 'Zu Gast sein',
+    welcome: 'Willkommen',
+    big: 'Ein Dorf mit großherzoglicher Vergangenheit, viel Natur und kurzen Wegen nach Schwerin.',
+    stats: [['1410', 'erste Erwähnung'], ['34', 'Eichen als Naturdenkmal'], ['2', 'Seen vor der Tür'], ['48 %', 'unter Naturschutz']],
+    lodgeEyebrow: 'Jagdschloss', lodgeH: 'Sommerresidenz der Großherzöge',
+    lodgeP: '1886/87 von Hermann Willebrand im Stil der Neugotik gebaut. Später Forstschule, lange leer, seit 2019 wieder im Besitz der Gemeinde. Dahinter liegt ein englischer Landschaftspark mit Blick auf den Schweriner See.',
+    lodgeBtn: 'Zum Schloss', parkBtn: 'Landschaftspark',
+    oaksEyebrow: 'Naturdenkmal', oaksH: '34 Eichen, bis zu 350 Jahre alt',
+    oaksP: 'Die Raben Steinfelder Eichen stehen seit 1982 unter Schutz. Vier messen mehr als sieben Meter Umfang. Eine der größten Ansammlungen alter Eichen in Deutschland.',
+    oaksBtn: 'Zu den Eichen',
+    villageEyebrow: 'Dorfbild', villageH: 'Backstein, Findlinge und Raben',
+    m1: ['Gestütswärterhäuser', 'Zwölf Häuser von 1863, in Mecklenburg einzigartig.'],
+    m2: ['Rabenkreisel', 'Vier Raben auf Findlingen.'],
+    m3: ['Findlingsgarten', 'Steine aus der Eiszeit.'],
+    natureEyebrow: 'Natur', natureH: 'Eisvogel, Kranich, Biber',
+    natureP: 'Laubmischwald, Moore und zwei Seen. Fast die Hälfte der Gemarkung steht unter Natur- oder Landschaftsschutz.',
+    natureStats: [['65 %', 'Laubmischwald'], ['960 ha', 'Gemarkung']],
+    natureBtn: 'Natur entdecken', hikeBtn: 'Wandern & Rad',
+    histEyebrow: 'Geschichte', histH: 'Über 800 Jahre am See',
+    timeline: [['um 1160', 'Deutsche Burg am Ort'], ['1410', 'Erste urkundliche Erwähnung'], ['1886', 'Jagdschloss der Großherzöge'], ['2019', 'Schloss zurück an die Gemeinde']],
+    histLink: 'Die ganze Geschichte →',
+    visitEyebrow: 'Zu Gast', visitH: 'Ankommen am Wasser',
+    visitP: 'Übernachten am See, essen mit Blick auf Schwerin, und kurze Wege nach Schwerin.',
+    food: 'Gastronomie', visitBtn: 'Übernachten & Essen',
+    lifeEyebrow: 'Dorfleben', lifeH: 'Hier ist was los',
+    events: 'Termine', allEvents: 'Alle Termine →', newsH: 'Neues aus dem Dorf',
+  },
+  en: {
+    eyebrow: 'On Lake Schwerin · since 1410',
+    hero: 'Between two lakes. A hunting lodge, twelve brick houses in the English style, 34 ancient oaks and woodland down to the shore.',
+    ctaDiscover: 'Discover the village', ctaVisit: 'Plan your visit',
+    welcome: 'Welcome',
+    big: 'A village with a grand-ducal past, plenty of nature and a short trip to Schwerin.',
+    stats: [['1410', 'first mentioned'], ['34', 'oaks protected as natural monuments'], ['2', 'lakes on the doorstep'], ['48%', 'under nature protection']],
+    lodgeEyebrow: 'Hunting lodge', lodgeH: 'Summer residence of the Grand Dukes',
+    lodgeP: 'Built in 1886/87 by Hermann Willebrand in the Gothic Revival style. Later a forestry school, then empty for years, and back in the village’s hands since 2019. Behind it lies an English landscape park overlooking Lake Schwerin.',
+    lodgeBtn: 'The hunting lodge', parkBtn: 'Landscape park',
+    oaksEyebrow: 'Natural monument', oaksH: '34 oaks, up to 350 years old',
+    oaksP: 'The Raben Steinfeld oaks have been protected since 1982. Four of them measure more than seven metres around. One of the largest groups of old oaks in Germany.',
+    oaksBtn: 'See the oaks',
+    villageEyebrow: 'Village scenes', villageH: 'Brick, boulders and ravens',
+    m1: ['Stud keepers’ cottages', 'Twelve houses from 1863, unique in Mecklenburg.'],
+    m2: ['Raven roundabout', 'Four ravens perched on boulders.'],
+    m3: ['Boulder garden', 'Stones from the Ice Age.'],
+    natureEyebrow: 'Nature', natureH: 'Kingfisher, crane, beaver',
+    natureP: 'Mixed broadleaf woodland, moors and two lakes. Almost half of the parish is a nature or landscape reserve.',
+    natureStats: [['65%', 'broadleaf woodland'], ['960 ha', 'parish area']],
+    natureBtn: 'Explore nature', hikeBtn: 'Hiking & cycling',
+    histEyebrow: 'History', histH: 'More than 800 years by the lake',
+    timeline: [['c. 1160', 'A German castle stands here'], ['1410', 'First mentioned in records'], ['1886', 'Hunting lodge of the Grand Dukes'], ['2019', 'The lodge returns to the village']],
+    histLink: 'The full story →',
+    visitEyebrow: 'Visit', visitH: 'Arrive by the water',
+    visitP: 'Stay by the lake, dine with a view of Schwerin, and reach the city in minutes.',
+    food: 'Food & drink', visitBtn: 'Stay & eat',
+    lifeEyebrow: 'Village life', lifeH: 'There’s always something going on',
+    events: 'Events', allEvents: 'All events →', newsH: 'Village news',
+  },
+}[lang];
+
+const bg = (p: string) => `background-image:url('${foto(p) ?? ''}')`;
+const now = new Date();
+const termine = (await getCollection('termine')).filter((t) => t.data.status !== 'fehlt' && (t.data.ende ?? t.data.start) >= now)
+  .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf()).slice(0, 3);
+// Meldungen: auf Englisch nur die übersetzten, Datum aus der deutschen Fassung.
+const deNews = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const enNews = lang === 'en' ? await getCollection('newsEn') : [];
+const news = (lang === 'en'
+  ? deNews.filter((n) => news2.deZuEn.has(n.id)).map((n) => {
+      const e = enNews.find((x) => x.id === news2.deZuEn.get(n.id))!;
+      return { href: url('en', 'aktuelles', e.id), title: e.data.title, date: n.data.date };
+    })
+  : deNews.map((n) => ({ href: url('de', 'aktuelles', n.id), title: n.data.title, date: n.data.date }))).slice(0, 3);
+const vereine = (await getCollection('vereine')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
+const hotels = await getCollection('orte', (o) => o.data.typ === 'unterkunft' && o.data.lage === 'im Ort');
+const visit = url(lang, 'zu-gast');
+---
+<Base lang={lang} alt={home(other(lang))}>
+  <section class="hero" style={bg('/fotos/start5.jpg')}>
+    <div class="wrap">
+      <div class="eyebrow">{T.eyebrow}</div>
+      <h1>{site.name}</h1>
+      <p>{T.hero}</p>
+      <div class="hero-cta">
+        <a class="btn" href={url(lang, 'entdecken')}>{T.ctaDiscover}</a>
+        <a class="btn ghost" href={visit}>{T.ctaVisit}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap intro">
+    <div class="eyebrow">{T.welcome}</div>
+    <p class="big">{T.big}</p>
+    <div class="stats">
+      {T.stats.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}
+    </div>
+  </section>
+
+  <section class="wrap feature">
+    <div class="feature-img" style={bg('/fotos/schloss4.jpg')}></div>
+    <div>
+      <div class="eyebrow">{T.lodgeEyebrow}</div>
+      <h2>{T.lodgeH}</h2>
+      <p>{T.lodgeP}</p>
+      <div class="hero-cta"><a class="btn dark" href={seite('entdecken', 'schloss')}>{T.lodgeBtn}</a><a class="btn" style="border:1.5px solid var(--wald)" href={seite('entdecken', 'landschaftspark')}>{T.parkBtn}</a></div>
+    </div>
+  </section>
+
+  <section class="wrap feature rev">
+    <div class="feature-img" style={bg('/fotos/eiche.jpg')}></div>
+    <div>
+      <div class="eyebrow">{T.oaksEyebrow}</div>
+      <h2>{T.oaksH}</h2>
+      <p>{T.oaksP}</p>
+      <div class="hero-cta"><a class="btn dark" href={seite('entdecken', 'eichen')}>{T.oaksBtn}</a></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="eyebrow">{T.villageEyebrow}</div>
+    <h2 style="margin-top:.3rem">{T.villageH}</h2>
+    <div class="mosaic">
+      <a href={seite('entdecken', 'gestuetswaerterhaeuser')} style={bg('/fotos/gestuet.jpg')}><div><h3>{T.m1[0]}</h3><p>{T.m1[1]}</p></div></a>
+      <a href={seite('entdecken', 'rabenkreisel')} style={bg('/fotos/start4.jpg')}><div><h3>{T.m2[0]}</h3><p>{T.m2[1]}</p></div></a>
+      <a href={seite('entdecken', 'findlingsgarten')} style={bg('/fotos/findlinge.jpg')}><div><h3>{T.m3[0]}</h3><p>{T.m3[1]}</p></div></a>
+    </div>
+  </section>
+
+  <section class="band" style={bg('/fotos/start3.jpg')}>
+    <div class="wrap">
+      <div class="eyebrow">{T.natureEyebrow}</div>
+      <h2>{T.natureH}</h2>
+      <p>{T.natureP}</p>
+      <div class="stats">{T.natureStats.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}</div>
+      <div class="hero-cta"><a class="btn" href={seite('entdecken', 'natur')}>{T.natureBtn}</a><a class="btn ghost" href={seite('entdecken', 'wandern-rad')}>{T.hikeBtn}</a></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="eyebrow">{T.histEyebrow}</div>
+    <h2 style="margin-top:.3rem">{T.histH}</h2>
+    <div class="timeline">
+      {T.timeline.map(([j, s]) => <div><b>{j}</b><span>{s}</span></div>)}
+    </div>
+    <p style="margin-top:1.5rem"><a href={seite('entdecken', 'geschichte')}>{T.histLink}</a></p>
+  </section>
+
+  <section class="wrap feature">
+    <div class="feature-img" style={bg('/fotos/start7.jpg')}></div>
+    <div>
+      <div class="eyebrow">{T.visitEyebrow}</div>
+      <h2>{T.visitH}</h2>
+      <p>{T.visitP}</p>
+      <div class="chips">{hotels.map((h) => <a href={visit}>{tx(lang, h.data, 'name')}</a>)}<a href={`${visit}#gastronomie`}>{T.food}</a></div>
+      <div class="hero-cta"><a class="btn dark" href={visit}>{T.visitBtn}</a></div>
+    </div>
+  </section>
+
+  <section class="bg-soft section" style="margin-top:2rem">
+    <div class="wrap">
+      <div class="eyebrow">{T.lifeEyebrow}</div>
+      <h2 style="margin-top:.3rem">{T.lifeH}</h2>
+      <div class="chips">{vereine.map((v) => <a href={url(lang, 'dorfleben')}>{tx(lang, v.data, 'name')}</a>)}</div>
+      <div class="split">
+        <div>
+          <h3>{T.events}</h3>
+          <div class="list">
+            {termine.length ? termine.map((t) => <Termin t={t} lang={lang} />) : <div class="empty">{u.noEvents}</div>}
+          </div>
+          <p><a href={url(lang, 'aktuelles')}>{T.allEvents}</a></p>
+        </div>
+        {news.length > 0 && (
+          <aside class="aside">
+            <h3>{T.newsH}</h3>
+            {news.map((n) => (
+              <a href={n.href}>{n.title}<br /><small style="color:var(--muted)">{fmtDate(n.date, undefined, lang)}</small></a>
+            ))}
+          </aside>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

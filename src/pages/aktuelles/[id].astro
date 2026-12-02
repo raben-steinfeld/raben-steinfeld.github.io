@@ -1,20 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
-import { fmtDate } from '../../data/site';
+import Meldung from '../../views/Meldung.astro';
+import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
   const news = await getCollection('news', (n) => !n.data.draft);
-  return news.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  return news.map((de) => ({ params: { id: de.id }, props: { de } }));
 }
-const { entry } = Astro.props;
-const { Content } = await render(entry);
 ---
-<Base title={entry.data.title} description={entry.data.summary} current="aktuelles">
-  <article class="wrap section prose">
-    <p><a href="/aktuelles/">← Aktuelles</a></p>
-    <div class="eyebrow">{fmtDate(entry.data.date)}</div>
-    <h1>{entry.data.title}</h1>
-    <Content />
-  </article>
-</Base>
+<Meldung lang="de" de={Astro.props.de} />

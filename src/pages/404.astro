@@ -1,7 +1,12 @@
 ---
+// GitHub Pages liefert diese Seite für jede unbekannte Adresse aus, daher zweisprachig.
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Seite nicht gefunden">
-  <h1>Seite nicht gefunden</h1>
-  <p><a href="/">Zur Startseite</a></p>
+<Base title="Seite nicht gefunden · Page not found" links={false}>
+  <div class="wrap section prose">
+    <h1>Seite nicht gefunden</h1>
+    <p><a href="/">Zur Startseite</a></p>
+    <h2 lang="en">Page not found</h2>
+    <p lang="en"><a href="/en/">Go to the English home page</a></p>
+  </div>
 </Base>

@@ -2,6 +2,7 @@
 
 Webseite des Dorfs Raben Steinfeld am Schweriner See. Statische Astro-Seite, zugleich App fürs Handy (PWA).
 Kein CMS, keine Datenbank. Inhalte sind Markdown-Dateien in `src/content/`.
+Zweisprachig: Deutsch (Standard) an der Wurzel, Englisch unter `/en/`. Wie die Übersetzungen gepflegt werden: [AGENTS.md](AGENTS.md#englisch).
 
 ## Pflege
 

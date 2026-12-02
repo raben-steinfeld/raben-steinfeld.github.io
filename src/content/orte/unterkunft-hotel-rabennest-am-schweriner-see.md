@@ -8,6 +8,8 @@ email: "info@restaurant-rabennest.de"
 web: "https://www.restaurant-rabennest.de"
 lage: "im Ort"
 status: "entwurf"
+en:
+  kurz: "Hotel and restaurant on Lake Schwerin."
 ---
 
 

@@ -1,0 +1,13 @@
+---
+import Meldung from '../../../views/Meldung.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const en = await getCollection('newsEn');
+  return Promise.all(en.map(async (e) => {
+    const de = (await getEntry('news', e.data.de))!;
+    return { params: { id: e.id }, props: { de, en: e } };
+  }));
+}
+---
+<Meldung lang="en" de={Astro.props.de} en={Astro.props.en} />

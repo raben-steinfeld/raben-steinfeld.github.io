@@ -1,14 +1,16 @@
 ---
-interface Props { href?: string; title: string; text?: string; bild?: string; icon?: string; meta?: string; status?: string }
 import { foto } from '../data/site';
-const { href, title, text, icon = '✦', meta, status } = Astro.props;
+import { ui, type Lang } from '../i18n';
+interface Props { href?: string; title: string; text?: string; bild?: string; icon?: string; meta?: string; status?: 'fehlt' | 'entwurf' | 'fertig' | string; lang?: Lang }
+const { href, title, text, icon = '✦', meta, status, lang = 'de' } = Astro.props;
+const st = ui[lang].status as Record<string, string>;
 const bild = foto(Astro.props.bild);
 const Tag = href ? 'a' : 'div';
 ---
 <Tag class="card" href={href}>
   {bild ? <div class="pic" style={`background-image:url('${bild}')`}></div> : <div class="pic none">{icon}</div>}
   <div class="body">
-    <h3>{title} {status && status !== 'fertig' && <span class={`badge ${status}`}>{status}</span>}</h3>
+    <h3>{title} {status && status !== 'fertig' && <span class={`badge ${status}`}>{st[status] ?? status}</span>}</h3>
     {meta && <div class="meta">{meta}</div>}
     {text && <p>{text}</p>}
   </div>

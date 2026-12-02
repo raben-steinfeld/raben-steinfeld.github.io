@@ -27,6 +27,7 @@ const termine = defineCollection({
     ort: z.string().optional(),
     veranstalter: z.string().optional(),
     kurz: z.string().optional(),
+    en: z.object({ title: z.string().optional(), ort: z.string().optional(), kurz: z.string().optional() }).optional(),
     status,
   }),
 });
@@ -60,6 +61,7 @@ const orte = defineCollection({
     web: z.string().optional(),
     ort: z.string().optional(),
     bild: z.string().optional(),
+    en: z.object({ name: z.string().optional(), kurz: z.string().optional(), branche: z.string().optional() }).optional(),
     status,
   }),
 });
@@ -72,8 +74,31 @@ const vereine = defineCollection({
     kontakt: z.string().optional(),
     web: z.string().optional(),
     order: z.number().default(50),
+    en: z.object({ name: z.string().optional(), kurz: z.string().optional() }).optional(),
     status,
   }),
 });
 
-export const collections = { news, termine, seiten, orte, vereine };
+// Englische Fassungen der Fließtext-Sammlungen. Dateiname = englische URL, Feld `de` = Dateiname der deutschen Seite.
+// Bereich, Reihenfolge, Bild und Datum kommen immer aus der deutschen Fassung.
+const seitenEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/seiten-en' }),
+  schema: z.object({
+    de: z.string(),
+    title: z.string(),
+    teaser: z.string(),
+    fakten: z.array(z.string()).default([]),
+    status,
+  }),
+});
+
+const newsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news-en' }),
+  schema: z.object({
+    de: z.string(),
+    title: z.string(),
+    summary: z.string().optional(),
+  }),
+});
+
+export const collections = { news, termine, seiten, orte, vereine, seitenEn, newsEn };

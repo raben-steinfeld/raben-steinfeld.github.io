@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, other, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} alt={url(other(lang), 'datenschutz')} title={lang === 'en' ? 'Privacy policy' : 'Datenschutz'}>
+  <div class="wrap section prose">
+    {lang === 'en'
+      ? <>
+          <h1>Privacy policy</h1>
+          <p>TODO: Responsible party, hosting, rights of data subjects.</p>
+          <h2>Audience measurement (Matomo)</h2>
+          <p>
+            This website uses self-hosted audience measurement with Matomo. No data is passed on to third parties.
+            Measurement works without cookies, IP addresses are anonymised and individual visitors are not identified.
+            The legal basis is Art. 6 (1) (f) GDPR. Fonts are not loaded from third parties.
+          </p>
+        </>
+      : <>
+          <h1>Datenschutzerklärung</h1>
+          <p>TODO: Verantwortliche Stelle, Hosting, Rechte der Betroffenen.</p>
+          <h2>Reichweitenmessung (Matomo)</h2>
+          <p>
+            Diese Website nutzt eine selbst gehostete Reichweitenmessung mit Matomo, ohne Weitergabe an Dritte.
+            Die Messung ist cookieless, IP-Adressen werden anonymisiert, einzelne Besucher werden nicht identifiziert.
+            Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Schriften werden nicht von Drittanbietern geladen.
+          </p>
+        </>}
+  </div>
+</Base>

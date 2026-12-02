@@ -1,25 +1,31 @@
 ---
 // Eintrag für Gäste: Foto (falls vorhanden), Kurztext, Aktionen Anrufen · Route · Website.
 import { foto } from '../data/site';
-interface Props { o: any }
+import { ui, tx, type Lang } from '../i18n';
+interface Props { o: any; lang?: Lang }
+const { lang = 'de' } = Astro.props;
 const d = Astro.props.o.data;
+const u = ui[lang];
+const st = u.status as Record<string, string>;
 const bild = foto(d.bild);
 const tel = d.telefon?.replace(/[^\d+]/g, '');
 const route = d.adresse ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(d.adresse)}` : undefined;
+const branche = tx(lang, d, 'branche');
+const kurz = tx(lang, d, 'kurz');
 ---
 <div class="card">
   {bild && <div class="pic" style={`background-image:url('${bild}')`}></div>}
   <div class="body">
-    <span class={`tag ${d.lage === 'Umgebung' ? 'weit' : ''}`}>{d.lage === 'Umgebung' ? (d.ort ? `in der Nähe · ${d.ort}` : 'in der Nähe') : 'im Ort'}</span>
-    <h3>{d.name} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{d.status}</span>}</h3>
-    {d.branche && <div class="meta">{d.branche}</div>}
-    {d.kurz && <p>{d.kurz}</p>}
+    <span class={`tag ${d.lage === 'Umgebung' ? 'weit' : ''}`}>{d.lage === 'Umgebung' ? (d.ort ? `${u.nearby} · ${d.ort}` : u.nearby) : u.inVillage}</span>
+    <h3>{tx(lang, d, 'name')} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{st[d.status]}</span>}</h3>
+    {branche && <div class="meta">{branche}</div>}
+    {kurz && <p>{kurz}</p>}
     {d.adresse && <p class="meta" style="margin-top:.4rem">{d.adresse}</p>}
     <div class="actions">
-      {tel && <a class="primary" href={`tel:${tel}`}>Anrufen</a>}
-      {route && <a href={route}>Route</a>}
-      {d.web && <a href={d.web}>Website</a>}
-      {d.email && <a href={`mailto:${d.email}`}>E-Mail</a>}
+      {tel && <a class="primary" href={`tel:${tel}`}>{u.call}</a>}
+      {route && <a href={route}>{u.route}</a>}
+      {d.web && <a href={d.web}>{u.website}</a>}
+      {d.email && <a href={`mailto:${d.email}`}>{u.email}</a>}
     </div>
   </div>
 </div>

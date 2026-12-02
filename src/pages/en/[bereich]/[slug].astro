@@ -1,0 +1,14 @@
+---
+import Seite from '../../../views/Seite.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { pfadEn } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const en = await getCollection('seitenEn');
+  return Promise.all(en.map(async (e) => {
+    const de = (await getEntry('seiten', e.data.de))!;
+    return { params: { bereich: pfadEn(de.data.bereich), slug: e.id }, props: { de, en: e } };
+  }));
+}
+---
+<Seite lang="en" de={Astro.props.de} en={Astro.props.en} />

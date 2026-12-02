@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, other, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} alt={url(other(lang), 'impressum')} title={lang === 'en' ? 'Legal notice' : 'Impressum'}>
+  <div class="wrap section prose">
+    {lang === 'en'
+      ? <><h1>Legal notice</h1><p>TODO: Details pursuant to § 5 DDG (responsible party, address, contact) and § 18 (2) MStV.</p></>
+      : <><h1>Impressum</h1><p>TODO: Angaben gemäß § 5 DDG (Verantwortliche Stelle, Anschrift, Kontakt) und § 18 Abs. 2 MStV.</p></>}
+  </div>
+</Base>

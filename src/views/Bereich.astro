@@ -1,0 +1,75 @@
+---
+// Übersicht je Bereich: redaktionelle Seiten als Karten, dazu Vereine (Dorfleben) bzw. Orte (Zu Gast).
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Ort from '../components/Ort.astro';
+import { getCollection } from 'astro:content';
+import { bereich, foto } from '../data/site';
+import { url, other, tx, ui, type Lang, type Pfad } from '../i18n';
+import { seitenPaare } from '../data/paare';
+
+interface Props { lang: Lang; slug: Pfad }
+const { lang, slug } = Astro.props;
+const u = ui[lang];
+const b = bereich(slug);
+const txt = b[lang];
+const H = {
+  de: { vereine: 'Vereine', unterkunft: 'Unterkünfte', gastronomie: 'Gastronomie', ausflug: 'Ausflüge in der Nähe' },
+  en: { vereine: 'Clubs and associations', unterkunft: 'Where to stay', gastronomie: 'Food & drink', ausflug: 'Day trips nearby' },
+}[lang];
+
+const { deZuEn } = await seitenPaare();
+const enSeiten = lang === 'en' ? await getCollection('seitenEn') : [];
+// Reihenfolge, Bild und Bereich aus der deutschen Fassung; Texte in der gewählten Sprache.
+const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug))
+  .sort((a, c) => a.data.order - c.data.order)
+  .map((s) => {
+    if (lang === 'de') return { href: url('de', slug, s.id), title: s.data.title, teaser: s.data.teaser, bild: s.data.bild, status: s.data.status };
+    const e = enSeiten.find((x) => x.id === deZuEn.get(s.id));
+    return e && { href: url('en', slug, e.id), title: e.data.title, teaser: e.data.teaser, bild: s.data.bild, status: e.data.status };
+  })
+  .filter(Boolean) as { href: string; title: string; teaser: string; bild?: string; status: string }[];
+const vereine = slug === 'dorfleben' ? (await getCollection('vereine')).sort((a, c) => a.data.order - c.data.order) : [];
+const orte = slug === 'zu-gast' ? await getCollection('orte') : [];
+const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
+  .sort((a, c) => (a.data.lage === c.data.lage ? a.data.name.localeCompare(c.data.name) : a.data.lage === 'im Ort' ? -1 : 1));
+---
+<Base lang={lang} alt={url(other(lang), slug)} title={txt.label} description={txt.intro} current={slug}>
+  <section class="hero small" style={`background-image:url('${foto(b.bild) ?? ''}')`}>
+    <div class="wrap"><h1>{txt.label}</h1><p>{txt.intro}</p></div>
+  </section>
+  <div class="wrap section">
+    <div class="grid">
+      {seiten.map((s) => <Card lang={lang} href={s.href} title={s.title} text={s.teaser} bild={s.bild} icon={b.icon} status={s.status} />)}
+    </div>
+
+    {vereine.length > 0 && (
+      <>
+        <h2>{H.vereine}</h2>
+        <div class="grid">
+          {vereine.map((v) => {
+            const kurz = tx(lang, v.data, 'kurz');
+            return (
+              <div class="card"><div class="body">
+                <h3>{tx(lang, v.data, 'name')}</h3>
+                {kurz ? <p>{kurz}</p> : <p><span class="badge fehlt">{u.textMissing}</span></p>}
+                {v.data.web && <p><a href={v.data.web}>{v.data.web.replace(/^https?:\/\/(www\.)?/, '')}</a></p>}
+              </div></div>
+            );
+          })}
+        </div>
+      </>
+    )}
+
+    {slug === 'zu-gast' && (
+      <>
+        <h2>{H.unterkunft}</h2>
+        <div class="grid">{ofTyp('unterkunft').map((o) => <Ort o={o} lang={lang} />)}</div>
+        <h2 id="gastronomie">{H.gastronomie}</h2>
+        <div class="grid">{ofTyp('gastronomie').map((o) => <Ort o={o} lang={lang} />)}</div>
+        <h2>{H.ausflug}</h2>
+        <div class="grid">{ofTyp('ausflug').map((o) => <Ort o={o} lang={lang} />)}</div>
+      </>
+    )}
+  </div>
+</Base>

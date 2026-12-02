@@ -1,0 +1,24 @@
+---
+// Einzelne Meldung. de = deutsche Fassung (Datum), en = englische Fassung, falls vorhanden.
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { bereich, fmtDate } from '../data/site';
+import { url, other, type Lang } from '../i18n';
+import { newsPaare } from '../data/paare';
+
+interface Props { lang: Lang; de: any; en?: any }
+const { lang, de, en } = Astro.props;
+const entry = lang === 'en' ? en : de;
+const { Content } = await render(entry);
+const { deZuEn } = await newsPaare();
+const enId = deZuEn.get(de.id);
+const alt = lang === 'en' ? url('de', 'aktuelles', de.id) : enId ? url('en', 'aktuelles', enId) : url(other(lang), 'aktuelles');
+---
+<Base lang={lang} alt={alt} title={entry.data.title} description={entry.data.summary} current="aktuelles">
+  <article class="wrap section prose">
+    <p><a href={url(lang, 'aktuelles')}>← {bereich('aktuelles')[lang].label}</a></p>
+    <div class="eyebrow">{fmtDate(de.data.date, undefined, lang)}</div>
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+</Base>

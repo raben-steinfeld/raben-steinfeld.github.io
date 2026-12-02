@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Termin from '../components/Termin.astro';
+import Card from '../components/Card.astro';
+import { getCollection } from 'astro:content';
+import { bereich, fmtDate, foto } from '../data/site';
+import { url, other, ui, type Lang } from '../i18n';
+import { newsPaare } from '../data/paare';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = ui[lang];
+const b = bereich('aktuelles');
+const T = {
+  de: { events: 'Termine', subscribe: 'Kalender abonnieren', subText: 'Alle Termine automatisch im eigenen Kalender, auf iPhone, Android oder Outlook.', ics: 'Termine als Kalender (ICS)', news: 'Meldungen', none: '' },
+  en: { events: 'Events', subscribe: 'Subscribe to the calendar', subText: 'All events straight into your own calendar on iPhone, Android or Outlook.', ics: 'Events as a calendar (ICS)', news: 'News', none: 'Village news is published in German. See the German version for all articles.' },
+}[lang];
+const now = new Date();
+const termine = (await getCollection('termine')).filter((t) => (t.data.ende ?? t.data.start) >= now)
+  .sort((a, c) => a.data.start.valueOf() - c.data.start.valueOf());
+const { deZuEn } = await newsPaare();
+const enNews = await getCollection('newsEn');
+const news = (await getCollection('news', (n) => !n.data.draft))
+  .sort((a, c) => c.data.date.valueOf() - a.data.date.valueOf())
+  .map((n) => {
+    if (lang === 'de') return { href: url('de', 'aktuelles', n.id), title: n.data.title, summary: n.data.summary, date: n.data.date };
+    const e = enNews.find((x) => x.id === deZuEn.get(n.id));
+    return e && { href: url('en', 'aktuelles', e.id), title: e.data.title, summary: e.data.summary, date: n.data.date };
+  })
+  .filter(Boolean) as { href: string; title: string; summary?: string; date: Date }[];
+---
+<Base lang={lang} alt={url(other(lang), 'aktuelles')} title={b[lang].label} description={b[lang].intro} current="aktuelles">
+  <section class="hero small" style={`background-image:url('${foto(b.bild) ?? ''}')`}>
+    <div class="wrap"><h1>{b[lang].label}</h1><p>{b[lang].intro}</p></div>
+  </section>
+  <div class="wrap section">
+    <div class="split">
+      <div>
+        <h2 style="margin-top:0">{T.events}</h2>
+        <div class="list">
+          {termine.length ? termine.map((t) => <Termin t={t} lang={lang} />) : <div class="empty">{u.noEvents}</div>}
+        </div>
+      </div>
+      <aside class="aside">
+        <h3>{T.subscribe}</h3>
+        <p style="margin:.3rem 0;color:var(--muted);font-size:.92rem">{T.subText}</p>
+        <a href="/termine.ics">{T.ics}</a>
+      </aside>
+    </div>
+    <h2>{T.news}</h2>
+    <div class="grid">
+      {news.map((n) => <Card lang={lang} href={n.href} title={n.title} meta={fmtDate(n.date, undefined, lang)} text={n.summary} icon="◷" />)}
+    </div>
+    {lang === 'en' && <p class="meta" style="margin-top:1rem;color:var(--muted)">{T.none}</p>}
+  </div>
+</Base>

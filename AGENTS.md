@@ -4,7 +4,8 @@ Dorfwebseite, Astro 5, statisch. Jeder Push auf `main` geht in 1–2 Minuten liv
 
 ## Grundregeln
 
-- Sprache Deutsch, kurz und freundlich, Du-Form nur in Aufrufen („Komm vorbei“), sonst neutral.
+- Deutsch ist Standard, Englisch läuft parallel unter `/en/`. Kurz und freundlich, Du-Form nur in Aufrufen („Komm vorbei“), sonst neutral.
+- Jede neue oder geänderte Seite bekommt ihre englische Fassung im selben Commit (siehe „Englisch“). Namen von Vereinen, Betrieben und Straßen bleiben deutsch.
 - Keine fremden Texte wörtlich übernehmen (Zeitungen, andere Webseiten). Selbst formulieren, Quelle verlinken.
 - Fotos nur mit geklärten Rechten. Fotograf als `© Name` angeben.
 - Keine personenbezogenen Daten ohne Einverständnis (private Telefonnummern, Adressen).
@@ -43,6 +44,19 @@ Felder siehe `orte` in `src/content.config.ts` (`typ`: `unterkunft` · `gastrono
 
 **Themenseite** (Müllplan, Busfahrplan, Feuerwehr, Schloss …) → `src/content/seiten/<slug>.md`,
 `bereich` ist einer von `dorfleben` · `entdecken` · `zu-gast` · `buergerinfo`.
+
+## Englisch
+
+Deutsch an der Wurzel, Englisch unter `/en/` mit englischen Pfaden (`/en/discover/`, `/en/visit/`, `/en/village-life/`, `/en/residents/`, `/en/news/`, `/en/business/`). Der Umschalter DE/EN führt immer zur selben Seite in der anderen Sprache.
+
+| Inhalt | Englische Fassung |
+|---|---|
+| Themenseite `seiten/<slug>.md` | eigene Datei `src/content/seiten-en/<englischer-slug>.md` mit `de: <slug>`, `title`, `teaser`, optional `fakten`, `status`, darunter der Text. Bereich, Reihenfolge und Bild kommen aus der deutschen Datei. Der Dateiname ist die englische URL. |
+| Meldung `news/<id>.md` | optional `src/content/news-en/<englischer-slug>.md` mit `de: <id>`, `title`, `summary`. Ohne Übersetzung erscheint die Meldung nur auf Deutsch. |
+| Termin, Ort, Verein | im selben Eintrag ein Block `en:` mit den übersetzten Feldern, z. B. `en: { title: …, kurz: …, ort: … }`. Fehlt ein Feld, zeigt die englische Seite das deutsche. |
+| Feste Texte (Menü, Knöpfe, Startseite) | `src/i18n.ts`, `src/data/site.ts` (Bereiche, Service-Menü), `src/views/Home.astro` |
+
+Zeigt `de:` auf eine Datei, die es nicht gibt, bricht der Build ab.
 
 ## Status
 

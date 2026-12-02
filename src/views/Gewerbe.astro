@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Ort from '../components/Ort.astro';
+import { getCollection } from 'astro:content';
+import { bereich, foto } from '../data/site';
+import { url, other, tx, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const b = bereich('gewerbe');
+const T = {
+  de: { other: 'Sonstiges', empty: 'Das Verzeichnis wird gerade aufgebaut. Die Einträge aus der bisherigen App folgen.', missing: 'Ihr Betrieb fehlt? Bald hier eintragen lassen.' },
+  en: { other: 'Other', empty: 'The directory is being set up. Entries from the previous app will follow.', missing: 'Your business is missing? You can soon add it here.' },
+}[lang];
+const betriebe = (await getCollection('orte', (o) => o.data.typ === 'gewerbe')).sort((a, c) => a.data.name.localeCompare(c.data.name));
+const br = (o: any) => tx(lang, o.data, 'branche') ?? T.other;
+const branchen = [...new Set(betriebe.map(br))].sort();
+---
+<Base lang={lang} alt={url(other(lang), 'gewerbe')} title={b[lang].label} description={b[lang].intro} current="gewerbe">
+  <section class="hero small" style={`background-image:url('${foto(b.bild) ?? ''}')`}>
+    <div class="wrap"><h1>{b[lang].label}</h1><p>{b[lang].intro}</p></div>
+  </section>
+  <div class="wrap section">
+    {betriebe.length === 0
+      ? <div class="empty">{T.empty}<br />{T.missing}</div>
+      : branchen.map((x) => (
+          <>
+            <h2>{x}</h2>
+            <div class="grid">{betriebe.filter((o) => br(o) === x).map((o) => <Ort o={o} lang={lang} />)}</div>
+          </>
+        ))}
+  </div>
+</Base>

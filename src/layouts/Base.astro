@@ -1,25 +1,45 @@
 ---
 // Grundgerüst aller Seiten: Kopf, Navigation (oben, mobil als Tab-Leiste wie eine App), Footer, PWA, Matomo.
+// Zweisprachig: lang steuert Texte und Pfade, alt ist dieselbe Seite in der anderen Sprache (Sprachumschalter, hreflang).
 import '../styles/global.css';
 import { site, bereiche, service, matomo, indexable, bereich } from '../data/site';
+import { ui, url, home, other, type Lang, type Pfad } from '../i18n';
+import { seitenPaare } from '../data/paare';
 
-interface Props { title?: string; description?: string; current?: string }
-const { title, description = site.description, current } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.claim}`;
+// links=false für Seiten ohne feste Adresse (404): dann weder canonical noch hreflang.
+interface Props { title?: string; description?: string; current?: string; lang?: Lang; alt?: string; links?: boolean }
+const { title, current, lang = 'de', links = true } = Astro.props;
+const t = ui[lang];
+const description = Astro.props.description ?? t.description;
+const alt = Astro.props.alt ?? home(other(lang));
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${t.claim}`;
+const here = Astro.url.pathname;
+const deUrl = lang === 'de' ? here : alt;
+const enUrl = lang === 'en' ? here : alt;
 // Schaufenster zuerst: Bereiche für Gäste vorn, Bürgerinfo als Service-Menü.
-const navOrder = ['entdecken', 'zu-gast', 'dorfleben', 'aktuelles', 'gewerbe'];
-const tabs = ['entdecken', 'zu-gast', 'aktuelles'];
+const navOrder = ['entdecken', 'zu-gast', 'dorfleben', 'aktuelles', 'gewerbe'] as Pfad[];
+const tabs = ['entdecken', 'zu-gast', 'aktuelles'] as Pfad[];
 const serviceAktiv = current === 'buergerinfo';
+const { deZuEn } = await seitenPaare();
+const svcHref = (x: (typeof service)[number]) =>
+  lang === 'en' ? url('en', x.bereich, deZuEn.get(x.seite)) : url('de', x.bereich, x.seite);
+const label = (slug: string) => bereich(slug)[lang].label;
+const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
 ---
 <!doctype html>
-<html lang="de">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {!indexable && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="canonical" href={new URL(Astro.url.pathname, site.url)} />
+  {links && <>
+    <link rel="canonical" href={new URL(here, site.url)} />
+    <link rel="alternate" hreflang="de" href={new URL(deUrl, site.url)} />
+    <link rel="alternate" hreflang="en" href={new URL(enUrl, site.url)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(deUrl, site.url)} />
+  </>}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -47,23 +67,24 @@ const serviceAktiv = current === 'buergerinfo';
 <body class={indexable ? "" : "vorschau"}>
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="/">
+      <a class="brand" href={home(lang)}>
         <img src="/favicon.svg" alt="" width="34" height="34" />
-        <span><b>{site.name}</b><small>{site.claim}</small></span>
+        <span><b>{site.name}</b><small>{t.claim}</small></span>
       </a>
-      <nav class="mainnav" aria-label="Hauptnavigation">
+      <nav class="mainnav" aria-label={t.mainNav}>
         {navOrder.map((slug) => (
-          <a href={`/${slug}/`} aria-current={current === slug ? 'page' : undefined}>{bereich(slug).label}</a>
+          <a href={url(lang, slug)} aria-current={current === slug ? 'page' : undefined}>{label(slug)}</a>
         ))}
       </nav>
       <details class="svc">
-        <summary aria-current={serviceAktiv ? 'page' : undefined}>Bürgerservice</summary>
+        <summary aria-current={serviceAktiv ? 'page' : undefined}>{t.service}</summary>
         <div class="svc-panel">
-          {service.map((x) => <a href={x.href}><span>{x.icon}</span>{x.label}</a>)}
-          <a class="all" href="/buergerinfo/">Alle Bürgerinfos →</a>
+          {service.map((x) => <a href={svcHref(x)}><span>{x.icon}</span>{x[lang]}</a>)}
+          <a class="all" href={url(lang, 'buergerinfo')}>{t.allService} →</a>
         </div>
       </details>
-      <a class="sos" href="/buergerinfo/notrufe/" title="Notrufe">112</a>
+      <a class="langsw" href={alt} hreflang={other(lang)} lang={other(lang)} title={t.switchTo}>{t.switchShort}</a>
+      <a class="sos" href={notrufHref} title={t.emergency}>112</a>
     </div>
   </header>
 
@@ -72,34 +93,35 @@ const serviceAktiv = current === 'buergerinfo';
   <footer class="foot">
     <div class="wrap foot-in">
       <div>
-        <b>{site.name}</b><br />Gemeinde im {site.amt.name}<br />Landkreis Ludwigslust-Parchim<br><small>Fotos: © Stefan Sturm</small>
+        <b>{site.name}</b><br />{t.municipality} {site.amt.name}<br />{t.district}<br><small>{t.photos}</small>
       </div>
-      <nav aria-label="Bereiche">
-        {bereiche.map((b) => <a href={`/${b.slug}/`}>{b.label}</a>)}
+      <nav aria-label={t.areas}>
+        {bereiche.map((b) => <a href={url(lang, b.slug)}>{b[lang].label}</a>)}
       </nav>
-      <nav aria-label="Rechtliches">
-        <a href="/impressum/">Impressum</a>
-        <a href="/datenschutz/">Datenschutz</a>
+      <nav aria-label={t.legalNav}>
+        <a href={url(lang, 'impressum')}>{t.legal}</a>
+        <a href={url(lang, 'datenschutz')}>{t.privacy}</a>
         <a href={site.amt.url}>{site.amt.name}</a>
+        <a href={alt} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
       </nav>
     </div>
   </footer>
 
-  <nav class="tabbar" aria-label="Schnellnavigation">
-    <a href="/" aria-current={!current ? 'page' : undefined}><span>⌂</span>Start</a>
-    {tabs.map((slug) => {
-      const b = bereich(slug);
-      return <a href={`/${b.slug}/`} aria-current={current === slug ? 'page' : undefined}><span>{b.icon}</span>{b.label}</a>;
-    })}
+  <nav class="tabbar" aria-label={t.quickNav}>
+    <a href={home(lang)} aria-current={!current ? 'page' : undefined}><span>⌂</span>{t.start}</a>
+    {tabs.map((slug) => (
+      <a href={url(lang, slug)} aria-current={current === slug ? 'page' : undefined}><span>{bereich(slug).icon}</span>{label(slug)}</a>
+    ))}
     <details class="svc tab">
-      <summary aria-current={serviceAktiv ? 'page' : undefined}><span>☰</span>Service</summary>
+      <summary aria-current={serviceAktiv ? 'page' : undefined}><span>☰</span>{t.serviceTab}</summary>
       <div class="svc-panel">
-        <b>Bürgerservice</b>
-        {service.map((x) => <a href={x.href}><span>{x.icon}</span>{x.label}</a>)}
-        <b>Mehr</b>
-        <a href="/dorfleben/"><span>♣</span>Dorfleben</a>
-        <a href="/gewerbe/"><span>⚒</span>Gewerbe</a>
-        <a href="/buergerinfo/"><span>ℹ</span>Alle Bürgerinfos</a>
+        <b>{t.service}</b>
+        {service.map((x) => <a href={svcHref(x)}><span>{x.icon}</span>{x[lang]}</a>)}
+        <b>{t.more}</b>
+        <a href={url(lang, 'dorfleben')}><span>♣</span>{label('dorfleben')}</a>
+        <a href={url(lang, 'gewerbe')}><span>⚒</span>{label('gewerbe')}</a>
+        <a href={url(lang, 'buergerinfo')}><span>ℹ</span>{t.allService}</a>
+        <a href={alt} hreflang={other(lang)} lang={other(lang)}><span>⇆</span>{t.switchTo}</a>
       </div>
     </details>
   </nav>

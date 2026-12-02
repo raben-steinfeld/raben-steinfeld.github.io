@@ -1,0 +1,9 @@
+---
+import Bereich from '../../../views/Bereich.astro';
+import { pfadEn, keyFromEn, type Pfad } from '../../../i18n';
+
+export function getStaticPaths() {
+  return (['dorfleben', 'entdecken', 'zu-gast', 'buergerinfo'] as Pfad[]).map((b) => ({ params: { bereich: pfadEn(b) } }));
+}
+---
+<Bereich lang="en" slug={keyFromEn(Astro.params.bereich!)} />

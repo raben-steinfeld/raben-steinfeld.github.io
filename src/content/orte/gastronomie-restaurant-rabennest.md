@@ -7,6 +7,8 @@ telefon: "03860 8011"
 web: "https://www.restaurant-rabennest.de"
 lage: "im Ort"
 status: "entwurf"
+en:
+  kurz: "Restaurant at Hotel Rabennest."
 ---
 
 

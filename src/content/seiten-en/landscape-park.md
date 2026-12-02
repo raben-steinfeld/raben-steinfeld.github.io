@@ -1,0 +1,18 @@
+---
+de: landschaftspark
+title: "Landscape park at the lodge"
+teaser: "An English-style park by court gardener Theodor Klett, overlooking Lake Schwerin."
+fakten: ["Laid out 1851 to 1861", "Always open", "Free entry", "Wheelchair-accessible paths"]
+status: entwurf
+---
+From 1849 the grand-ducal family spent their summers on their model estate in Raben Steinfeld. In 1851 they commissioned court gardener Theodor Klett to create a landscape park in the English style. It was finished ten years later.
+
+Klett worked the mighty old pasture oaks into the design. Today they are known as the Raben Steinfeld oaks. He added limes, maples, catalpas and tulip trees. In spring the ground is covered with wood anemones, woodruff and lily of the valley.
+
+## What remains
+
+- The thatched pavilion in what is now the cemetery, rebuilt in 2006.
+- The stump of the old water tower.
+- The old pump house. Today it is home to bats and offers the best view of the lake.
+
+The park is open around the clock. Plenty of benches invite you to stay a while.

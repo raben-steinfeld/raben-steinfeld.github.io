@@ -15,35 +15,42 @@ export const site = {
   amt: { name: 'Amt Crivitz', url: 'https://www.amt-crivitz.de' },
 };
 
-// Die sechs Bereiche. Reihenfolge = Navigation. Bilder: Altseite, © Stefan Sturm, nur Vorschau bis Rechte geklärt.
+// Die sechs Bereiche. Reihenfolge = Navigation. Schlüssel = deutscher Slug, Pfade je Sprache in src/i18n.ts.
 export const bereiche = [
-  { slug: 'aktuelles', label: 'Aktuelles', icon: '◷', bild: '/fotos/start2.jpg',
-    intro: 'Meldungen und Termine aus dem Dorf.' },
-  { slug: 'dorfleben', label: 'Dorfleben', icon: '♣', bild: '/fotos/start1.jpg',
-    intro: 'Vereine, Feuerwehr, Freizeit und Kultur. Wer hier mitmacht und wie man dazukommt.' },
-  { slug: 'entdecken', label: 'Entdecken', icon: '✦', bild: '/fotos/start4.jpg',
-    intro: 'Jagdschloss, Gestütswärterhäuser, 34 uralte Eichen und viel Natur zwischen zwei Seen.' },
-  { slug: 'zu-gast', label: 'Zu Gast', icon: '⌂', bild: '/fotos/start7.jpg',
-    intro: 'Übernachten, essen, ankommen. Und was sich in der Nähe lohnt.' },
-  { slug: 'buergerinfo', label: 'Bürgerinfo', icon: 'ℹ', bild: '',
-    intro: 'Müllplan, Busfahrplan, Verwaltung, Notrufe. Alles, was man im Alltag braucht.' },
-  { slug: 'gewerbe', label: 'Gewerbe', icon: '⚒', bild: '',
-    intro: 'Betriebe und Dienstleister aus Raben Steinfeld.' },
+  { slug: 'aktuelles', icon: '◷', bild: '/fotos/start2.jpg',
+    de: { label: 'Aktuelles', intro: 'Meldungen und Termine aus dem Dorf.' },
+    en: { label: 'News', intro: 'News and events from the village.' } },
+  { slug: 'dorfleben', icon: '♣', bild: '/fotos/start1.jpg',
+    de: { label: 'Dorfleben', intro: 'Vereine, Feuerwehr, Freizeit und Kultur. Wer hier mitmacht und wie man dazukommt.' },
+    en: { label: 'Village life', intro: 'Clubs, fire brigade, leisure and culture. Who takes part and how to join in.' } },
+  { slug: 'entdecken', icon: '✦', bild: '/fotos/start4.jpg',
+    de: { label: 'Entdecken', intro: 'Jagdschloss, Gestütswärterhäuser, 34 uralte Eichen und viel Natur zwischen zwei Seen.' },
+    en: { label: 'Discover', intro: 'A hunting lodge, the stud keepers\' cottages, 34 ancient oaks and plenty of nature between two lakes.' } },
+  { slug: 'zu-gast', icon: '⌂', bild: '/fotos/start7.jpg',
+    de: { label: 'Zu Gast', intro: 'Übernachten, essen, ankommen. Und was sich in der Nähe lohnt.' },
+    en: { label: 'Visit', intro: 'Where to stay, where to eat, how to get here. And what is worth seeing nearby.' } },
+  { slug: 'buergerinfo', icon: 'ℹ', bild: '',
+    de: { label: 'Bürgerinfo', intro: 'Müllplan, Busfahrplan, Verwaltung, Notrufe. Alles, was man im Alltag braucht.' },
+    en: { label: 'Residents', intro: 'Waste collection, bus timetable, administration, emergency numbers. Everything for everyday life.' } },
+  { slug: 'gewerbe', icon: '⚒', bild: '',
+    de: { label: 'Gewerbe', intro: 'Betriebe und Dienstleister aus Raben Steinfeld.' },
+    en: { label: 'Business', intro: 'Businesses and services in Raben Steinfeld.' } },
 ] as const;
 export type BereichSlug = (typeof bereiche)[number]['slug'];
 export const bereich = (slug: string) => bereiche.find((b) => b.slug === slug)!;
 
 // Bürgerservice: schneller Einstieg aus der Navigation (Desktop-Menü, mobil Tab „Service“).
+// seite = Dateiname in src/content/seiten/ (deutsche ID); die englische URL kommt aus der Übersetzung.
 export const service = [
-  { label: 'Müllplan', href: '/buergerinfo/muellplan/', icon: '♻' },
-  { label: 'Busfahrplan', href: '/buergerinfo/busfahrplan/', icon: '⇄' },
-  { label: 'Notrufe', href: '/buergerinfo/notrufe/', icon: '✚' },
-  { label: 'Baustellen & Sperrungen', href: '/buergerinfo/verkehr/', icon: '⚠' },
-  { label: 'Verwaltung & Amt', href: '/buergerinfo/verwaltung/', icon: '⚑' },
-  { label: 'Kita & Schule', href: '/buergerinfo/kita-schule/', icon: '✎' },
-  { label: 'Gesundheit', href: '/buergerinfo/gesundheit/', icon: '♥' },
-  { label: 'Feuerwehr', href: '/dorfleben/feuerwehr/', icon: '▲' },
-];
+  { bereich: 'buergerinfo', seite: 'muellplan', icon: '♻', de: 'Müllplan', en: 'Waste collection' },
+  { bereich: 'buergerinfo', seite: 'busfahrplan', icon: '⇄', de: 'Busfahrplan', en: 'Bus timetable' },
+  { bereich: 'buergerinfo', seite: 'notrufe', icon: '✚', de: 'Notrufe', en: 'Emergency numbers' },
+  { bereich: 'buergerinfo', seite: 'verkehr', icon: '⚠', de: 'Baustellen & Sperrungen', en: 'Roadworks & closures' },
+  { bereich: 'buergerinfo', seite: 'verwaltung', icon: '⚑', de: 'Verwaltung & Amt', en: 'Administration' },
+  { bereich: 'buergerinfo', seite: 'kita-schule', icon: '✎', de: 'Kita & Schule', en: 'Childcare & school' },
+  { bereich: 'buergerinfo', seite: 'gesundheit', icon: '♥', de: 'Gesundheit', en: 'Health' },
+  { bereich: 'dorfleben', seite: 'feuerwehr', icon: '▲', de: 'Feuerwehr', en: 'Fire brigade' },
+] as const;
 
 export const notrufe = [
   { label: 'Feuerwehr & Rettung', nr: '112' },
@@ -51,8 +58,8 @@ export const notrufe = [
   { label: 'Ärztlicher Bereitschaftsdienst', nr: '116117' },
 ];
 
-export const fmtDate = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) =>
-  d.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', ...opts });
+export const fmtDate = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }, lang: 'de' | 'en' = 'de') =>
+  d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-DE', { timeZone: 'Europe/Berlin', ...opts });
 
 // Fotos mit ungeklärten Rechten liegen nur lokal in public/fotos/ (gitignored).
 // Fehlt eine Datei, zeigt die Seite Farbfläche statt kaputtem Bild.
