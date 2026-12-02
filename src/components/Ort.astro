@@ -1,17 +1,25 @@
 ---
+// Eintrag für Gäste: Foto (falls vorhanden), Kurztext, Aktionen Anrufen · Route · Website.
+import { foto } from '../data/site';
 interface Props { o: any }
 const d = Astro.props.o.data;
-const host = d.web ? d.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : undefined;
+const bild = foto(d.bild);
+const tel = d.telefon?.replace(/[^\d+]/g, '');
+const route = d.adresse ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(d.adresse)}` : undefined;
 ---
-<div class="card"><div class="body">
-  <h3>{d.name} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{d.status}</span>}</h3>
-  {(d.branche || d.lage === 'Umgebung') && <div class="meta">{[d.branche, d.lage === 'Umgebung' ? 'Umgebung' : null].filter(Boolean).join(' · ')}</div>}
-  {d.kurz && <p>{d.kurz}</p>}
-  {d.adresse && <p>{d.adresse}</p>}
-  <p>
-    {d.telefon && <a href={`tel:${d.telefon.replace(/\s/g, '')}`}>{d.telefon}</a>}
-    {d.telefon && d.email && ' · '}
-    {d.email && <a href={`mailto:${d.email}`}>E-Mail</a>}
-  </p>
-  {host && <p><a href={d.web}>{host}</a></p>}
-</div></div>
+<div class="card">
+  {bild && <div class="pic" style={`background-image:url('${bild}')`}></div>}
+  <div class="body">
+    <span class={`tag ${d.lage === 'Umgebung' ? 'weit' : ''}`}>{d.lage === 'Umgebung' ? (d.ort ? `in der Nähe · ${d.ort}` : 'in der Nähe') : 'im Ort'}</span>
+    <h3>{d.name} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{d.status}</span>}</h3>
+    {d.branche && <div class="meta">{d.branche}</div>}
+    {d.kurz && <p>{d.kurz}</p>}
+    {d.adresse && <p class="meta" style="margin-top:.4rem">{d.adresse}</p>}
+    <div class="actions">
+      {tel && <a class="primary" href={`tel:${tel}`}>Anrufen</a>}
+      {route && <a href={route}>Route</a>}
+      {d.web && <a href={d.web}>Website</a>}
+      {d.email && <a href={`mailto:${d.email}`}>E-Mail</a>}
+    </div>
+  </div>
+</div>

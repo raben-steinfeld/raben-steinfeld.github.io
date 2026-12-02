@@ -1,12 +1,15 @@
 ---
 // Grundgerüst aller Seiten: Kopf, Navigation (oben, mobil als Tab-Leiste wie eine App), Footer, PWA, Matomo.
 import '../styles/global.css';
-import { site, bereiche, matomo, indexable } from '../data/site';
+import { site, bereiche, service, matomo, indexable, bereich } from '../data/site';
 
 interface Props { title?: string; description?: string; current?: string }
 const { title, description = site.description, current } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.claim}`;
-const tabs = ['aktuelles', 'dorfleben', 'entdecken', 'buergerinfo'];
+// Schaufenster zuerst: Bereiche für Gäste vorn, Bürgerinfo als Service-Menü.
+const navOrder = ['entdecken', 'zu-gast', 'dorfleben', 'aktuelles', 'gewerbe'];
+const tabs = ['entdecken', 'zu-gast', 'aktuelles'];
+const serviceAktiv = current === 'buergerinfo';
 ---
 <!doctype html>
 <html lang="de">
@@ -49,10 +52,17 @@ const tabs = ['aktuelles', 'dorfleben', 'entdecken', 'buergerinfo'];
         <span><b>{site.name}</b><small>{site.claim}</small></span>
       </a>
       <nav class="mainnav" aria-label="Hauptnavigation">
-        {bereiche.map((b) => (
-          <a href={`/${b.slug}/`} aria-current={current === b.slug ? 'page' : undefined}>{b.label}</a>
+        {navOrder.map((slug) => (
+          <a href={`/${slug}/`} aria-current={current === slug ? 'page' : undefined}>{bereich(slug).label}</a>
         ))}
       </nav>
+      <details class="svc">
+        <summary aria-current={serviceAktiv ? 'page' : undefined}>Bürgerservice</summary>
+        <div class="svc-panel">
+          {service.map((x) => <a href={x.href}><span>{x.icon}</span>{x.label}</a>)}
+          <a class="all" href="/buergerinfo/">Alle Bürgerinfos →</a>
+        </div>
+      </details>
       <a class="sos" href="/buergerinfo/notrufe/" title="Notrufe">112</a>
     </div>
   </header>
@@ -77,10 +87,27 @@ const tabs = ['aktuelles', 'dorfleben', 'entdecken', 'buergerinfo'];
 
   <nav class="tabbar" aria-label="Schnellnavigation">
     <a href="/" aria-current={!current ? 'page' : undefined}><span>⌂</span>Start</a>
-    {tabs.map((s) => {
-      const b = bereiche.find((x) => x.slug === s)!;
-      return <a href={`/${b.slug}/`} aria-current={current === s ? 'page' : undefined}><span>{b.icon}</span>{b.label}</a>;
+    {tabs.map((slug) => {
+      const b = bereich(slug);
+      return <a href={`/${b.slug}/`} aria-current={current === slug ? 'page' : undefined}><span>{b.icon}</span>{b.label}</a>;
     })}
+    <details class="svc tab">
+      <summary aria-current={serviceAktiv ? 'page' : undefined}><span>☰</span>Service</summary>
+      <div class="svc-panel">
+        <b>Bürgerservice</b>
+        {service.map((x) => <a href={x.href}><span>{x.icon}</span>{x.label}</a>)}
+        <b>Mehr</b>
+        <a href="/dorfleben/"><span>♣</span>Dorfleben</a>
+        <a href="/gewerbe/"><span>⚒</span>Gewerbe</a>
+        <a href="/buergerinfo/"><span>ℹ</span>Alle Bürgerinfos</a>
+      </div>
+    </details>
   </nav>
+  <script is:inline>
+    // Service-Menü schließt bei Klick daneben.
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('details.svc[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    });
+  </script>
 </body>
 </html>

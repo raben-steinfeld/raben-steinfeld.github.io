@@ -58,6 +58,8 @@ const orte = defineCollection({
     telefon: z.string().optional(),
     email: z.string().optional(),
     web: z.string().optional(),
+    ort: z.string().optional(),
+    bild: z.string().optional(),
     status,
   }),
 });

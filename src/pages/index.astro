@@ -1,45 +1,118 @@
 ---
+// Startseite als Schaufenster: das Dorf erzählen, nicht verwalten. Services liegen in der Navigation.
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
 import Termin from '../components/Termin.astro';
 import { getCollection } from 'astro:content';
-import { site, bereiche, fmtDate, foto } from '../data/site';
+import { site, fmtDate, foto } from '../data/site';
 
+const bg = (p: string) => `background-image:url('${foto(p) ?? ''}')`;
 const now = new Date();
-const termine = (await getCollection('termine')).filter((t) => (t.data.ende ?? t.data.start) >= now)
+const termine = (await getCollection('termine')).filter((t) => t.data.status !== 'fehlt' && (t.data.ende ?? t.data.start) >= now)
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf()).slice(0, 3);
 const news = (await getCollection('news', (n) => !n.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
-const highlights = (await getCollection('seiten', (s) => s.data.bereich === 'entdecken' && !!s.data.bild && s.data.status !== 'fehlt'))
-  .sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const vereine = (await getCollection('vereine')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
+const hotels = (await getCollection('orte', (o) => o.data.typ === 'unterkunft' && o.data.lage === 'im Ort'));
 ---
 <Base>
-  <section class="hero" style={`background-image:url('${foto('/fotos/start5.jpg') ?? ''}')`}>
+  <section class="hero" style={bg('/fotos/start5.jpg')}>
     <div class="wrap">
-      <div class="eyebrow">Willkommen</div>
+      <div class="eyebrow">Am Schweriner See · seit 1410</div>
       <h1>{site.name}</h1>
-      <p>Ein Dorf zwischen Schweriner und Pinnower See. Gestütswärterhäuser im englischen Stil, ein Jagdschloss, 34 uralte Eichen und Wald bis ans Ufer.</p>
+      <p>Zwischen zwei Seen. Ein Jagdschloss, zwölf Backsteinhäuser im englischen Stil, 34 uralte Eichen und Wald bis ans Ufer.</p>
+      <div class="hero-cta">
+        <a class="btn" href="/entdecken/">Das Dorf entdecken</a>
+        <a class="btn ghost" href="/zu-gast/">Zu Gast sein</a>
+      </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <nav class="quick" aria-label="Schnellzugriff">
-      <a href="/aktuelles/"><span>◷</span>Termine</a>
-      <a href="/buergerinfo/muellplan/"><span>♻</span>Müllplan</a>
-      <a href="/buergerinfo/busfahrplan/"><span>⇄</span>Busfahrplan</a>
-      <a href="/dorfleben/feuerwehr/"><span>⚑</span>Feuerwehr</a>
-      <a class="alarm" href="/buergerinfo/notrufe/"><span>✚</span>Notrufe</a>
-    </nav>
+  <section class="wrap intro">
+    <div class="eyebrow">Willkommen</div>
+    <p class="big">Ein Dorf mit großherzoglicher Vergangenheit, viel Natur und kurzen Wegen nach Schwerin.</p>
+    <div class="stats">
+      <div><b>1410</b><span>erste Erwähnung</span></div>
+      <div><b>34</b><span>Eichen als Naturdenkmal</span></div>
+      <div><b>2</b><span>Seen vor der Tür</span></div>
+      <div><b>48 %</b><span>unter Naturschutz</span></div>
+    </div>
+  </section>
 
-    <section class="section">
+  <section class="wrap feature">
+    <div class="feature-img" style={bg('/fotos/schloss4.jpg')}></div>
+    <div>
+      <div class="eyebrow">Jagdschloss</div>
+      <h2>Sommerresidenz der Großherzöge</h2>
+      <p>1886/87 von Hermann Willebrand im Stil der Neugotik gebaut. Später Forstschule, lange leer, seit 2019 wieder im Besitz der Gemeinde. Dahinter liegt ein englischer Landschaftspark mit Blick auf den Schweriner See.</p>
+      <div class="hero-cta"><a class="btn dark" href="/entdecken/schloss/">Zum Schloss</a><a class="btn" style="border:1.5px solid var(--wald)" href="/entdecken/landschaftspark/">Landschaftspark</a></div>
+    </div>
+  </section>
+
+  <section class="wrap feature rev">
+    <div class="feature-img" style={bg('/fotos/eiche.jpg')}></div>
+    <div>
+      <div class="eyebrow">Naturdenkmal</div>
+      <h2>34 Eichen, bis zu 350 Jahre alt</h2>
+      <p>Die Raben Steinfelder Eichen stehen seit 1982 unter Schutz. Vier messen mehr als sieben Meter Umfang. Eine der größten Ansammlungen alter Eichen in Deutschland.</p>
+      <div class="hero-cta"><a class="btn dark" href="/entdecken/eichen/">Zu den Eichen</a></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="eyebrow">Dorfbild</div>
+    <h2 style="margin-top:.3rem">Backstein, Findlinge und Raben</h2>
+    <div class="mosaic">
+      <a href="/entdecken/gestuetswaerterhaeuser/" style={bg('/fotos/gestuet.jpg')}><div><h3>Gestütswärterhäuser</h3><p>Zwölf Häuser von 1863, in Mecklenburg einzigartig.</p></div></a>
+      <a href="/entdecken/rabenkreisel/" style={bg('/fotos/start4.jpg')}><div><h3>Rabenkreisel</h3><p>Vier Raben auf Findlingen.</p></div></a>
+      <a href="/entdecken/findlingsgarten/" style={bg('/fotos/findlinge.jpg')}><div><h3>Findlingsgarten</h3><p>Steine aus der Eiszeit.</p></div></a>
+    </div>
+  </section>
+
+  <section class="band" style={bg('/fotos/start3.jpg')}>
+    <div class="wrap">
+      <div class="eyebrow">Natur</div>
+      <h2>Eisvogel, Kranich, Biber</h2>
+      <p>Laubmischwald, Moore und zwei Seen. Fast die Hälfte der Gemarkung steht unter Natur- oder Landschaftsschutz.</p>
+      <div class="stats"><div><b>65 %</b><span>Laubmischwald</span></div><div><b>960 ha</b><span>Gemarkung</span></div></div>
+      <div class="hero-cta"><a class="btn" href="/entdecken/natur/">Natur entdecken</a><a class="btn ghost" href="/entdecken/wandern-rad/">Wandern & Rad</a></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="eyebrow">Geschichte</div>
+    <h2 style="margin-top:.3rem">Über 800 Jahre am See</h2>
+    <div class="timeline">
+      <div><b>um 1160</b><span>Deutsche Burg am Ort</span></div>
+      <div><b>1410</b><span>Erste urkundliche Erwähnung</span></div>
+      <div><b>1886</b><span>Jagdschloss der Großherzöge</span></div>
+      <div><b>2019</b><span>Schloss zurück an die Gemeinde</span></div>
+    </div>
+    <p style="margin-top:1.5rem"><a href="/entdecken/geschichte/">Die ganze Geschichte →</a></p>
+  </section>
+
+  <section class="wrap feature">
+    <div class="feature-img" style={bg('/fotos/start7.jpg')}></div>
+    <div>
+      <div class="eyebrow">Zu Gast</div>
+      <h2>Ankommen am Wasser</h2>
+      <p>Übernachten am See, essen mit Blick auf Schwerin, und kurze Wege nach Schwerin.</p>
+      <div class="chips">{hotels.map((h) => <a href="/zu-gast/">{h.data.name}</a>)}<a href="/zu-gast/#gastronomie">Gastronomie</a></div>
+      <div class="hero-cta"><a class="btn dark" href="/zu-gast/">Übernachten & Essen</a></div>
+    </div>
+  </section>
+
+  <section class="bg-soft section" style="margin-top:2rem">
+    <div class="wrap">
+      <div class="eyebrow">Dorfleben</div>
+      <h2 style="margin-top:.3rem">Hier ist was los</h2>
+      <div class="chips">{vereine.map((v) => <a href="/dorfleben/">{v.data.name}</a>)}</div>
       <div class="split">
         <div>
-          <div class="eyebrow">Demnächst</div>
-          <h2 style="margin-top:.3rem">Termine</h2>
+          <h3>Termine</h3>
           <div class="list">
             {termine.length ? termine.map((t) => <Termin t={t} />) : <div class="empty">Keine Termine eingetragen.</div>}
           </div>
-          <p><a href="/aktuelles/">Alle Termine und Meldungen →</a></p>
+          <p><a href="/aktuelles/">Alle Termine →</a></p>
         </div>
         <aside class="aside">
           <h3>Neues aus dem Dorf</h3>
@@ -48,31 +121,6 @@ const highlights = (await getCollection('seiten', (s) => s.data.bereich === 'ent
           ))}
         </aside>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">Entdecken</div>
-      <h2 style="margin-top:.3rem">Sehenswertes im Dorf</h2>
-      <div class="grid">
-        {highlights.map((s) => <Card href={`/entdecken/${s.id}/`} title={s.data.title} text={s.data.teaser} bild={s.data.bild} />)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">Alles auf einen Blick</div>
-      <h2 style="margin-top:.3rem">Bereiche</h2>
-      <div class="grid">
-        {bereiche.map((b) => <Card href={`/${b.slug}/`} title={b.label} text={b.intro} bild={b.bild} />)}
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Raben Steinfeld in Zahlen</h2>
-      <ul class="facts">
-        <li>rund 1.074 Einwohner</li><li>960 Hektar</li><li>Oberdorf und Unterdorf</li>
-        <li>65 % Laubmischwald</li><li>48 % Natur- und Landschaftsschutz</li><li>erwähnt seit 1410</li>
-      </ul>
-      <p class="meta" style="color:var(--muted);font-size:.85rem">Einwohnerzahl nicht amtlich, Stand 31.12.2022. Wird aktualisiert.</p>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>

@@ -45,7 +45,7 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
       <>
         <h2>Unterkünfte</h2>
         <div class="grid">{ofTyp('unterkunft').map((o) => <Ort o={o} />)}</div>
-        <h2>Gastronomie</h2>
+        <h2 id="gastronomie">Gastronomie</h2>
         <div class="grid">{ofTyp('gastronomie').map((o) => <Ort o={o} />)}</div>
         <h2>Ausflüge in der Nähe</h2>
         <div class="grid">{ofTyp('ausflug').map((o) => <Ort o={o} />)}</div>
