@@ -282,3 +282,9 @@ h2.branche:first-child { margin-top: 0; }
 .meta.adr { margin-top: .3rem; }
 .card.compact .eyebrow { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--wald); font-weight: 600; margin-bottom: .2rem; }
 .foot .install { background: none; border: 1.5px solid currentColor; color: inherit; border-radius: 999px; padding: .3rem .8rem; font: inherit; font-size: .9rem; cursor: pointer; margin-top: .4rem; justify-self: start; }
+
+/* „Als App installieren“: im Footer als Pille, im mobilen Service-Menü wie ein Menüeintrag. Anleitung erscheint darunter. */
+.svc-panel button.install { display: flex; gap: .7rem; align-items: center; width: 100%; padding: .7rem; border: 0; border-radius: 10px; background: #f0ede4; color: var(--wald); font: inherit; font-size: 1rem; font-weight: 600; text-align: left; cursor: pointer; margin-top: .3rem; }
+.svc-panel button.install span { width: 1.4rem; text-align: center; }
+.install-hint { font-size: .9rem; line-height: 1.4; margin: .4rem .2rem 0; color: var(--fg); }
+.foot .install-hint { color: inherit; opacity: .9; max-width: 22rem; }
