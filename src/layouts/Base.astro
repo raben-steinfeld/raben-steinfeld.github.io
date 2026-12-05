@@ -107,7 +107,6 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
           <a class="all" href={url(lang, 'buergerinfo')}>{t.allService} →</a>
         </div>
       </details>
-      <a class="suche-btn" href={lang === 'en' ? '/en/search/' : '/suche/'} title={lang === 'en' ? 'Search' : 'Suche'} aria-label={lang === 'en' ? 'Search' : 'Suche'}>⌕</a>
       <a class="langsw" href={alt} hreflang={other(lang)} lang={other(lang)} title={t.switchTo}>{t.switchShort}</a>
       <a class="sos" href={notrufHref} title={t.emergency}>{t.emergencyShort}</a>
     </div>
@@ -124,6 +123,7 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
         {bereiche.map((b) => <a href={url(lang, b.slug)}>{b[lang].label}</a>)}
       </nav>
       <nav aria-label={t.legalNav}>
+        <a href={lang === 'en' ? '/en/search/' : '/suche/'}>{lang === 'en' ? 'Search' : 'Suche'}</a>
         <a href={url(lang, 'impressum')}>{t.legal}</a>
         <a href={url(lang, 'datenschutz')}>{t.privacy}</a>
         <a href={site.amt.url}>{site.amt.name}</a>

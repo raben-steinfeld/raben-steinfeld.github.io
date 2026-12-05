@@ -333,22 +333,12 @@ h2.branche:first-child { margin-top: 0; }
 .vg-tag.l { left: .6rem; } .vg-tag.r { right: .6rem; }
 .vergleich figcaption { font-size: .9rem; color: var(--muted); margin-top: .4rem; }
 .vg-box::before { content: '⇔'; position: absolute; top: 50%; left: var(--pos); transform: translate(-50%, -50%); width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #fff; color: var(--wald); display: grid; place-items: center; font-size: 1.1rem; box-shadow: 0 1px 6px rgba(0,0,0,.4); z-index: 2; pointer-events: none; }
-.suche-btn { font-size: 1.3rem; text-decoration: none; color: var(--wald); padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 999px; line-height: 1.2; }
 .orte-karte { margin: 0 0 1.5rem; }
 .orte-karte-map { height: 28rem; border-radius: 12px; overflow: hidden; z-index: 0; }
 @media (max-width: 640px) { .orte-karte-map { height: 22rem; } }
 .orte-legende { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 0; margin: .6rem 0 .2rem; font-size: .9rem; }
 .orte-legende span { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .35rem; vertical-align: -1px; }
 .orte-kat { font-size: .8rem; color: #666; margin: .1rem 0 .3rem; }
-/* Such-Knopf im Kopf: schiebt Sprachwahl und Notrufe nach rechts, passt auch auf schmale Handys */
-@media (max-width: 860px) {
-  .suche-btn { margin-left: auto; }
-  .suche-btn + .langsw { margin-left: .4rem; }
-}
-@media (max-width: 420px) {
-  .suche-btn { font-size: 1.1rem; padding: .05rem .4rem; }
-  .suche-btn ~ .sos { margin-left: .4rem; }
-}
 .orte-legende li { white-space: nowrap; }
 /* Karte im Anreise-Banner (Zu Gast): füllt die Bildhälfte */
 .anreise-map .orte-karte { margin: 0; height: 100%; }
@@ -361,3 +351,5 @@ h2.branche:first-child { margin-top: 0; }
 .orte-liste ul { list-style: none; padding: 0; margin: 0; font-size: .95rem; line-height: 1.6; }
 .orte-tip { min-width: 12rem; max-width: 16rem; z-index: 700; white-space: normal; line-height: 1.35; }
 .orte-tip .orte-kurz { font-size: .82rem; margin-top: .2rem; color: #444; }
+/* Schmale Handys: Sprachwahl ist ausgeblendet (display:none), Notrufe rückt trotzdem an den rechten Rand */
+@media (max-width: 420px) { .langsw + .sos { margin-left: auto; } }

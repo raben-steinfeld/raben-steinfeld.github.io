@@ -35,7 +35,7 @@ punkte.sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: en ? v.en : v.de, farbe: v.farbe }]));
 ---
 <div class="orte-karte">
-  <div class="orte-karte-map" data-punkte={JSON.stringify(punkte)} data-kats={JSON.stringify(kats)} data-mehr={en ? 'Open →' : 'Ansehen →'} data-dorf={en ? 'Raben Steinfeld (village centre)' : 'Raben Steinfeld (Ortsmitte)'} role="region" aria-label={en ? 'Map of all places' : 'Karte aller Orte'}></div>
+  <div class="orte-karte-map" data-punkte={JSON.stringify(punkte)} data-kats={JSON.stringify(kats)} data-dorf={en ? 'Raben Steinfeld (village centre)' : 'Raben Steinfeld (Ortsmitte)'} role="region" aria-label={en ? 'Map of all places' : 'Karte aller Orte'}></div>
   {liste && <>
   <ul class="orte-legende">
     {Object.entries(kats).map(([k, v]: any) => <li><span style={`background:${v.farbe}`}></span>{v.name}</li>)}
