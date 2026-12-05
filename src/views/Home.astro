@@ -180,7 +180,7 @@ const visit = url(lang, 'zu-gast');
     <div class="wrap">
       <div class="eyebrow">{T.lifeEyebrow}</div>
       <h2 style="margin-top:.3rem">{T.lifeH}</h2>
-      <div class="chips">{vereine.map((v) => <a href={url(lang, 'dorfleben')}>{tx(lang, v.data, 'name')}</a>)}</div>
+      <div class="chips">{vereine.map((v) => <a href={`${url(lang, 'dorfleben')}#${v.id}`}>{tx(lang, v.data, 'name')}</a>)}</div>
       <div class="split">
         <div>
           <h3>{T.events}</h3>

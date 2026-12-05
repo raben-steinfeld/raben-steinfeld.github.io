@@ -9,4 +9,4 @@ status: fehlt
 
 *Content from the app to follow: the brigade, vehicles, youth fire brigade, how to join, contact.*
 
-Website: [feuerwehrraben-steinfeld.de](http://www.feuerwehrraben-steinfeld.de) (in German)
+Website: [fire brigade website](https://sites.google.com/view/ffw-raben-steinfeld) · [support association](https://sites.google.com/view/ffw-raben-steinfeld/f%C3%B6rderverein) (in German)

@@ -10,6 +10,9 @@ import { seitenPaare } from '../data/paare';
 
 interface Props { lang: Lang; slug: Pfad }
 const { lang, slug } = Astro.props;
+// Kontaktzeile der Vereine: Telefonnummern anrufbar machen, nicht umbrechen.
+const istTel = (t: string) => /^[0-9 +]+$/.test(t);
+const telHref = (t: string) => 'tel:' + t.replace(/[^0-9+]/g, '');
 const u = ui[lang];
 const b = bereich(slug);
 const txt = b[lang];
@@ -74,10 +77,11 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
           {vereine.map((v) => {
             const kurz = tx(lang, v.data, 'kurz');
             return (
-              <div class="card"><div class="body">
+              <div class="card verein" id={v.id}><div class="body">
                 <h3>{tx(lang, v.data, 'name')}</h3>
                 {kurz ? <p>{kurz}</p> : <p><span class="badge fehlt">{u.textMissing}</span></p>}
-                {v.data.web && <p><a href={v.data.web}>{v.data.web.replace(/^https?:\/\/(www\.)?/, '')}</a></p>}
+                {v.data.kontakt && <p class="kontakt">{v.data.kontakt.split(' · ').map((t, i) => <>{i > 0 && ' · '}{istTel(t) ? <a class="tel" href={telHref(t)}>{t}</a> : t}</>)}</p>}
+                {v.data.web && <p><a class="mehr" href={v.data.web} target="_blank" rel="noopener">{tx(lang, v.data, 'webname') ?? v.data.web.replace(/^https?:\/\/(www\.)?/, '')} ↗</a></p>}
               </div></div>
             );
           })}

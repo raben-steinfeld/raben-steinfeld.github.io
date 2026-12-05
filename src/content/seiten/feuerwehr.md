@@ -11,4 +11,4 @@ status: fehlt
 
 *Inhalte aus der App folgen: Wehr, Fahrzeuge, Jugendfeuerwehr, Mitmachen, Kontakt.*
 
-Web: [feuerwehrraben-steinfeld.de](http://www.feuerwehrraben-steinfeld.de)
+Web: [Website der Feuerwehr](https://sites.google.com/view/ffw-raben-steinfeld) · [Förderverein](https://sites.google.com/view/ffw-raben-steinfeld/f%C3%B6rderverein)

@@ -291,3 +291,10 @@ h2.branche:first-child { margin-top: 0; }
 
 /* Bildnachweis auf großen Titelbildern (freie Lizenzen) */
 .hero-credit { position: absolute; right: .6rem; bottom: .5rem; z-index: 1; font-size: .7rem; color: #fff; background: rgba(0,0,0,.45); padding: .1rem .45rem; border-radius: 4px; text-decoration: none; }
+
+/* Vereine: Sprungziel aus den Chips der Startseite, Kopfzeile nicht verdecken */
+.card.verein { scroll-margin-top: 96px; }
+.card.verein:target { outline: 3px solid var(--wald); outline-offset: 2px; }
+.card.verein .kontakt { font-size: .92rem; color: var(--muted); }
+.card.verein .mehr { font-weight: 600; }
+.card.verein .tel { white-space: nowrap; }
