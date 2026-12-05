@@ -28,13 +28,14 @@ The name joins two things. “Raben” comes from the von Raben family, who shap
 | 2000 | The municipality receives its coat of arms. |
 | 2004 | The Geological Museum opens in the lower village. |
 | 2009 | The boulder garden opens for the Federal Garden Show. |
+| 2013 | The state sells the empty palace by drawing lots to a Swiss property company. |
 | 2019 | The municipality buys back the palace. |
 
 More on the palace, Queen Wilhelmina and the forestry school: [Hunting lodge](/en/discover/hunting-lodge/).
 
 ## 1945: death march and liberation
 
-Of around 33,000 prisoners on the death march from Sachsenhausen, about 18,000 exhausted people reached the Stör near Raben Steinfeld. They were liberated on 2 May 1945. That night, members of the Waffen-SS still murdered 71 prisoners. On 3 May Red Army and US soldiers occupied the village without a fight. For several weeks the Stör and the eastern shore of Lake Schwerin formed the demarcation line between Soviet and Western troops. Four memorials recall this today: [Remembrance 1945](/en/discover/remembrance/).
+Of around 33,000 prisoners on the death march from Sachsenhausen, about 18,000 exhausted people reached the Stör near Raben Steinfeld. On 2 May 1945 they were liberated by tank units of the 2nd Belorussian Front. That night, members of the Waffen-SS still murdered 71 prisoners. On 3 May Red Army and US soldiers occupied the village without a fight. For several weeks the Stör and the eastern shore of Lake Schwerin formed the demarcation line between Soviet and Western troops. Four memorials recall this today: [Remembrance 1945](/en/discover/remembrance/).
 
 ## Coat of arms
 

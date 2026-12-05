@@ -6,7 +6,7 @@ fakten: ["2 May 1945", "18,000 liberated", "71 murdered the night after", "Four 
 status: entwurf
 ---
 
-In April 1945 the SS drove the prisoners of Sachsenhausen concentration camp north-west on death marches. Of around 33,000 people, about 18,000 reached the Stör near Raben Steinfeld, exhausted. Here the march ended on 2 May 1945, and here they were liberated.
+In April 1945 the SS drove the prisoners of Sachsenhausen concentration camp north-west on death marches. Of around 33,000 people, about 18,000 reached the Stör near Raben Steinfeld, exhausted. Here the march ended on 2 May 1945, and here tank units of the 2nd Belorussian Front liberated them.
 
 That night, remaining members of the Waffen-SS still murdered 71 prisoners. On 3 May Red Army and US Army soldiers occupied the village without a fight. For several weeks the Stör and the eastern shore of Lake Schwerin were the demarcation line between Soviet and Western troops.
 

@@ -8,7 +8,13 @@ fakten: ["Umbau 1886/87", "Architekt Hermann Willebrand", "Neorenaissance", "Sei
 status: entwurf
 ---
 
-Unter Großherzog Friedrich Franz III. wurde das ehemalige Jagdschloss 1886/87 zur Sommerresidenz des Schweriner Hofes umgebaut. Den Entwurf lieferte Hofbaumeister Hermann Willebrand: ein Backsteinbau im Stil der Neorenaissance, hoch über dem Südende des Schweriner Sees, eingebettet in den Landschaftspark von Theodor Klett. Von Willebrand stammen im Dorf auch die Gestütswärterhäuser, Stallgebäude und ein Postgebäude.
+Unter Großherzog Friedrich Franz III. wurde das ehemalige Jagdschloss 1886/87 zur Sommerresidenz des Schweriner Hofes umgebaut. Den Entwurf lieferte Hofbaumeister Hermann Willebrand: ein Backsteinbau im Stil der Neorenaissance, hoch über dem Südende des Schweriner Sees, eingebettet in den Landschaftspark von Theodor Klett. Von Willebrand stammen im Dorf auch die Gestütswärter- und Landarbeiterhäuser, Stallgebäude und ein Postgebäude. Das Schloss gehört mit ihnen zu seinem architektonischen Erbe in Raben Steinfeld. Willebrand wirkte als Hofbaumeister auch maßgeblich am Schweriner Schloss mit.
+
+Eine Quelle nennt 1885 bis 1887 als Bauzeit und spricht von einem Neubau, andere von einem Umbau des älteren Jagdschlosses.
+
+## Damals und heute
+
+Eine historische Postkarte zeigt das Schloss um 1901. An der rechten Seite hatte es damals eine Holzveranda. Sie fehlt heute, ebenso Erker und Loggia.
 
 ## Die Königin der Niederlande auf „Schloss Steinfeld“
 
@@ -30,9 +36,11 @@ Eine Untersuchung für die Sanierung hat 2020 bis 2024 viel Originales gefunden:
 
 ## Leerstand und Rückkauf
 
-Nach 1995 stand das Haus leer. Um 2013 ging es mit Teilen des Parks an eine Schweizer Immobilienfirma. Eine Sanierung blieb aus. 2019 kaufte die Gemeinde das Schloss für 680.000 Euro zurück. Im November 2019 gründete sich der Kultur- und Schlossverein Raben Steinfeld e.V., der die Sanierung begleitet.
+Nach 1995 stand das Haus leer und verfiel zusehends. 2013 verkaufte das Land Mecklenburg-Vorpommern es nach einem Losverfahren, mit Teilen des Parks, an eine Schweizer Immobilienfirma. Eine Sanierung blieb aus, über die Jahre wuchs ein erheblicher Sanierungsstau. Zum Glück blieb das Dach dicht, sodass kein Wasser eindrang. 2019 kaufte die Gemeinde das Schloss für 680.000 Euro zurück. Im November 2019 gründete sich eigens dafür der Kultur- und Schlossverein Raben Steinfeld e.V. Er sammelt Geld für die Sanierung und Restaurierung und informiert auf Facebook (SchlossvereinRabenSteinfeld).
 
 *Aktueller Stand der Sanierung folgt.*
+
+Das Schloss in der Dorfgeschichte, von der Burg um 1160 bis heute: [Zeitleiste](/entdecken/geschichte/).
 
 ## Quellen und zum Weiterlesen
 

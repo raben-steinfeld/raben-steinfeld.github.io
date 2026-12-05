@@ -6,7 +6,13 @@ fakten: ["Rebuilt 1886/87", "Architect Hermann Willebrand", "Neo-Renaissance", "
 status: entwurf
 ---
 
-Under Grand Duke Friedrich Franz III, the former hunting lodge was rebuilt in 1886/87 as a summer residence for the Schwerin court. The design came from court architect Hermann Willebrand: a Neo-Renaissance brick building high above the southern tip of Lake Schwerin, set in Theodor Klett’s landscape park. Willebrand also designed the village’s stud keepers’ cottages, stables and a post building.
+Under Grand Duke Friedrich Franz III, the former hunting lodge was rebuilt in 1886/87 as a summer residence for the Schwerin court. The design came from court architect Hermann Willebrand: a Neo-Renaissance brick building high above the southern tip of Lake Schwerin, set in Theodor Klett’s landscape park. Willebrand also designed the village’s stud keepers’ and farm workers’ cottages, stables and a post building; together with them the palace forms his architectural legacy in Raben Steinfeld. As court architect, Willebrand also played a key part in building Schwerin Palace.
+
+One source gives 1885 to 1887 as the building period and speaks of a new building; others describe a conversion of the older hunting lodge.
+
+## Then and now
+
+A historic postcard shows the palace around 1901. At that time it had a wooden veranda on the right-hand side. It is gone today, as are the oriel and the loggia.
 
 ## The Queen of the Netherlands at “Schloss Steinfeld”
 
@@ -28,9 +34,11 @@ A survey for the restoration (2020 to 2024) found much of the original fabric: t
 
 ## Empty years and buy-back
 
-After 1995 the building stood empty. Around 2013 it was sold, with parts of the park, to a Swiss property company. No restoration followed. In 2019 the municipality bought the palace back for 680,000 euros. In November 2019 the Kultur- und Schlossverein Raben Steinfeld e.V. was founded to support the restoration.
+After 1995 the building stood empty and fell into visible decay. In 2013 the state of Mecklenburg-Vorpommern sold it by drawing lots, together with parts of the park, to a Swiss property company. No restoration followed, and a considerable repair backlog built up over the years. Fortunately the roof stayed watertight, so no water got in. In 2019 the municipality bought the palace back for 680,000 euros. In November 2019 the Kultur- und Schlossverein Raben Steinfeld e.V. was founded for exactly this purpose. It raises money for the restoration and posts news on Facebook (SchlossvereinRabenSteinfeld).
 
 *Restoration update to follow.*
+
+The palace within the village’s history, from the castle around 1160 to today: [timeline](/en/discover/history/).
 
 ## Sources and further reading
 

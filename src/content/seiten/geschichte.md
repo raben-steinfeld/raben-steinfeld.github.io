@@ -30,13 +30,14 @@ Der Name verbindet zwei Dinge. „Raben“ geht auf die Familie von Raben zurüc
 | 2000 | Die Gemeinde erhält ihr Wappen. |
 | 2004 | Das Geologische Museum öffnet im Unterdorf. |
 | 2009 | Der Findlingsgarten öffnet zur Bundesgartenschau. |
+| 2013 | Das Land verkauft das leerstehende Schloss per Losverfahren an eine Schweizer Immobilienfirma. |
 | 2019 | Die Gemeinde kauft das Schloss zurück. |
 
 Mehr zum Schloss, zu Königin Wilhelmina und zur Forstschule: [Jagdschloss](/entdecken/schloss/).
 
 ## 1945: Todesmarsch und Befreiung
 
-Von rund 33.000 Häftlingen des Todesmarschs aus Sachsenhausen erreichten etwa 18.000 entkräftete Menschen die Stör bei Raben Steinfeld. Am 2. Mai 1945 wurden sie befreit. In der Nacht danach ermordeten Angehörige der Waffen-SS noch 71 Häftlinge. Am 3. Mai besetzten Rote Armee und US-Soldaten den Ort ohne Kampf. Einige Wochen lang bildeten die Stör und das Ostufer des Schweriner Sees die Demarkationslinie zwischen den Truppen der Sowjetunion und der Westmächte. Vier Orte erinnern heute daran: [Gedenken 1945](/entdecken/gedenken/).
+Von rund 33.000 Häftlingen des Todesmarschs aus Sachsenhausen erreichten etwa 18.000 entkräftete Menschen die Stör bei Raben Steinfeld. Am 2. Mai 1945 befreiten sie Panzereinheiten der 2. Belorussischen Front. In der Nacht danach ermordeten Angehörige der Waffen-SS noch 71 Häftlinge. Am 3. Mai besetzten Rote Armee und US-Soldaten den Ort ohne Kampf. Einige Wochen lang bildeten die Stör und das Ostufer des Schweriner Sees die Demarkationslinie zwischen den Truppen der Sowjetunion und der Westmächte. Vier Orte erinnern heute daran: [Gedenken 1945](/entdecken/gedenken/).
 
 ## Das Wappen
 

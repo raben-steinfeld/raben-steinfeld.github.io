@@ -2,11 +2,11 @@
 de: eichen
 title: "The Raben Steinfeld oaks"
 teaser: "34 ancient oaks, up to 350 years old. The largest measures 7.75 metres around. Natural monuments since 1982."
-fakten: ["34 natural monuments", "Around 350 years old", "Largest: 7.75 m", "Protected since 1982"]
+fakten: ["34 natural monuments", "300 to 350 years old", "Largest: 7.75 m", "Protected since 1982"]
 status: entwurf
 ---
 
-More than 30 ancient oaks stand around Raben Steinfeld. In 1982 the Schwerin district council listed 34 of them as natural monuments (decision 122/82). Eight measure more than six metres around, four more than seven. Only Ivenack has more oaks over seven metres in Germany. The oldest is probably the “Kindereiche”, the children’s oak.
+More than 30 ancient oaks stand around Raben Steinfeld. In 1982 the Schwerin district council listed 34 of them as natural monuments (decision 122/82). The trees are around 300 to 350 years old. Eight measure more than six metres around, four more than seven, and others five to six metres. Some have since died. It is one of the largest groups of ancient oaks in Germany: only Ivenack has more oaks over seven metres. The oldest is probably the “Kindereiche”, the children’s oak.
 
 ## RS 1 to RS 34
 

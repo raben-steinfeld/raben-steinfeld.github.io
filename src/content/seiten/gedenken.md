@@ -8,7 +8,7 @@ fakten: ["2. Mai 1945", "18.000 Befreite", "71 Ermordete in der Nacht danach", "
 status: entwurf
 ---
 
-Im April 1945 trieb die SS die Häftlinge des KZ Sachsenhausen auf Todesmärsche Richtung Nordwesten. Von rund 33.000 Menschen erreichten etwa 18.000 entkräftet die Stör bei Raben Steinfeld. Hier endete der Marsch am 2. Mai 1945, hier wurden sie befreit.
+Im April 1945 trieb die SS die Häftlinge des KZ Sachsenhausen auf Todesmärsche Richtung Nordwesten. Von rund 33.000 Menschen erreichten etwa 18.000 entkräftet die Stör bei Raben Steinfeld. Hier endete der Marsch am 2. Mai 1945, hier befreiten sie Panzereinheiten der 2. Belorussischen Front.
 
 In der Nacht danach ermordeten verbliebene Angehörige der Waffen-SS noch 71 Häftlinge. Am 3. Mai besetzten Rote Armee und Soldaten der US-Armee den Ort ohne Kampf. Einige Wochen lang waren die Stör und das Ostufer des Schweriner Sees Demarkationslinie zwischen den Truppen der Sowjetunion und der Westmächte.
 
