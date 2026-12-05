@@ -1,0 +1,85 @@
+---
+// Abfuhrtermine aus den ALP-Daten: nächster Termin je Tonne, die kommenden Wochen, Schadstoffmobil, Abo.
+// Gebaut wird nachts neu; ein kleines Skript blendet im Browser trotzdem vergangene Tage aus.
+import { termine, arten, gleich, stand, type Art, type Termin } from '../data/muell';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = {
+  de: { next: 'Nächste Abfuhr', soon: 'Die nächsten Wochen', hazard: 'Schadstoffmobil', sub: 'Kalender abonnieren', subHint: 'Alle Termine erscheinen automatisch im Kalender auf dem Handy. Täglich aktualisiert.', alp: 'Abfallkalender der ALP', app: 'ALP-App mit Erinnerung', stand: 'Stand', source: 'Quelle: Abfallwirtschaft Ludwigslust-Parchim (ALP)', ober: 'Oberdorf', unter: 'Unterdorf', bothSame: 'Gilt für Ober- und Unterdorf.', today: 'heute', tomorrow: 'morgen', clock: ' Uhr', none: 'Zurzeit keine Termine.' },
+  en: { next: 'Next collection', soon: 'The coming weeks', hazard: 'Hazardous waste collection', sub: 'Subscribe to calendar', subHint: 'All dates appear in your phone calendar automatically. Updated daily.', alp: 'ALP waste calendar', app: 'ALP app with reminders', stand: 'Updated', source: 'Source: Abfallwirtschaft Ludwigslust-Parchim (ALP)', ober: 'Upper village', unter: 'Lower village', bothSame: 'Applies to the upper and lower village.', today: 'today', tomorrow: 'tomorrow', clock: '', none: 'No dates at the moment.' },
+}[lang];
+const loc = lang === 'en' ? 'en-GB' : 'de-DE';
+const heute = new Date().toISOString().slice(0, 10);
+const kommend = (l: Termin[]) => l.filter((t) => t.datum >= heute);
+const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T12:00:00').toLocaleDateString(loc, o);
+const tonnen: Art[] = ['rest', 'bio', 'papier', 'gelb'];
+
+const teile = gleich ? [['oberdorf', '']] as const : [['oberdorf', T.ober], ['unterdorf', T.unter]] as const;
+const ansicht = teile.map(([k, label]) => {
+  const l = kommend(termine[k]).filter((t) => t.art !== 'schadstoff');
+  return { label, naechste: (tonnen.map((a) => l.find((t) => t.art === a)).filter(Boolean) as Termin[]).sort((x, y) => x.datum.localeCompare(y.datum)), liste: l.slice(0, 12) };
+});
+const schadstoff = (['oberdorf', 'unterdorf'] as const).flatMap((k) =>
+  kommend(termine[k]).filter((t) => t.art === 'schadstoff').map((t) => ({ ...t, teil: k === 'oberdorf' ? T.ober : T.unter })))
+  .sort((x, y) => (x.datum + x.zeit).localeCompare(y.datum + y.zeit));
+const ics = '/muell.ics';
+---
+<div class="muell" data-heute={heute}>
+  {ansicht.map((a) => (
+    <section>
+      <h2>{T.next}{a.label && ` · ${a.label}`}</h2>
+      {gleich && <p class="hinweis">{T.bothSame}</p>}
+      {a.naechste.length === 0 && <p>{T.none}</p>}
+      <div class="tonnen">
+        {a.naechste.map((t) => (
+          <div class="tonne" data-datum={t.datum} style={`--farbe:${arten[t.art].farbe}`}>
+            <span class="punkt" aria-hidden="true"></span>
+            <b>{arten[t.art][lang]}</b>
+            <span>{fmt(t.datum, { weekday: 'long' })}, {fmt(t.datum, { day: 'numeric', month: 'long' })}</span>
+          </div>
+        ))}
+      </div>
+      <h3>{T.soon}</h3>
+      <ul class="abfuhr">
+        {a.liste.map((t) => (
+          <li data-datum={t.datum}><time datetime={t.datum}>{fmt(t.datum, { weekday: 'short', day: 'numeric', month: 'short' })}</time>
+            <span class="punkt" style={`--farbe:${arten[t.art].farbe}`} aria-hidden="true"></span>{arten[t.art][lang]}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {schadstoff.length > 0 && (
+    <section>
+      <h3>{T.hazard}</h3>
+      <ul class="abfuhr">
+        {schadstoff.map((t) => (
+          <li data-datum={t.datum}><time datetime={t.datum}>{fmt(t.datum, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</time>
+            <span class="punkt" style={`--farbe:${arten.schadstoff.farbe}`} aria-hidden="true"></span>{t.zeit}{T.clock} · {t.teil}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <div class="abo">
+    <div><b>{T.sub}</b><span>{T.subHint}</span></div>
+    <div class="actions">
+      <a class="primary" href={ics} data-webcal>{T.sub}</a>
+      <a href={ics} download>{lang === "en" ? "Download .ics" : ".ics herunterladen"}</a>
+    </div>
+  </div>
+  <p class="quelle">
+    <a href="https://alp.kreis-lup.de/Abfuhrtermine/Abfallkalender/" target="_blank" rel="noopener">{T.alp}</a> ·
+    <a href="https://alp.kreis-lup.de/Abfuhrtermine/Abfall-App/" target="_blank" rel="noopener">{T.app}</a><br />
+    {T.source} · {T.stand} {new Date(stand).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}
+  </p>
+</div>
+<script is:inline>
+  // Vergangene Tage ausblenden, falls der nächtliche Neubau einmal ausfällt.
+  (function () {
+    var h = new Date(); var heute = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
+    // Abo-Knopf als webcal-Link auf die aktuelle Domain, damit Kalender-Apps direkt abonnieren.
+    document.querySelectorAll('.muell [data-webcal]').forEach(function (a) { a.href = 'webcal://' + location.host + '/muell.ics'; });
+    document.querySelectorAll('.muell [data-datum]').forEach(function (el) { if (el.getAttribute('data-datum') < heute) el.remove(); });
+  })();
+</script>

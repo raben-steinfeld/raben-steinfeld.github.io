@@ -5,9 +5,15 @@ import { getCollection, render } from 'astro:content';
 import { bereich, foto } from '../data/site';
 import { url, other, ui, type Lang } from '../i18n';
 import { seitenPaare } from '../data/paare';
+import Muellplan from '../components/Muellplan.astro';
+import Busfahrplan from '../components/Busfahrplan.astro';
+
+// Seiten mit lebenden Daten: Komponente je deutscher Seiten-ID, erscheint über dem Text.
+const widgets: Record<string, any> = { muellplan: Muellplan, busfahrplan: Busfahrplan };
 
 interface Props { lang: Lang; de: any; en?: any }
 const { lang, de, en } = Astro.props;
+const Widget = widgets[de.id];
 const u = ui[lang];
 const entry = lang === 'en' ? en : de;
 const b = bereich(de.data.bereich);
@@ -42,6 +48,7 @@ const bereichHref = url(lang, b.slug);
       <article class="prose">
         {entry.data.status !== 'fertig' && <p><span class={`badge ${entry.data.status}`}>{entry.data.status === 'fehlt' ? u.contentFollows : u.draft}</span></p>}
         {entry.data.fakten.length > 0 && <ul class="facts" style="margin-bottom:1.5rem">{entry.data.fakten.map((f: string) => <li>{f}</li>)}</ul>}
+        {Widget && <Widget lang={lang} />}
         <Content />
       </article>
       <aside class="aside">

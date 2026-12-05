@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "import": "node scripts/import-muell.mjs && node scripts/import-bus.mjs",
+    "prebuild": "npm run import",
     "build": "astro build",
     "preview": "astro preview"
   },

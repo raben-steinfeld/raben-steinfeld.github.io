@@ -67,3 +67,10 @@ Die Marken sieht man nur, solange die Seite nicht freigegeben ist (`SITE_INDEX` 
 ## Rollen
 
 Stefan: Betrieb, Technik, Freigaben. Welf Wustlich: Admin. Weitere Redakteure über Jaide.
+
+## Daten von außen (automatisch, jede Nacht)
+
+- Müllplan: `scripts/import-muell.mjs` holt die Abfuhrtermine der ALP (Gemos WasteBox) für Ober- und Unterdorf → `src/data/muell.json`. Nicht von Hand pflegen.
+- Busfahrplan: `scripts/import-bus.mjs` liest die offenen Fahrplandaten von gtfs.de (DELFI, CC BY 4.0) für die Haltestellen in Raben Steinfeld → `src/data/bus.json`. Linien und PDF-Links stehen in `src/components/Busfahrplan.astro`.
+- Beide laufen vor jedem Build (`npm run build`) und nachts per GitHub Action. Schlägt ein Import fehl, bleiben die alten Daten stehen.
+- Lokal Busdaten neu laden: Zip von https://download.gtfs.de/germany/nv_free/latest.zip laden, dann `GTFS_ZIP=pfad/latest.zip npm run import`.

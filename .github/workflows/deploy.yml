@@ -1,10 +1,13 @@
 # Jeder Push auf main baut die Seite und stellt sie auf GitHub Pages.
+# Zusätzlich jede Nacht: Müllabfuhr (ALP) und Busfahrplan (gtfs.de) neu laden, damit „nächste Termine“ stimmen.
 # Suchmaschinen bleiben gesperrt, bis die Repo-Variable SITE_INDEX=1 gesetzt ist (Go-Live).
 name: Deploy
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'   # 03:30 bzw. 04:30 deutscher Zeit
 permissions:
   contents: read
   pages: write
@@ -20,11 +23,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # Fahrplandaten Nahverkehr Deutschland (DELFI über gtfs.de, CC BY 4.0). Schlägt der Download fehl, bleiben die alten Busdaten.
+      - run: curl -sSfL -o "$RUNNER_TEMP/gtfs.zip" https://download.gtfs.de/germany/nv_free/latest.zip || echo "GTFS-Download fehlgeschlagen"
       - run: npm run build
         env:
           SITE_INDEX: ${{ vars.SITE_INDEX }}
           MATOMO_URL: ${{ vars.MATOMO_URL }}
           MATOMO_SITE_ID: ${{ vars.MATOMO_SITE_ID }}
+          GTFS_ZIP: ${{ runner.temp }}/gtfs.zip
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

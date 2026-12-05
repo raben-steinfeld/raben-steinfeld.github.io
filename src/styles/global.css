@@ -228,3 +228,34 @@ body:not(.vorschau) .badge { display: none; }
 .hint-more { margin: 2rem 0 0; }
 .hint-more a { display: inline-block; font-weight: 600; text-decoration: none; color: var(--wald); border: 1.5px solid var(--line); border-radius: 999px; padding: .55rem 1.1rem; }
 .hint-more a:hover { border-color: var(--wald); }
+
+/* Müllplan */
+.muell h2 { margin-top: 0; margin-bottom: .2rem; }
+.muell .hinweis { margin: 0; }
+.muell .tonnen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0 1.75rem; }
+.muell .tonne { border: 1px solid var(--line); border-left: 6px solid var(--farbe); border-radius: 12px; padding: .8rem 1rem; background: #fff; display: grid; gap: .15rem; }
+.muell .tonne .punkt { display: none; }
+.muell .tonne b { font-size: 1.05rem; }
+.muell .tonne span { color: var(--muted); font-size: .95rem; }
+.muell .abfuhr { list-style: none; padding: 0; margin: .5rem 0 1.5rem; border-top: 1px solid var(--line); }
+.muell .abfuhr li { display: flex; align-items: center; gap: .7rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.muell .abfuhr time { min-width: 9.5rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.muell .punkt { width: .8rem; height: .8rem; border-radius: 50%; background: var(--farbe); flex: none; }
+.muell .abo .actions { margin-top: 0; }
+.muell .abo { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; background: var(--sand, #f3efe6); border-radius: 14px; padding: 1rem 1.2rem; margin: 1.5rem 0 1rem; }
+.muell .abo > div:first-child { display: grid; gap: .2rem; }
+.muell .abo span { color: var(--muted); font-size: .95rem; }
+.muell .hinweis, .muell .quelle { color: var(--muted); font-size: .9rem; }
+
+/* Busfahrplan */
+.bus-hs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin-bottom: 2rem; }
+.bus-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.1rem; }
+.bus-card h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.bus-list { list-style: none; padding: 0; margin: 0; }
+.bus-list li { display: grid; grid-template-columns: 6.2rem 2.6rem 1fr; gap: .4rem; align-items: center; padding: .35rem 0; border-top: 1px solid var(--line); font-size: .95rem; }
+.bus-list li:first-child { border-top: 0; }
+.bus-list time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.bus-linie { display: inline-block; min-width: 2.2rem; text-align: center; background: var(--see); color: #fff; border-radius: 6px; font-weight: 700; font-size: .85rem; padding: .1rem .3rem; }
+.bus-linien { list-style: none; padding: 0; }
+.bus-linien li { display: flex; gap: .8rem; align-items: flex-start; padding: .6rem 0; border-top: 1px solid var(--line); }
+.bus-linien .bus-linie { margin-top: .15rem; }

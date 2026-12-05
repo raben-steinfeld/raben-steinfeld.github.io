@@ -1,0 +1,94 @@
+---
+// Abfahrten aus src/data/bus.json (scripts/import-bus.mjs, GTFS von gtfs.de/DELFI). Statisch gebaut,
+// der Browser blendet vergangene Abfahrten aus und zeigt die nächsten an.
+import daten from '../data/bus.json';
+import { fmtDate } from '../data/site';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = {
+  de: { next: 'Nächste Abfahrten', today: 'Heute', none: 'Heute keine Abfahrten mehr.', more: 'Alle Abfahrten heute',
+        lines: 'Linien', pdf: 'Fahrplan (PDF)', all: 'Alle Fahrpläne der VLP', src: 'Fahrplandaten', stand: 'Stand',
+        hint: 'Planzeiten ohne Verspätungen. Für aktuelle Auskünfte die Fahrplanauskunft nutzen.', toward: 'Richtung',
+        info: 'Fahrplanauskunft' },
+  en: { next: 'Next departures', today: 'Today', none: 'No more departures today.', more: 'All departures today',
+        lines: 'Lines', pdf: 'Timetable (PDF)', all: 'All VLP timetables', src: 'Timetable data', stand: 'Updated',
+        hint: 'Scheduled times, no live delays. For live information use the journey planner.', toward: 'to',
+        info: 'Journey planner' },
+}[lang];
+const reihenfolge = ['Raben Steinfeld Oberdorf', 'Raben Steinfeld', 'Raben Steinfeld Am Reitstall'];
+const hs = Object.entries(daten.haltestellen as Record<string, Record<string, string[][]>>)
+  .sort((a, b) => (reihenfolge.indexOf(a[0]) + 99) % 99 - (reihenfolge.indexOf(b[0]) + 99) % 99);
+const heute = new Date().toISOString().slice(0, 10);
+const linien = [
+  { nr: '6', wer: 'Nahverkehr Schwerin', weg: { de: 'Raben Steinfeld Oberdorf – Mueß – Zippendorf – Dreescher Markt – Stauffenbergstraße', en: 'Raben Steinfeld Oberdorf – Mueß – Zippendorf – Dreescher Markt – Stauffenbergstraße' },
+    pdf: 'https://www.nahverkehr-schwerin.de/_Resources/Static/Packages/Marktplatz.NVSImport/PDF/Linienfahrplan/linienfahrplan_06.pdf' },
+  { nr: '104', wer: 'VLP', weg: { de: 'Raben Steinfeld – Schwerin, Cambs, Crivitz', en: 'Raben Steinfeld – Schwerin, Cambs, Crivitz' },
+    pdf: 'https://www.vlp-lup.de/wp-content/uploads/2024/09/FPL_104_2025-11-05.pdf' },
+  { nr: '124', wer: 'VLP', weg: { de: 'Schwerin Hauptbahnhof – Raben Steinfeld – Godern, Pinnow, Vorbeck', en: 'Schwerin main station – Raben Steinfeld – Godern, Pinnow, Vorbeck' },
+    pdf: 'https://www.vlp-lup.de/wp-content/uploads/2025/07/FPL_124_2026-03-26.pdf' },
+  { nr: '845', wer: 'VLP Rufbus', weg: { de: 'Rufbuszone Raben Steinfeld – Leezen – Cambs. Fährt nur nach telefonischer Bestellung.', en: 'On-demand zone Raben Steinfeld – Leezen – Cambs. Runs only when booked by phone.' },
+    pdf: 'https://www.vlp-lup.de/fahrplan/fahrplaene/' },
+];
+// Der Rufbus 845 steht in den Daten mit jedem möglichen Takt. In den Abfahrten würde er alles überdecken.
+const RUFBUS = '845';
+---
+<div class="bus">
+  <h2>{T.next}</h2>
+  <p class="muell-hinweis">{T.hint}</p>
+  <div class="bus-hs">
+    {hs.map(([name, tage]) => (
+      <section class="bus-card" data-tage={JSON.stringify(Object.fromEntries(Object.entries(tage).filter(([d]) => d >= heute).slice(0, 4).map(([d, l]) => [d, l.filter((a) => a[1] !== RUFBUS)])))}>
+        <h3>{name.replace('Raben Steinfeld', '').trim() || (lang === 'en' ? 'Raben Steinfeld (lower village)' : 'Raben Steinfeld (Unterdorf)')}</h3>
+        <ol class="bus-list">
+          {(tage[heute] ?? []).filter((a) => a[1] !== RUFBUS).slice(0, 6).map(([zeit, linie, ziel]) => (
+            <li><time>{zeit}</time><span class="bus-linie">{linie}</span><span>{T.toward} {ziel}</span></li>
+          ))}
+        </ol>
+        {!(tage[heute] ?? []).filter((a) => a[1] !== RUFBUS).length && <p class="muell-hinweis bus-none">{T.none}</p>}
+      </section>
+    ))}
+  </div>
+
+  <h2>{T.lines}</h2>
+  <ul class="bus-linien">
+    {linien.map((l) => (
+      <li><span class="bus-linie">{l.nr}</span><div><strong>{l.wer}</strong><br />{l.weg[lang]}<br /><a href={l.pdf}>{T.pdf}</a></div></li>
+    ))}
+  </ul>
+  <p><a href="https://www.vlp-lup.de/fahrplan/fahrplaene/">{T.all}</a> · <a href="https://www.nahverkehr-schwerin.de/fahrplaene.html">Nahverkehr Schwerin</a></p>
+  <p class="muell-quelle">{T.src}: {daten.quelle} · {T.stand} {fmtDate(new Date(daten.stand), { day: 'numeric', month: 'long', year: 'numeric' }, lang)}</p>
+</div>
+<script is:inline>
+  // Zeigt je Haltestelle die nächsten sechs Abfahrten ab jetzt (heute, sonst morgen ff.).
+  (function () {
+    var jetzt = new Date();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var tag = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    var uhr = pad(jetzt.getHours()) + ':' + pad(jetzt.getMinutes());
+    var toward = document.documentElement.lang === 'en' ? 'to' : 'Richtung';
+    document.querySelectorAll('.bus-card').forEach(function (card) {
+      var tage = JSON.parse(card.dataset.tage), liste = [];
+      for (var i = 0; i < 4 && liste.length < 6; i++) {
+        var d = new Date(jetzt.valueOf() + i * 864e5), k = tag(d);
+        (tage[k] || []).forEach(function (a) {
+          if (a[1] !== '845' && liste.length < 6 && (i > 0 || a[0] >= uhr)) liste.push([i, a]);
+        });
+      }
+      var ol = card.querySelector('.bus-list'), none = card.querySelector('.bus-none');
+      if (none) none.remove();
+      var vorher = 0;
+      ol.innerHTML = liste.map(function (x) {
+        var a = x[1], pre = '';
+        if (x[0] !== vorher) {
+          var d = new Date(jetzt.valueOf() + x[0] * 864e5);
+          pre = x[0] === 1 ? (toward === 'to' ? 'Tmrw ' : 'morgen ')
+            : d.toLocaleDateString(toward === 'to' ? 'en-GB' : 'de-DE', { weekday: 'short' }) + ' ';
+          vorher = x[0];
+        }
+        return '<li><time>' + pre + a[0] + '</time><span class="bus-linie">' + a[1] + '</span><span>' + toward + ' ' + a[2] + '</span></li>';
+      }).join('');
+    });
+  })();
+</script>

@@ -1,10 +1,11 @@
 ---
 de: muellplan
 title: "Waste collection"
-teaser: "Collection dates for residual waste, organic waste, paper and the yellow bin. Recycling centres and bulky waste."
-fakten: ["District of Ludwigslust-Parchim", "Subscribable calendar planned"]
-status: fehlt
+teaser: "Which bin is collected when. With a calendar you can subscribe to."
+fakten: ["Residual, organic, paper, yellow bin", "Hazardous waste collection", "Updated daily"]
+status: fertig
 ---
-Waste collection is run by the district of Ludwigslust-Parchim.
+## Good to know
 
-*To follow: collection dates for Raben Steinfeld, link to the district’s waste calendar, recycling centres, bulky waste. Goal: dates as a calendar you can subscribe to.*
+- Bulky waste, garden waste and electrical items: dates and recycling centres from [Abfallwirtschaft Ludwigslust-Parchim](https://alp.kreis-lup.de/) (German).
+- The dates come straight from the ALP waste calendar. The ALP calendar is authoritative.
