@@ -4,9 +4,10 @@ typ: "gastronomie"
 lage: "Umgebung"
 kurz: "Mueß"
 status: "entwurf"
+web: "https://gaststätte-zur-goldenen-gans-schwerin.de"
 bild: "/fotos/goldene-gans.jpg"
-bildnachweis: "Niteshift · gemeinfrei"
-bildlink: "https://commons.wikimedia.org/wiki/File:Schwerin-Muess1.jpg"
+bildnachweis: "© Zur Goldenen Gans"
+bildlink: "https://gaststätte-zur-goldenen-gans-schwerin.de"
 ---
 
 

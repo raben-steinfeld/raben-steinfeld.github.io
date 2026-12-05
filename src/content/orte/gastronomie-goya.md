@@ -8,8 +8,8 @@ telefon: "03860 5059510"
 web: "https://www.restaurant-goya.de"
 status: "entwurf"
 bild: "/fotos/goya.jpg"
-bildnachweis: "Niteshift · CC BY 3.0"
-bildlink: "https://commons.wikimedia.org/wiki/File:Raben_Steinfeld_Schweriner_See.jpg"
+bildnachweis: "© GOYA Restaurant"
+bildlink: "https://www.restaurant-goya.de"
 en:
   kurz: "North German cooking with modern touches, made from regional produce. Open since April 2025, formerly Boje 43."
 ---

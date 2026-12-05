@@ -4,9 +4,10 @@ typ: "gastronomie"
 lage: "Umgebung"
 kurz: "Mueß"
 status: "entwurf"
+web: "https://www.grieche-schwerin.de"
 bild: "/fotos/der-grieche.jpg"
-bildnachweis: "Niteshift · gemeinfrei"
-bildlink: "https://commons.wikimedia.org/wiki/File:Schwerin-Muess_Dorfschule.jpg"
+bildnachweis: "© Der Grieche"
+bildlink: "https://www.grieche-schwerin.de"
 ---
 
 
