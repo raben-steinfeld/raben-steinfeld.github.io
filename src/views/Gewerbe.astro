@@ -14,6 +14,7 @@ const T = {
 }[lang];
 const betriebe = (await getCollection('orte', (o) => o.data.typ === 'gewerbe')).sort((a, c) => a.data.name.localeCompare(c.data.name));
 const br = (o: any) => tx(lang, o.data, 'branche') ?? T.other;
+// Eine dichte Liste, nach Branche sortiert; die Branche steht auf jeder Karte.
 const branchen = [...new Set(betriebe.map(br))].sort();
 ---
 <Base lang={lang} alt={url(other(lang), 'gewerbe')} title={b[lang].label} description={b[lang].intro} current="gewerbe">
@@ -23,11 +24,6 @@ const branchen = [...new Set(betriebe.map(br))].sort();
   <div class="wrap section">
     {betriebe.length === 0
       ? <div class="empty">{T.empty}<br />{T.missing}</div>
-      : branchen.map((x) => (
-          <>
-            <h2>{x}</h2>
-            <div class="grid">{betriebe.filter((o) => br(o) === x).map((o) => <Ort o={o} lang={lang} />)}</div>
-          </>
-        ))}
+      : <div class="grid kompakt">{branchen.flatMap((x) => betriebe.filter((o) => br(o) === x)).map((o) => <Ort o={o} lang={lang} compact />)}</div>}
   </div>
 </Base>

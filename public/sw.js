@@ -1,9 +1,9 @@
 // Service Worker: Seiten zuerst aus dem Netz (immer aktuell), sonst aus dem Cache.
 // Notrufe, Müllplan, Busfahrplan und Start sind ab dem ersten Besuch offline da, auf Deutsch und Englisch.
-const CACHE = 'rs-v2';
+const CACHE = 'rs-v3';
 const PRECACHE = ['/', '/buergerinfo/notrufe/', '/buergerinfo/muellplan/', '/buergerinfo/busfahrplan/', '/aktuelles/',
   '/en/', '/en/residents/emergency/', '/en/residents/waste-collection/', '/en/residents/bus-timetable/', '/en/news/',
-  '/manifest.webmanifest', '/favicon.svg'];
+  '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 const notruf = (url) => (new URL(url).pathname.startsWith('/en/') ? '/en/residents/emergency/' : '/buergerinfo/notrufe/');
 
 self.addEventListener('install', (e) => {

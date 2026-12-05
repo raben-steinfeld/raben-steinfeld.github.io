@@ -1,22 +1,31 @@
 {
+  "id": "/",
   "name": "Raben Steinfeld",
   "short_name": "Raben Steinfeld",
-  "description": "Das Dorf am Schweriner See: Termine, Bürgerinfo, Vereine, Sehenswertes.",
+  "description": "Das Dorf am Schweriner See: Termine, Müllplan, Busfahrplan, Notrufe, Sehenswertes.",
   "lang": "de",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f8f6f1",
   "theme_color": "#24533e",
+  "categories": ["news", "travel", "lifestyle"],
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Termine", "url": "/aktuelles/" },
-    { "name": "Müllplan", "url": "/buergerinfo/muellplan/" },
-    { "name": "Busfahrplan", "url": "/buergerinfo/busfahrplan/" },
-    { "name": "Notrufe", "url": "/buergerinfo/notrufe/" }
+    { "name": "Müllplan", "url": "/buergerinfo/muellplan/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Busfahrplan", "url": "/buergerinfo/busfahrplan/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Notrufe", "url": "/buergerinfo/notrufe/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Termine", "url": "/aktuelles/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "/screens/start-wide.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Startseite Raben Steinfeld" },
+    { "src": "/screens/muellplan-narrow.jpg", "sizes": "540x1170", "type": "image/jpeg", "form_factor": "narrow", "label": "Müllplan mit den nächsten Abfuhrterminen" }
   ]
 }

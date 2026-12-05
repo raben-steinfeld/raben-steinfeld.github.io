@@ -2,8 +2,8 @@
 // Eintrag für Gäste: Foto (falls vorhanden), Kurztext, Aktionen Anrufen · Route · Website.
 import { foto } from '../data/site';
 import { ui, tx, type Lang } from '../i18n';
-interface Props { o: any; lang?: Lang }
-const { lang = 'de' } = Astro.props;
+interface Props { o: any; lang?: Lang; compact?: boolean }
+const { lang = 'de', compact = false } = Astro.props;
 const d = Astro.props.o.data;
 const u = ui[lang];
 const st = u.status as Record<string, string>;
@@ -15,18 +15,19 @@ const route = d.adresse ? `https://www.openstreetmap.org/search?query=${encodeUR
 const branche = tx(lang, d, 'branche');
 const kurz = tx(lang, d, 'kurz');
 ---
-<div class="card">
-  {bild
+<div class={compact ? 'card compact' : 'card'}>
+  {compact ? null : bild
     ? <div class="pic" style={`background-image:url('${bild}')`}>
         {d.bildnachweis && <a class="credit" href={d.bildlink} rel="license noopener">{u.photo}: {d.bildnachweis}</a>}
       </div>
     : <div class="pic none same">{symbol}</div>}
   <div class="body">
-    <span class={`tag ${d.lage === 'Umgebung' ? 'weit' : ''}`}>{d.lage === 'Umgebung' ? (d.ort ? `${u.nearby} · ${d.ort}` : u.nearby) : u.inVillage}</span>
+    {!compact && <span class={`tag ${d.lage === 'Umgebung' ? 'weit' : ''}`}>{d.lage === 'Umgebung' ? (d.ort ? `${u.nearby} · ${d.ort}` : u.nearby) : u.inVillage}</span>}
+    {compact && branche && <span class="eyebrow">{branche}</span>}
     <h3>{tx(lang, d, 'name')} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{st[d.status]}</span>}</h3>
-    {branche && <div class="meta">{branche}</div>}
+    {!compact && branche && <div class="meta">{branche}</div>}
     {kurz && <p>{kurz}</p>}
-    {d.adresse && <p class="meta" style="margin-top:.4rem">{d.adresse}</p>}
+    {d.adresse && <p class="meta adr">{d.adresse}</p>}
     <div class="actions">
       {tel && <a class="primary" href={`tel:${tel}`}>{u.call}</a>}
       {route && <a href={route}>{u.route}</a>}

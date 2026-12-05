@@ -46,10 +46,29 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
   <meta name="theme-color" content="#24533e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Raben Steinfeld" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <script is:inline>
     if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
     }
+    // „Als App installieren“: Chrome/Android liefern das Ereignis, auf dem iPhone zeigen wir den Weg über Teilen.
+    (function () {
+      var evt = null;
+      var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; show(); });
+      function btn() { return document.querySelector('.install'); }
+      function show() { var b = btn(); if (b && !standalone) b.hidden = false; }
+      document.addEventListener('DOMContentLoaded', function () {
+        var b = btn(); if (!b) return;
+        if (ios && !standalone) b.hidden = false;
+        b.addEventListener('click', function () {
+          if (evt) { evt.prompt(); evt = null; b.hidden = true; }
+          else if (ios) alert(b.dataset.ios);
+        });
+      });
+    })();
   </script>
   {matomo && (
     <script is:inline define:vars={{ u: matomo.url, siteId: matomo.siteId }}>
@@ -103,6 +122,7 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
         <a href={url(lang, 'datenschutz')}>{t.privacy}</a>
         <a href={site.amt.url}>{site.amt.name}</a>
         <a href={alt} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
+        <button type="button" class="install" hidden data-ios={t.installIos}>{t.install}</button>
       </nav>
     </div>
   </footer>
