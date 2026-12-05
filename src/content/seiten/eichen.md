@@ -2,13 +2,26 @@
 title: Raben Steinfelder Eichen
 bereich: entdecken
 order: 15
-teaser: 34 Alteichen, bis zu 350 Jahre alt und 7 Meter dick. Naturdenkmal seit 1982.
+teaser: 34 Alteichen, bis zu 350 Jahre alt. Die dickste misst 7,75 Meter. Naturdenkmal seit 1982.
 bild: /fotos/eiche.jpg
-fakten: ["34 Naturdenkmale", "300 bis 350 Jahre", "Bis 7 m Stammumfang", "Geschützt seit 1982"]
+fakten: ["34 Naturdenkmale", "Rund 350 Jahre", "Dickste: 7,75 m", "Geschützt seit 1982"]
 status: entwurf
 ---
 
-Rund um Raben Steinfeld stehen mehr als 30 Alteichen. 34 davon trug der Rat des Kreises Schwerin 1982 als Naturdenkmal ein (Beschluss 122/82). Acht haben mehr als sechs Meter Umfang, vier mehr als sieben. Es ist eine der größten Ansammlungen alter Eichen in Deutschland. Die wohl älteste heißt „Kindereiche“.
+Rund um Raben Steinfeld stehen mehr als 30 Alteichen. 34 davon trug der Rat des Kreises Schwerin 1982 als Naturdenkmal ein (Beschluss 122/82). Acht haben mehr als sechs Meter Umfang, vier mehr als sieben. Mehr Eichen über sieben Meter hat in Deutschland nur Ivenack. Die wohl älteste heißt „Kindereiche“.
+
+## RS 1 bis RS 34
+
+Vor dem Schutz hat der Forstlehrer Dr. Dietrich Aldefeld die Eichen mit seinen Schülern erfasst und nummeriert, von RS 1 bis RS 34. RS steht für Raben Steinfeld. Die Nummern auf den Tafeln an den Bäumen stammen von ihm.
+
+## Vier Riesen
+
+- **RS 3** an der Hauptstraße ist die dickste Eiche im Ort: 7,75 Meter Umfang, mit einer Blitznarbe an einer Seite. 1939 maß sie 6,25 Meter. Sie wächst also rund zwei Zentimeter im Jahr.
+- **RS 4** steht 25 Meter weiter östlich, 7,70 Meter dick. Die beiden bilden ein Paar an der Hauptstraße.
+- **RS 19** steht knapp einen Kilometer nordöstlich mitten im Feld an der Straße nach Leezen, 7,40 Meter. Ringsum liegen Feldsteine, die sie bei der Feldarbeit schützen. Im Sommer 2017 stand sie ganz in vier Meter hohem Mais. Am besten im Winter oder nach der Ernte besuchen.
+- **RS 20**, ebenfalls im Feld zwischen Steinen, misst 7,30 Meter. Ihre Krone ist 27 Meter breit.
+
+Alle Maße: Messung 2017.
 
 ## Wo sie stehen
 
@@ -16,7 +29,9 @@ Im Eichenweg, im Schlosspark, am Forstweg zum See, auf dem Feld vor dem Reitvere
 
 *Geplant: ein Eichen-Rundweg mit Karte, eine Station je Baum.*
 
-## Zum Weiterlesen
+## Quellen und zum Weiterlesen
 
-- *Die Raben Steinfelder Eichen. 34 Naturdenkmale zwischen Schweriner und Pinnower See* (2008)
-- Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeit.* PLANET AG, 2001. ISBN 3-934264-99-9
+- Rainer Lippert: [Monumentale Eichen: Raben Steinfeld](https://www.monumentale-eichen.de/mecklenburg-vorpommern/raben-steinfeld/)
+- Hans-Dieter Krienke, Dietrich Aldefeld, Hilde Krienke: *Die Raben Steinfelder Eichen. 34 Naturdenkmale zwischen Schweriner und Pinnower See* (2008)
+- Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten.* PLANET AG, 2001. ISBN 3-934264-99-9
+- Jeroen Pater: *Riesige Eichen.* Kosmos 2017, S. 84–85

@@ -1,23 +1,42 @@
 ---
 de: schloss
 title: "Raben Steinfeld hunting lodge"
-teaser: "Grand-ducal summer residence from 1886/87. Back in the municipality’s hands since 2019."
-fakten: ["Built 1886/87", "Architect Hermann Willebrand", "Gothic Revival", "Municipal property since 2019"]
+teaser: "Grand-ducal summer residence from 1886/87, where the future Prince of the Netherlands grew up. Back in the municipality’s hands since 2019."
+fakten: ["Rebuilt 1886/87", "Architect Hermann Willebrand", "Neo-Renaissance", "Municipal property since 2019"]
 status: entwurf
 ---
-Grand Duke Friedrich Franz II had the lodge built in 1886/87 to a design by Hermann Willebrand, in the Gothic Revival style. It served as the summer seat of the Schwerin court and later as a dowager residence. Together with the stud keepers’ and farm workers’ houses, it is part of Willebrand’s architectural legacy in the village.
+
+Under Grand Duke Friedrich Franz III, the former hunting lodge was rebuilt in 1886/87 as a summer residence for the Schwerin court. The design came from court architect Hermann Willebrand: a Neo-Renaissance brick building high above the southern tip of Lake Schwerin, set in Theodor Klett’s landscape park. Willebrand also designed the village’s stud keepers’ cottages, stables and a post building.
+
+## The Queen of the Netherlands at “Schloss Steinfeld”
+
+Duke Heinrich of Mecklenburg (1876–1934), youngest son of Grand Duke Friedrich Franz II and Marie of Schwarzburg-Rudolstadt, grew up here. In 1901 he married Queen Wilhelmina and became Prince Hendrik of the Netherlands. He often came back to Lake Schwerin with her. Wilhelmina loved the house, called it “Schloss Steinfeld” and wrote about it in her memoirs *Lonely but not alone* (German edition 1961).
+
+## Who lived here
+
+- **Marie of Schwarzburg-Rudolstadt**, the widowed Grand Duchess, made the palace her dower residence.
+- Later the last Grand Duke, **Friedrich Franz IV**, gave it to his aunt **Elisabeth**, who by marriage became the last Grand Duchess of Oldenburg.
+- From **1941** the palace served as a military hospital. In 1945 Red Army and US soldiers occupied it.
 
 ## Forestry school
 
-From 1946/47 the lodge housed a college of forestry engineering. The giant sequoia in front of the building dates from this time, planted by a forestry student in 1961. The school closed around 1995.
+The forestry engineering school was founded in 1946 and moved into the palace in April 1947. For almost fifty years foresters trained here, from 1991 as a department of Güstrow University of Applied Sciences. The giant sequoia in front of the palace dates from this time, planted by a student in 1961. The school closed in 1995. One of its best-known lecturers was Günter Millahn, from 1957 to 1995.
+
+## What survives inside
+
+A survey for the restoration (2020 to 2024) found much of the original fabric: the grand staircase with its iron balustrade, stucco ceilings, cut red flashed glass in the upper-floor windows, and a “tent room” made entirely of wood. In the north hall the original colours and paintings lie under later coats of paint.
 
 ## Empty years and buy-back
 
-After that the building stood empty. In 2013 the state sold it by lottery to a Swiss property company, but no restoration followed. In 2019 the municipality bought the lodge back for 680,000 euros. The Kultur- und Schlossverein Raben Steinfeld e.V. is raising money for its restoration.
+After 1995 the building stood empty. Around 2013 it was sold, with parts of the park, to a Swiss property company. No restoration followed. In 2019 the municipality bought the palace back for 680,000 euros. In November 2019 the Kultur- und Schlossverein Raben Steinfeld e.V. was founded to support the restoration.
 
 *Restoration update to follow.*
 
-## Further reading (in German)
+## Sources and further reading
 
-- Günter Millahn: *Raben Steinfeld. Geschichte einer Forstschule*
-- [hermann-willebrand.de](https://www.hermann-willebrand.de)
+- Wilhelmina: *Einsam und doch nicht allein.* Stuttgart 1961, pp. 95, 101–103, 112–113 (Dutch original: *Eenzaam maar niet alleen*)
+- Bernd Kasten: *Prinz Schnaps.* 2009, pp. 67–71
+- Günter Millahn: *Raben Steinfeld. Geschichte einer Forstschule.* 1997
+- [Leifels Architekten: feasibility study (German)](https://www.leifels-architekten.de/portfolio/sanierung-schloss-raben-steinfeld/)
+- [historische-haeuser.com (German)](https://historische-haeuser.com/schloss-raben-steinfeld/)
+- [Wikipedia: Duke Henry of Mecklenburg-Schwerin](https://en.wikipedia.org/wiki/Duke_Henry_of_Mecklenburg-Schwerin)
