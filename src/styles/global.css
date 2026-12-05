@@ -223,3 +223,8 @@ body:not(.vorschau) .badge { display: none; }
 .anreise-text p { color: var(--muted); margin: 0; }
 .anreise-text .map-credit { font-size: .72rem; color: var(--muted); margin-top: 1rem; }
 @media (max-width: 760px) { .anreise { grid-template-columns: 1fr; } .anreise-map { aspect-ratio: 16/10; min-height: 0; } .anreise-text { padding: 1.2rem; } }
+
+/* Verweis von Zu Gast auf Entdecken */
+.hint-more { margin: 2rem 0 0; }
+.hint-more a { display: inline-block; font-weight: 600; text-decoration: none; color: var(--wald); border: 1.5px solid var(--line); border-radius: 999px; padding: .55rem 1.1rem; }
+.hint-more a:hover { border-color: var(--wald); }

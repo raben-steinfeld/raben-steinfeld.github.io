@@ -14,8 +14,8 @@ const u = ui[lang];
 const b = bereich(slug);
 const txt = b[lang];
 const H = {
-  de: { vereine: 'Vereine', unterkunft: 'Unterkünfte', gastronomie: 'Gastronomie', ausflug: 'Ausflüge in der Nähe', umgebung: 'In der Umgebung' },
-  en: { vereine: 'Clubs and associations', unterkunft: 'Where to stay', gastronomie: 'Food & drink', ausflug: 'Day trips nearby', umgebung: 'Around the area' },
+  de: { vereine: 'Vereine', unterkunft: 'Unterkünfte', gastronomie: 'Gastronomie', ausflug: 'Ausflugsziele und Sehenswertes: Entdecken →', umgebung: 'Ausflugsziele' },
+  en: { vereine: 'Clubs and associations', unterkunft: 'Where to stay', gastronomie: 'Food & drink', ausflug: 'Places to visit and sights: Discover →', umgebung: 'Places to visit' },
 }[lang];
 
 const { deZuEn } = await seitenPaare();
@@ -32,7 +32,7 @@ const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug))
 // Anreise steht auf „Zu Gast“ als breites Kartenbanner mit Routen-Knöpfen, nicht als Kachel.
 const anreise = slug === 'zu-gast' ? seiten.find((s) => s.id === 'anreise') : undefined;
 const kacheln = seiten.filter((s) => s !== anreise);
-const ziel = '53.5921,11.4963';
+const ziel = '53.5991,11.5009';
 const A = {
   de: { eyebrow: 'Karte & Route', route: 'Route mit Google Maps', apple: 'Apple Karten', more: 'Bus, Rad, Parken →', alt: 'Karte: Raben Steinfeld südöstlich von Schwerin', credit: 'Karte: © OpenStreetMap-Mitwirkende' },
   en: { eyebrow: 'Map & directions', route: 'Directions in Google Maps', apple: 'Apple Maps', more: 'Bus, bike, parking →', alt: 'Map: Raben Steinfeld south-east of Schwerin', credit: 'Map: © OpenStreetMap contributors' },
@@ -98,8 +98,7 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
         <div class="grid">{ofTyp('unterkunft').map((o) => <Ort o={o} lang={lang} />)}</div>
         <h2 id="gastronomie">{H.gastronomie}</h2>
         <div class="grid">{ofTyp('gastronomie').map((o) => <Ort o={o} lang={lang} />)}</div>
-        <h2>{H.ausflug}</h2>
-        <div class="grid">{ofTyp('ausflug').map((o) => <Ort o={o} lang={lang} />)}</div>
+        <p class="hint-more"><a href={url(lang, 'entdecken')}>{H.ausflug}</a></p>
       </>
     )}
   </div>
