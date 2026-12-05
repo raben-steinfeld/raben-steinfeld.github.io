@@ -1,5 +1,8 @@
 ---
 name: "Räuber-Röpke-Pfad"
+bild: "/fotos/roepke-pfad.jpg"
+bildnachweis: "© Kulturverein Sagenland MV e.V."
+bildlink: "https://www.sagenlandev.de/r%C3%A4uber-r%C3%B6pke-pfad/"
 typ: "ausflug"
 lage: "Umgebung"
 kurz: "Rund 25 km langer Wander- und Radrundweg um das Sagendorf Pinnow, mit Stationen zu Sagen der Gegend. Er führt auch durch Raben Steinfeld, über Peckatel, Zietlitz und Godern zum Waldschlösschen. Eingeweiht 2017."
