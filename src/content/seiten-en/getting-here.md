@@ -1,9 +1,17 @@
 ---
 de: anreise
 title: "Getting here"
-teaser: "By car, bus or bike. Right by the A 24 and close to Schwerin."
+teaser: "Map, directions on your phone, and how to get here by car, bus or bike."
 status: fehlt
 ---
-Raben Steinfeld lies south-east of Schwerin and is easy to reach via the A 24 motorway.
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=53.5921,11.4963"><img src="/fotos/karte.jpg" alt="Map: Raben Steinfeld south-east of Schwerin, by the A 14 and the B 321" width="1400" height="900" loading="lazy" /></a>
+<p class="map-credit"><a href="https://www.openstreetmap.org/copyright">Map: © OpenStreetMap contributors</a></p>
+<div class="actions">
+  <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.5921,11.4963">Directions in Google Maps</a>
+  <a href="https://maps.apple.com/?daddr=53.5921,11.4963">Apple Maps</a>
+  <a href="https://www.openstreetmap.org/directions?to=53.5921%2C11.4963">OpenStreetMap</a>
+</div>
+
+Raben Steinfeld lies south-east of Schwerin and is easy to reach via the A 14 motorway. Tap a directions button to start navigation on your phone.
 
 *To follow: motorway exit, bus routes, cycle paths, parking.*

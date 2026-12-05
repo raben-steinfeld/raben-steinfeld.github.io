@@ -206,3 +206,9 @@ body:not(.vorschau) .badge { display: none; }
 .card .pic { position: relative; }
 .card .pic.none.same { aspect-ratio: 16/10; font-size: 2.4rem; background: linear-gradient(135deg, #2f5f49, #3a7a95); opacity: .9; }
 .card .pic .credit { position: absolute; right: .4rem; bottom: .4rem; font-size: .68rem; color: #fff; background: rgba(0,0,0,.45); padding: .1rem .4rem; border-radius: 4px; text-decoration: none; }
+
+/* Karte (Anreise): statisches Bild aus OpenStreetMap, kein Drittanbieter beim Seitenaufruf. Tipp öffnet Google Maps. */
+.map { display: block; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); margin: 0 0 .3rem; }
+.map img { width: 100%; height: auto; aspect-ratio: 14/9; object-fit: cover; }
+.map-credit { font-size: .78rem; margin: 0 0 1rem; }
+.map-credit a { color: var(--muted); }
