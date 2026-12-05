@@ -51,7 +51,12 @@ A black raven on three black stones on gold. The raven comes from the arms of th
 
 ## The chronicle
 
-There is no official chronicle. The village’s story is told by Eberhard Voß: *Steinfelder Eichen erinnern sich* (2001, German). The book is out of print.
+There is no official chronicle. The village’s story is told by Eberhard Voß:
+
+> Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten.* PLANET AG, Raben Steinfeld, January 2001. Paperback, 92 pages, many colour pictures (German).  
+> ISBN 3-934264-99-9 · ISBN-13 978-3-934264-99-1 · [German National Library record](https://portal.dnb.de/opac.htm?method=simpleSearch&query=3934264999)
+
+The book is out of print. Some book databases also list SFPS-Wissenschaftlicher Fachverlag as publisher. Second-hand copies can be searched by ISBN. According to the Amt Crivitz, copies are available from Ms Anne Voß or at the Rabenstein restaurant.
 
 ## Sources
 

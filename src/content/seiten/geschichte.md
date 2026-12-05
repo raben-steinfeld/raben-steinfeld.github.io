@@ -55,7 +55,12 @@ Ein schwarzer Rabe auf drei schwarzen Steinen in Gold. Der Rabe stammt aus dem W
 
 ## Die Chronik
 
-Eine amtliche Chronik gibt es nicht. Die Geschichte des Dorfes erzählt Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten* (2001). Das Buch ist vergriffen.
+Eine amtliche Chronik gibt es nicht. Die Geschichte des Dorfes erzählt Eberhard Voß:
+
+> Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten.* PLANET AG, Raben Steinfeld, Januar 2001. Taschenbuch, 92 Seiten, viele Farbbilder.  
+> ISBN 3-934264-99-9 · ISBN-13 978-3-934264-99-1 · [Eintrag in der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=3934264999)
+
+Das Buch ist vergriffen. In Buchhändler-Datenbanken erscheint als Verlag auch der SFPS-Wissenschaftliche Fachverlag. Antiquarisch lässt es sich über die ISBN suchen. Laut Amt Crivitz gibt es Exemplare bei Frau Anne Voß oder im Restaurant „Rabenstein“.
 
 ## Quellen
 
