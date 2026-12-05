@@ -24,7 +24,7 @@ const H = {
 const { deZuEn } = await seitenPaare();
 const enSeiten = lang === 'en' ? await getCollection('seitenEn') : [];
 // Reihenfolge, Bild und Bereich aus der deutschen Fassung; Texte in der gewählten Sprache.
-const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug))
+const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug && !s.data.versteckt))
   .sort((a, c) => a.data.order - c.data.order)
   .map((s) => {
     if (lang === 'de') return { id: s.id, href: url('de', slug, s.id), title: s.data.title, teaser: s.data.teaser, bild: s.data.bild, status: s.data.status };

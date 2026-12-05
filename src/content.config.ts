@@ -43,6 +43,12 @@ const seiten = defineCollection({
     bild: z.string().optional(),
     bildnachweis: z.string().optional(),
     bildlink: z.string().optional(),
+    // true: Seite wird gebaut, steht aber in keiner Übersicht und Navigation (Entwurf, noindex).
+    versteckt: z.boolean().default(false),
+    // false: Bild nur als Kachel (Übersicht), Seite ohne großes Titelbild, z. B. bei Hochformat-Porträts.
+    hero: z.boolean().default(true),
+    // Weiterlesen am Seitenende: IDs deutscher Seiten (auch aus anderen Bereichen).
+    verwandt: z.array(z.string()).default([]),
     fakten: z.array(z.string()).default([]),
     status,
   }),
@@ -62,6 +68,8 @@ const orte = defineCollection({
     email: z.string().optional(),
     web: z.string().optional(),
     ort: z.string().optional(),
+    // Koordinaten „lat,lon“ für Orte ohne Hausnummer (Ruine, Wanderweg). Hat Vorrang vor der Adresse für die Route.
+    geo: z.string().optional(),
     bild: z.string().optional(),
     // Pflicht bei Fotos mit freier Lizenz (z. B. Wikimedia): Urheber · Lizenz, dazu Link zur Quelle.
     bildnachweis: z.string().optional(),

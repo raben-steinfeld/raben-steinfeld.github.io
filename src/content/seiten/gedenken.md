@@ -6,6 +6,7 @@ teaser: Am 2. Mai 1945 endete an der Stör der Todesmarsch aus dem KZ Sachsenhau
 bild: /fotos/historie.jpg
 fakten: ["2. Mai 1945", "18.000 Befreite", "71 Ermordete in der Nacht danach", "Vier Gedenkorte"]
 status: entwurf
+verwandt: ["geschichte", "schloss"]
 ---
 
 Im April 1945 trieb die SS die Häftlinge des KZ Sachsenhausen auf Todesmärsche Richtung Nordwesten. Von rund 33.000 Menschen erreichten etwa 18.000 entkräftet die Stör bei Raben Steinfeld. Hier endete der Marsch am 2. Mai 1945, hier befreiten sie Panzereinheiten der 2. Belorussischen Front.

@@ -7,8 +7,8 @@ import { ui, url, home, other, type Lang, type Pfad } from '../i18n';
 import { seitenPaare } from '../data/paare';
 
 // links=false für Seiten ohne feste Adresse (404): dann weder canonical noch hreflang.
-interface Props { title?: string; description?: string; current?: string; lang?: Lang; alt?: string; links?: boolean }
-const { title, current, lang = 'de', links = true } = Astro.props;
+interface Props { title?: string; description?: string; current?: string; lang?: Lang; alt?: string; links?: boolean; noindex?: boolean }
+const { title, current, lang = 'de', links = true, noindex = false } = Astro.props;
 const t = ui[lang];
 const description = Astro.props.description ?? t.description;
 const alt = Astro.props.alt ?? home(other(lang));
@@ -33,7 +33,7 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  {!indexable && <meta name="robots" content="noindex, nofollow" />}
+  {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
   {links && <>
     <link rel="canonical" href={new URL(here, site.url)} />
     <link rel="alternate" hreflang="de" href={new URL(deUrl, site.url)} />
@@ -88,7 +88,7 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
     </script>
   )}
 </head>
-<body class={indexable ? "" : "vorschau"}>
+<body class={indexable ? "" : "vorschau"} data-pagefind-ignore={noindex ? "all" : undefined}>
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href={home(lang)}>
@@ -107,6 +107,7 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
           <a class="all" href={url(lang, 'buergerinfo')}>{t.allService} →</a>
         </div>
       </details>
+      <a class="suche-btn" href={lang === 'en' ? '/en/search/' : '/suche/'} title={lang === 'en' ? 'Search' : 'Suche'} aria-label={lang === 'en' ? 'Search' : 'Suche'}>⌕</a>
       <a class="langsw" href={alt} hreflang={other(lang)} lang={other(lang)} title={t.switchTo}>{t.switchShort}</a>
       <a class="sos" href={notrufHref} title={t.emergency}>{t.emergencyShort}</a>
     </div>

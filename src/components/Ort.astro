@@ -11,7 +11,8 @@ const bild = foto(d.bild);
 // Ohne Foto: ruhige Fläche mit Symbol je Typ, damit alle Kacheln gleich hoch sind.
 const symbol = ({ unterkunft: '⌂', gastronomie: '✻', ausflug: '✦', gewerbe: '⚒' } as Record<string, string>)[d.typ] ?? '✦';
 const tel = d.telefon?.replace(/[^\d+]/g, '');
-const route = d.adresse ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(d.adresse)}` : undefined;
+const [lat, lon] = (d.geo ?? '').split(',').map((x: string) => x.trim());
+const route = d.geo ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}` : d.adresse ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(d.adresse)}` : undefined;
 const branche = tx(lang, d, 'branche');
 const kurz = tx(lang, d, 'kurz');
 ---

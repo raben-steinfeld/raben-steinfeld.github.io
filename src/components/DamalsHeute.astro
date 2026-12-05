@@ -1,0 +1,19 @@
+---
+// Vorher/Nachher-Vergleich mit Schieberegler. Ohne Bibliothek: ein range-Input steuert die Breite des oberen Bildes.
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = {
+  de: { h: 'Damals und heute', damals: 'Postkarte um 1901', heute: 'Heute', hint: 'Regler ziehen zum Vergleichen', label: 'Vergleich damals und heute' },
+  en: { h: 'Then and now', damals: 'Postcard, c. 1901', heute: 'Today', hint: 'Drag the slider to compare', label: 'Compare then and now' },
+}[lang];
+---
+<figure class="vergleich">
+  <div class="vg-box" style="--pos:50%">
+    <img src="/fotos/schloss-heute.jpg" alt={`${T.h}: ${T.heute}`} loading="lazy" />
+    <div class="vg-alt"><img src="/fotos/schloss-damals.jpg" alt={`${T.h}: ${T.damals}`} loading="lazy" /></div>
+    <span class="vg-tag l">{T.damals}</span><span class="vg-tag r">{T.heute}</span>
+    <input type="range" min="0" max="100" value="50" aria-label={T.label} oninput="this.parentElement.style.setProperty('--pos', this.value + '%')" />
+  </div>
+  <figcaption><b>{T.h}</b> · {T.hint}</figcaption>
+</figure>

@@ -6,6 +6,7 @@ teaser: Großherzogliche Sommerresidenz von 1886/87. Hier wuchs der spätere Pri
 bild: /fotos/schloss4.jpg
 fakten: ["Umbau 1886/87", "Architekt Hermann Willebrand", "Neorenaissance", "Seit 2019 Gemeindeeigentum"]
 status: entwurf
+verwandt: ["wilhelmina", "geschichte", "gedenken", "landschaftspark"]
 ---
 
 Unter Großherzog Friedrich Franz III. wurde das ehemalige Jagdschloss 1886/87 zur Sommerresidenz des Schweriner Hofes umgebaut. Den Entwurf lieferte Hofbaumeister Hermann Willebrand: ein Backsteinbau im Stil der Neorenaissance, hoch über dem Südende des Schweriner Sees, eingebettet in den Landschaftspark von Theodor Klett. Von Willebrand stammen im Dorf auch die Gestütswärter- und Landarbeiterhäuser, Stallgebäude und ein Postgebäude. Das Schloss gehört mit ihnen zu seinem architektonischen Erbe in Raben Steinfeld. Willebrand wirkte als Hofbaumeister auch maßgeblich am Schweriner Schloss mit.
@@ -19,6 +20,8 @@ Eine historische Postkarte zeigt das Schloss um 1901. An der rechten Seite hatte
 ## Die Königin der Niederlande auf „Schloss Steinfeld“
 
 Hier wuchs Herzog Heinrich zu Mecklenburg (1876–1934) auf, der jüngste Sohn von Großherzog Friedrich Franz II. und Marie von Schwarzburg-Rudolstadt. 1901 heiratete er Königin Wilhelmina und wurde Prinz Hendrik der Niederlande. Mit ihr kam er oft zurück an den Schweriner See. Wilhelmina liebte das Haus, sie nannte es „Schloss Steinfeld“ und schrieb in ihren Erinnerungen *Einsam und doch nicht allein* (1961) darüber.
+
+[Die ganze Geschichte: Die Königin auf „Schloss Steinfeld“ →](/entdecken/wilhelmina/)
 
 ## Wer hier wohnte
 

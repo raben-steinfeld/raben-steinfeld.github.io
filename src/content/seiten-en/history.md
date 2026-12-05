@@ -7,29 +7,6 @@ status: entwurf
 
 The name joins two things. “Raben” comes from the von Raben family, who shaped the village from the early 15th century until 1678. “Steinfeld” refers to the stony fields of the terminal moraine.
 
-| Year | |
-|---|---|
-| c. 1160 | A German castle stands here. |
-| 1410 | First recorded mention on 11 January. |
-| 1648 | After the Thirty Years’ War the village passes to Mecklenburg and the estate to the dukes. |
-| 1847 | Family estate of the Grand Dukes of Mecklenburg-Schwerin. Model farm from 1849. |
-| 1851 | Court gardener Theodor Klett lays out the landscape park. |
-| 1863–1869 | The twelve stud keepers’ cottages are built to designs by Hermann Willebrand. |
-| 1881 | The grand-ducal stud opens. |
-| 1886/87 | The hunting lodge becomes a summer residence, later a dower house. |
-| 1901 | Duke Heinrich, who grew up at the palace, marries Queen Wilhelmina and becomes Prince of the Netherlands. |
-| 1941 | The palace becomes a military hospital. |
-| 1945 | On 2 May the death march from Sachsenhausen concentration camp ends at the Stör. On 3 May Red Army and US soldiers occupy the village without a fight. |
-| 1946 | The forestry engineering school is founded, in the palace from 1947. |
-| 1949 | Memorial stone at the Stör bridge. |
-| 1973 | Memorial site with the sculpture “The Mother”. |
-| 1982 | 34 ancient oaks become natural monuments. |
-| 1995 | The forestry school closes. |
-| 2000 | The municipality receives its coat of arms. |
-| 2004 | The Geological Museum opens in the lower village. |
-| 2009 | The boulder garden opens for the Federal Garden Show. |
-| 2013 | The state sells the empty palace by drawing lots to a Swiss property company. |
-| 2019 | The municipality buys back the palace. |
 
 More on the palace, Queen Wilhelmina and the forestry school: [Hunting lodge](/en/discover/hunting-lodge/).
 
@@ -57,6 +34,10 @@ There is no official chronicle. The village’s story is told by Eberhard Voß:
 > ISBN 3-934264-99-9 · ISBN-13 978-3-934264-99-1 · [German National Library record](https://portal.dnb.de/opac.htm?method=simpleSearch&query=3934264999)
 
 The book is out of print. Some book databases also list SFPS-Wissenschaftlicher Fachverlag as publisher. Second-hand copies can be searched by ISBN. According to the Amt Crivitz, copies are available from Ms Anne Voß or at the Rabenstein restaurant.
+
+## Village archive: old photos wanted
+
+Do you have old photos, postcards or letters from Raben Steinfeld? Of the palace, the forestry school, village festivals, the village street or the stud. Every picture helps tell the village’s story. We scan them, you get the originals back and are credited if you wish. A contact person will be added here.
 
 ## Sources
 

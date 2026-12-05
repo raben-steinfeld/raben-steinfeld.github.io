@@ -7,20 +7,29 @@ import { url, other, ui, type Lang } from '../i18n';
 import { seitenPaare } from '../data/paare';
 import Muellplan from '../components/Muellplan.astro';
 import Busfahrplan from '../components/Busfahrplan.astro';
+import Zeitleiste from '../components/Zeitleiste.astro';
+import DamalsHeute from '../components/DamalsHeute.astro';
+import Zeitleiste from '../components/Zeitleiste.astro';
+import DamalsHeute from '../components/DamalsHeute.astro';
+import Card from '../components/Card.astro';
 
 // Seiten mit lebenden Daten: Komponente je deutscher Seiten-ID, erscheint über dem Text.
-const widgets: Record<string, any> = { muellplan: Muellplan, busfahrplan: Busfahrplan };
+const widgets: Record<string, any> = { muellplan: Muellplan, busfahrplan: Busfahrplan, geschichte: Zeitleiste, schloss: DamalsHeute };
+// Komponenten, die an einer Markierung im Text erscheinen: <!-- zeitleiste --> in der Markdown-Datei.
+const eingebettet: Record<string, any> = { geschichte: Zeitleiste, schloss: DamalsHeute };
 
 interface Props { lang: Lang; de: any; en?: any }
 const { lang, de, en } = Astro.props;
 const Widget = widgets[de.id];
+// Seiten der Ortsgeschichte bekommen einen eigenen, warmen Look (Papierton, Sepia).
+const historisch = ['geschichte', 'schloss', 'wilhelmina', 'gedenken', 'gestuetswaerterhaeuser'].includes(de.id);
 const u = ui[lang];
 const entry = lang === 'en' ? en : de;
 const b = bereich(de.data.bereich);
 const { Content } = await render(entry);
 const { deZuEn } = await seitenPaare();
 const enSeiten = await getCollection('seitenEn');
-const geschwister = (await getCollection('seiten', (s) => s.data.bereich === de.data.bereich))
+const geschwister = (await getCollection('seiten', (s) => s.data.bereich === de.data.bereich && (!s.data.versteckt || s.id === de.id)))
   .sort((a, c) => a.data.order - c.data.order)
   .map((s) => {
     if (lang === 'de') return { id: s.id, href: url('de', b.slug, s.id), title: s.data.title };
@@ -31,10 +40,23 @@ const geschwister = (await getCollection('seiten', (s) => s.data.bereich === de.
 // Gegenstück in der anderen Sprache; fehlt die Übersetzung, führt der Umschalter zur Bereichsseite.
 const enId = deZuEn.get(de.id);
 const alt = lang === 'en' ? url('de', b.slug, de.id) : enId ? url('en', b.slug, enId) : url(other(lang), b.slug);
-const bild = foto(de.data.bild);
+const bild = de.data.hero ? foto(de.data.bild) : undefined;
 const bereichHref = url(lang, b.slug);
+// Weiterlesen: verwandte Seiten in der gewählten Sprache; fehlt eine Übersetzung, entfällt die Karte.
+const alleDe = await getCollection('seiten');
+const weiter = de.data.verwandt
+  .map((id: string) => {
+    const s = alleDe.find((x) => x.id === id);
+    if (!s) throw new Error(`verwandt: Seite „${id}“ gibt es nicht (in ${de.id})`);
+    const sb = bereich(s.data.bereich);
+    if (lang === 'de') return { href: url('de', sb.slug, s.id), title: s.data.title, text: s.data.teaser, bild: s.data.bild };
+    const e = enSeiten.find((x) => x.id === deZuEn.get(s.id));
+    return e && { href: url('en', sb.slug, e.id), title: e.data.title, text: e.data.teaser, bild: s.data.bild };
+  })
+  .filter(Boolean);
+const weiterH = lang === 'en' ? 'Read on' : 'Weiterlesen';
 ---
-<Base lang={lang} alt={alt} title={entry.data.title} description={entry.data.teaser} current={b.slug}>
+<Base lang={lang} alt={alt} title={entry.data.title} description={entry.data.teaser} current={b.slug} noindex={de.data.versteckt}>
   {bild
     ? <section class="hero small" style={`background-image:url('${bild}')`}>
         <div class="wrap"><div class="eyebrow"><a href={bereichHref} style="color:inherit">{b[lang].label}</a></div><h1>{entry.data.title}</h1><p>{entry.data.teaser}</p></div>
@@ -44,7 +66,7 @@ const bereichHref = url(lang, b.slug);
         <div class="eyebrow"><a href={bereichHref} style="color:inherit">{b[lang].label}</a></div>
         <h1>{entry.data.title}</h1><p class="lead">{entry.data.teaser}</p>
       </div>}
-  <div class="wrap section">
+  <div class={`wrap section${historisch ? ' historisch' : ''}`}>
     <div class="split">
       <article class="prose">
         {entry.data.status !== 'fertig' && <p><span class={`badge ${entry.data.status}`}>{entry.data.status === 'fehlt' ? u.contentFollows : u.draft}</span></p>}
@@ -57,5 +79,11 @@ const bereichHref = url(lang, b.slug);
         {geschwister.map((s) => <a href={s.href} aria-current={s.id === de.id ? 'page' : undefined} style={s.id === de.id ? 'font-weight:700;color:var(--fg)' : ''}>{s.title}</a>)}
       </aside>
     </div>
+    {weiter.length > 0 && (
+      <section class="weiter">
+        <h2>{weiterH}</h2>
+        <div class="grid">{weiter.map((w: any) => <Card lang={lang} href={w.href} title={w.title} text={w.text} bild={w.bild} icon={b.icon} />)}</div>
+      </section>
+    )}
   </div>
 </Base>

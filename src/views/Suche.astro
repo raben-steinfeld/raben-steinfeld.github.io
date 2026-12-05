@@ -1,0 +1,22 @@
+---
+// Volltextsuche (Pagefind). Der Index entsteht beim Build in dist/pagefind/.
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = lang === 'en'
+  ? { title: 'Search', lead: 'Search all pages of the website.', alt: '/suche/', ph: 'e.g. palace, bus, waste' }
+  : { title: 'Suche', lead: 'Alle Seiten der Webseite durchsuchen.', alt: '/en/search/', ph: 'z. B. Schloss, Bus, Müll' };
+---
+<Base lang={lang} title={T.title} alt={T.alt}>
+  <div class="wrap section">
+    <h1>{T.title}</h1>
+    <p class="lead">{T.lead}</p>
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="suche"></div>
+    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    <script is:inline define:vars={{ ph: T.ph }}>
+      new PagefindUI({ element: '#suche', showSubResults: true, showImages: false, translations: { placeholder: ph } });
+    </script>
+  </div>
+</Base>

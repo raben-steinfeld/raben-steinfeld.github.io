@@ -23,7 +23,7 @@ export const bereiche = [
   { slug: 'dorfleben', icon: '♣', bild: '/fotos/start1.jpg',
     de: { label: 'Dorfleben', intro: 'Vereine, Feuerwehr, Freizeit und Kultur. Wer hier mitmacht und wie man dazukommt.' },
     en: { label: 'Village life', intro: 'Clubs, fire brigade, leisure and culture. Who takes part and how to join in.' } },
-  { slug: 'entdecken', icon: '✦', bild: '/fotos/start4.jpg',
+  { slug: 'entdecken', icon: '✦', bild: '/fotos/schloss1.jpg',
     de: { label: 'Entdecken', intro: 'Jagdschloss, Gestütswärterhäuser, 34 uralte Eichen und viel Natur zwischen zwei Seen.' },
     en: { label: 'Discover', intro: 'A hunting lodge, the stud keepers\' cottages, 34 ancient oaks and plenty of nature between two lakes.' } },
   { slug: 'zu-gast', icon: '⌂', bild: '/fotos/start7.jpg',

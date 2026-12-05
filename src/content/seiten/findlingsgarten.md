@@ -6,6 +6,7 @@ teaser: Das „Stonehenge“ von Raben Steinfeld. 138 Findlinge aus der Eiszeit 
 bild: /fotos/findlinge.jpg
 fakten: ["Im Oberdorf", "138 Findlinge", "Vier Gesteinsgruppen", "Mit dem Rollstuhl erreichbar"]
 status: entwurf
+verwandt: ["natur", "geschichte", "rabenkreisel"]
 ---
 
 Vor rund 20.000 Jahren reichte das Eis der letzten Kaltzeit bis nach Raben Steinfeld. Zurück blieb eine steinreiche Endmoräne. Auf einem ihrer Hügel im Oberdorf liegt heute der Findlingsgarten, das „Stonehenge“ von Raben Steinfeld.

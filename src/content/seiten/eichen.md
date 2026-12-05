@@ -6,6 +6,7 @@ teaser: 34 Alteichen, bis zu 350 Jahre alt. Die dickste misst 7,75 Meter. Naturd
 bild: /fotos/eiche.jpg
 fakten: ["34 Naturdenkmale", "300 bis 350 Jahre", "Dickste: 7,75 m", "Geschützt seit 1982"]
 status: entwurf
+verwandt: ["landschaftspark", "natur", "geschichte"]
 ---
 
 Rund um Raben Steinfeld stehen mehr als 30 Alteichen. 34 davon trug der Rat des Kreises Schwerin 1982 als Naturdenkmal ein (Beschluss 122/82). Die Bäume sind rund 300 bis 350 Jahre alt. Acht haben mehr als sechs Meter Umfang, vier mehr als sieben, weitere fünf bis sechs Meter. Einige sind inzwischen abgestorben. Es ist eine der größten Ansammlungen alter Eichen in Deutschland: Mehr Eichen über sieben Meter hat nur Ivenack. Die wohl älteste heißt „Kindereiche“.

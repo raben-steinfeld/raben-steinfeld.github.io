@@ -141,7 +141,7 @@ const visit = url(lang, 'zu-gast');
     <h2 style="margin-top:.3rem">{T.villageH}</h2>
     <div class="mosaic">
       <a href={seite('entdecken', 'gestuetswaerterhaeuser')} style={bg('/fotos/gestuet.jpg')}><div><h3>{T.m1[0]}</h3><p>{T.m1[1]}</p></div></a>
-      <a href={seite('entdecken', 'rabenkreisel')} style={bg('/fotos/start4.jpg')}><div><h3>{T.m2[0]}</h3><p>{T.m2[1]}</p></div></a>
+      <a href={seite('entdecken', 'rabenkreisel')} style={bg('/fotos/kreisel.jpg')}><div><h3>{T.m2[0]}</h3><p>{T.m2[1]}</p></div></a>
       <a href={seite('entdecken', 'findlingsgarten')} style={bg('/fotos/findlinge.jpg')}><div><h3>{T.m3[0]}</h3><p>{T.m3[1]}</p></div></a>
     </div>
   </section>
@@ -182,13 +182,13 @@ const visit = url(lang, 'zu-gast');
       <h2 style="margin-top:.3rem">{T.lifeH}</h2>
       <div class="chips">{vereine.map((v) => <a href={`${url(lang, 'dorfleben')}#${v.id}`}>{tx(lang, v.data, 'name')}</a>)}</div>
       <div class="split">
-        <div>
-          <h3>{T.events}</h3>
-          <div class="list">
-            {termine.length ? termine.map((t) => <Termin t={t} lang={lang} />) : <div class="empty">{u.noEvents}</div>}
+        {termine.length > 0 && (
+          <div>
+            <h3>{T.events}</h3>
+            <div class="list">{termine.map((t) => <Termin t={t} lang={lang} />)}</div>
+            <p><a href={url(lang, 'aktuelles')}>{T.allEvents}</a></p>
           </div>
-          <p><a href={url(lang, 'aktuelles')}>{T.allEvents}</a></p>
-        </div>
+        )}
         {news.length > 0 && (
           <aside class="aside">
             <h3>{T.newsH}</h3>

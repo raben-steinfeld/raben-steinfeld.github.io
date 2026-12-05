@@ -6,6 +6,7 @@ teaser: Englischer Park von Hofgärtner Theodor Klett, mit Blick auf den Schweri
 bild: /fotos/schloss1.jpg
 fakten: ["Angelegt 1851 bis 1861", "Immer geöffnet", "Eintritt frei", "Rollstuhlgerechte Wege"]
 status: entwurf
+verwandt: ["schloss", "eichen", "natur"]
 ---
 
 Die großherzogliche Familie errichtete 1849 ein Mustergut in Raben Steinfeld und verbrachte hier die Sommerfrische, die warmen Monate des Jahres. 1851 beauftragte sie Hofgärtner Theodor Klett mit einem Landschaftspark im englischen Stil. Erst zehn Jahre später war er fertig, vermutlich fehlte zwischendurch Geld.

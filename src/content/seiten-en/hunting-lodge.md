@@ -18,6 +18,8 @@ A historic postcard shows the palace around 1901. At that time it had a wooden v
 
 Duke Heinrich of Mecklenburg (1876–1934), youngest son of Grand Duke Friedrich Franz II and Marie of Schwarzburg-Rudolstadt, grew up here. In 1901 he married Queen Wilhelmina and became Prince Hendrik of the Netherlands. He often came back to Lake Schwerin with her. Wilhelmina loved the house, called it “Schloss Steinfeld” and wrote about it in her memoirs *Lonely but not alone* (German edition 1961).
 
+[The full story: The queen at “Schloss Steinfeld” →](/en/discover/queen-wilhelmina/)
+
 ## Who lived here
 
 - **Marie of Schwarzburg-Rudolstadt**, the widowed Grand Duchess, made the palace her dower residence.

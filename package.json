@@ -6,10 +6,11 @@
     "dev": "astro dev",
     "import": "node scripts/import-muell.mjs && node scripts/import-bus.mjs",
     "prebuild": "npm run import",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },
   "devDependencies": {
-    "astro": "^5.13.0"
+    "astro": "^5.13.0",
+    "pagefind": "^1.6.0"
   }
 }

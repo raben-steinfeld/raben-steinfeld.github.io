@@ -6,6 +6,7 @@ teaser: Zwölf Backsteinhäuser im Stil englischer Landhäuser. In Mecklenburg e
 bild: /fotos/gestuet.jpg
 fakten: ["Erbaut 1863–1869", "12 Häuser", "Leezener Landstraße", "Hofbaumeister Hermann Willebrand"]
 status: entwurf
+verwandt: ["schloss", "geschichte", "landschaftspark"]
 ---
 
 Im Zuge des Ausbaus des Oberdorfs zur fürstlichen Sommerresidenz ließ Großherzog Friedrich Franz II. zwischen 1863 und 1869 entlang der Leezener Landstraße zwölf Wohnhäuser bauen. Darin lebten die Familien der Gestütswärter, die in der großherzoglichen Pferdezucht arbeiteten. Den Entwurf lieferte Hofbaumeister Hermann Willebrand. Von ihm stammen im Dorf auch Stallgebäude, ein Postgebäude und später das [Schloss](/entdecken/schloss/).

@@ -298,3 +298,39 @@ h2.branche:first-child { margin-top: 0; }
 .card.verein .kontakt { font-size: .92rem; color: var(--muted); }
 .card.verein .mehr { font-weight: 600; }
 .card.verein .tel { white-space: nowrap; }
+
+/* Weiterlesen am Seitenende */
+.weiter { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.weiter h2 { margin-top: 0; }
+
+/* Bilder im Fließtext: maßvoll groß, mittig, mit Bildunterschrift darunter */
+.prose img { display: block; max-width: min(100%, 22rem); height: auto; margin: 1.6rem auto .4rem; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.prose p:has(> img) + p > em:only-child { display: block; text-align: center; font-size: .9rem; color: var(--muted); }
+
+/* Zeitleiste (Geschichte) */
+.zeitleiste { list-style: none; padding: 0; margin: 0 0 2.5rem; border-left: 2px solid var(--line); }
+.zeitleiste li { position: relative; padding: 0 0 1.2rem 1.4rem; }
+.zeitleiste li::before { content: ''; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--wald); }
+.zeitleiste .jahr { display: block; font-family: var(--serif); font-weight: 700; color: var(--wald); font-size: 1.1rem; }
+.zeitleiste p { margin: .2rem 0 0; }
+.zeitleiste .zl-bild { display: block; height: 15rem; margin: .5rem 0 .4rem; border-radius: 10px; background-size: cover; background-position: center; filter: sepia(.25); }
+
+/* Ortsgeschichte: warmer Papierton, leicht getonte Bilder */
+.historisch .prose { background: #f6efe1; border: 1px solid #e6dcc6; border-radius: var(--r); padding: 1.5rem 1.75rem; }
+.historisch .prose img { filter: sepia(.2); }
+.historisch .prose h2 { color: #6b4a2b; }
+.zeitleiste a { white-space: nowrap; }
+
+/* Damals und heute: Schieberegler */
+.vergleich { margin: 0 0 2rem; }
+.vg-box { position: relative; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: #ddd; }
+.vg-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0 !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
+.vg-alt { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.vg-alt img { filter: none !important; }
+.vg-box::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.5); transform: translateX(-50%); pointer-events: none; }
+.vg-box input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.vg-tag { position: absolute; bottom: .6rem; background: rgba(0,0,0,.6); color: #fff; font-size: .8rem; padding: .15rem .55rem; border-radius: 99px; pointer-events: none; }
+.vg-tag.l { left: .6rem; } .vg-tag.r { right: .6rem; }
+.vergleich figcaption { font-size: .9rem; color: var(--muted); margin-top: .4rem; }
+.vg-box::before { content: '⇔'; position: absolute; top: 50%; left: var(--pos); transform: translate(-50%, -50%); width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #fff; color: var(--wald); display: grid; place-items: center; font-size: 1.1rem; box-shadow: 0 1px 6px rgba(0,0,0,.4); z-index: 2; pointer-events: none; }
+.suche-btn { font-size: 1.3rem; text-decoration: none; color: var(--wald); padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 999px; line-height: 1.2; }

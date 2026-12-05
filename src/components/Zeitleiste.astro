@@ -1,0 +1,36 @@
+---
+// Zeitleiste mit Bildern für die Seite Geschichte. Daten: src/data/zeitleiste.ts.
+import { getCollection } from 'astro:content';
+import { zeitleiste } from '../data/zeitleiste';
+import { bereich, foto } from '../data/site';
+import { url, type Lang } from '../i18n';
+import { seitenPaare } from '../data/paare';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const seiten = await getCollection('seiten');
+const { deZuEn } = await seitenPaare();
+const href = (id?: string) => {
+  if (!id) return undefined;
+  const s = seiten.find((x) => x.id === id);
+  if (!s) throw new Error(`Zeitleiste: Seite „${id}“ gibt es nicht`);
+  const b = bereich(s.data.bereich);
+  return lang === 'de' ? url('de', b.slug, id) : deZuEn.get(id) ? url('en', b.slug, deZuEn.get(id)!) : undefined;
+};
+const mehr = lang === 'en' ? 'Read more' : 'Mehr dazu';
+---
+<ol class="zeitleiste">
+  {zeitleiste.map((e) => {
+    const h = href(e.seite);
+    const bild = foto(e.bild);
+    return (
+      <li class={bild ? 'mit-bild' : ''}>
+        <span class="jahr">{e.jahr[lang]}</span>
+        <div class="ereignis">
+          {bild && (h ? <a href={h} class="zl-bild" style={`background-image:url('${bild}')`} aria-hidden="true" tabindex="-1"></a> : <span class="zl-bild" style={`background-image:url('${bild}')`}></span>)}
+          <p>{e[lang]}{h && <> <a href={h}>{mehr} →</a></>}</p>
+        </div>
+      </li>
+    );
+  })}
+</ol>
