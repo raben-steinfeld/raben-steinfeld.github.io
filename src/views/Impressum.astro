@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 <Base lang={lang} alt={url(other(lang), 'impressum')} title={lang === 'en' ? 'Legal notice' : 'Impressum'}>
   <div class="wrap section prose">
     {lang === 'en'
-      ? <><h1>Legal notice</h1><p>TODO: Details pursuant to § 5 DDG (responsible party, address, contact) and § 18 (2) MStV.</p></>
-      : <><h1>Impressum</h1><p>TODO: Angaben gemäß § 5 DDG (Verantwortliche Stelle, Anschrift, Kontakt) und § 18 Abs. 2 MStV.</p></>}
+      ? <><h1>Legal notice</h1><p>Responsible for content (§ 5 DDG, § 18 (2) MStV):<br />Welf Wustlich<br />Residence Park 3<br />19065 Raben Steinfeld<br />Germany</p></>
+      : <><h1>Impressum</h1><p>Angaben gemäß § 5 DDG und verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:<br />Welf Wustlich<br />Residence Park 3<br />19065 Raben Steinfeld</p></>}
   </div>
 </Base>

@@ -37,7 +37,7 @@ The book is out of print. Some book databases also list SFPS-Wissenschaftlicher 
 
 ## Village archive: old photos wanted
 
-Do you have old photos, postcards or letters from Raben Steinfeld? Of the palace, the forestry school, village festivals, the village street or the stud. Every picture helps tell the village’s story. We scan them, you get the originals back and are credited if you wish. A contact person will be added here.
+Do you have old photos, postcards or letters from Raben Steinfeld? Of the palace, the forestry school, village festivals, the village street or the stud. Every picture helps tell the village’s story. We scan them, you get the originals back and are credited if you wish. Contact: Welf Wustlich, Residence Park 3, 19065 Raben Steinfeld.
 
 ## Sources
 

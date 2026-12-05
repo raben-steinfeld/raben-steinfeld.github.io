@@ -42,7 +42,7 @@ Das Buch ist vergriffen. In Buchhändler-Datenbanken erscheint als Verlag auch d
 
 ## Dorfarchiv: alte Fotos gesucht
 
-Wer hat alte Fotos, Postkarten oder Briefe aus Raben Steinfeld? Vom Schloss, von der Forstschule, von Festen, von der Dorfstraße oder vom Gestüt. Jedes Bild hilft, die Geschichte des Dorfes zu erzählen. Wir scannen die Bilder, Sie bekommen die Originale zurück und werden auf Wunsch als Quelle genannt. Ein Ansprechpartner wird hier noch eingetragen.
+Wer hat alte Fotos, Postkarten oder Briefe aus Raben Steinfeld? Vom Schloss, von der Forstschule, von Festen, von der Dorfstraße oder vom Gestüt. Jedes Bild hilft, die Geschichte des Dorfes zu erzählen. Wir scannen die Bilder, Sie bekommen die Originale zurück und werden auf Wunsch als Quelle genannt. Ansprechpartner: Welf Wustlich, Residence Park 3, 19065 Raben Steinfeld.
 
 ## Quellen
 
