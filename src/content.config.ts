@@ -41,6 +41,8 @@ const seiten = defineCollection({
     order: z.number().default(50),
     teaser: z.string(),
     bild: z.string().optional(),
+    bildnachweis: z.string().optional(),
+    bildlink: z.string().optional(),
     fakten: z.array(z.string()).default([]),
     status,
   }),

@@ -38,6 +38,7 @@ const bereichHref = url(lang, b.slug);
   {bild
     ? <section class="hero small" style={`background-image:url('${bild}')`}>
         <div class="wrap"><div class="eyebrow"><a href={bereichHref} style="color:inherit">{b[lang].label}</a></div><h1>{entry.data.title}</h1><p>{entry.data.teaser}</p></div>
+        {de.data.bildnachweis && <a class="hero-credit" href={de.data.bildlink} rel="noopener">{lang === 'en' ? 'Photo' : 'Foto'}: {de.data.bildnachweis}</a>}
       </section>
     : <div class="wrap" style="padding-top:2.5rem">
         <div class="eyebrow"><a href={bereichHref} style="color:inherit">{b[lang].label}</a></div>

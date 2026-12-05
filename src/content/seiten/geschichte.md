@@ -3,7 +3,9 @@ title: Geschichte
 bereich: entdecken
 order: 70
 teaser: Von der Burg um 1160 über die großherzogliche Sommerresidenz und die Forstschule bis heute.
-bild: /fotos/historie.jpg
+bild: /fotos/wasserturm.jpg
+bildnachweis: "Niteshift · CC BY-SA 3.0"
+bildlink: "https://commons.wikimedia.org/wiki/File:Raben_Steinfeld_Park_Wasserturm_2014-02-23.JPG"
 status: entwurf
 ---
 

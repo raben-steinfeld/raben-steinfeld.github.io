@@ -288,3 +288,6 @@ h2.branche:first-child { margin-top: 0; }
 .svc-panel button.install span { width: 1.4rem; text-align: center; }
 .install-hint { font-size: .9rem; line-height: 1.4; margin: .4rem .2rem 0; color: var(--fg); }
 .foot .install-hint { color: inherit; opacity: .9; max-width: 22rem; }
+
+/* Bildnachweis auf großen Titelbildern (freie Lizenzen) */
+.hero-credit { position: absolute; right: .6rem; bottom: .5rem; z-index: 1; font-size: .7rem; color: #fff; background: rgba(0,0,0,.45); padding: .1rem .45rem; border-radius: 4px; text-decoration: none; }
