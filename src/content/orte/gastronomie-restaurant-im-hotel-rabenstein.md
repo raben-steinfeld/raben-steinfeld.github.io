@@ -6,7 +6,9 @@ telefon: "03860 5010270"
 web: "https://www.hotel-rabenstein.com"
 lage: "im Ort"
 status: "entwurf"
-bild: "/fotos/rabenstein-haus.jpg"
+bild: "/fotos/rabenstein-restaurant.jpg"
+bildnachweis: "© Hotel Rabenstein"
+bildlink: "https://www.hotel-rabenstein.com"
 en:
   name: "Restaurant at Hotel Rabenstein"
 ---
