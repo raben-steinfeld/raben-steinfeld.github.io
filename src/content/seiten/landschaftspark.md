@@ -1,4 +1,5 @@
 ---
+geo: "53.6044,11.50417"
 title: Landschaftspark am Schloss
 bereich: entdecken
 order: 30

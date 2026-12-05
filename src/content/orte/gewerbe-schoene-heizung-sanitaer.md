@@ -1,4 +1,5 @@
 ---
+geo: "53.60173,11.50645"
 name: "Bernd Schöne Heizung & Sanitär"
 typ: "gewerbe"
 branche: "Bau & Handwerk"

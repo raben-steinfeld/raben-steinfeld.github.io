@@ -1,4 +1,5 @@
 ---
+geo: "53.64046,11.51133"
 name: "Blick auf Schwerin"
 typ: "gastronomie"
 lage: "Umgebung"

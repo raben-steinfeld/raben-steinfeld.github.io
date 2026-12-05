@@ -7,8 +7,6 @@ bild: /fotos/anreise.jpg
 status: entwurf
 ---
 
-<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=53.5991,11.5009"><img src="/fotos/karte.jpg" alt="Karte: Raben Steinfeld südöstlich von Schwerin, an der A 14 und der B 321" width="1400" height="900" loading="lazy" /></a>
-<p class="map-credit"><a href="https://www.openstreetmap.org/copyright">Karte: © OpenStreetMap-Mitwirkende</a></p>
 <div class="actions">
   <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.5991,11.5009">Route mit Google Maps</a>
   <a href="https://maps.apple.com/?daddr=53.5991,11.5009">Apple Karten</a>

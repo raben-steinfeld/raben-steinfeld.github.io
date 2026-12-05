@@ -1,4 +1,5 @@
 ---
+geo: "53.60025,11.48138"
 name: "Der Grieche"
 typ: "gastronomie"
 lage: "Umgebung"

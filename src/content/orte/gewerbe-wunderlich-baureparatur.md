@@ -1,4 +1,5 @@
 ---
+geo: "53.59264,11.49686"
 name: "Rudolf Wunderlich Baureparatur"
 typ: "gewerbe"
 branche: "Bau & Handwerk"

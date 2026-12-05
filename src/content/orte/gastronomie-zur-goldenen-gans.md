@@ -1,4 +1,5 @@
 ---
+geo: "53.5988,11.48115"
 name: "Zur Goldenen Gans"
 typ: "gastronomie"
 lage: "Umgebung"

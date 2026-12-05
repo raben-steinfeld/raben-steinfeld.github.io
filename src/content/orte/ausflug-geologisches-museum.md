@@ -1,4 +1,5 @@
 ---
+geo: "53.59259,11.49921"
 name: "Geologisches Museum"
 typ: "ausflug"
 lage: "im Ort"

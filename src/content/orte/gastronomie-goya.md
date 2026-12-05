@@ -1,4 +1,5 @@
 ---
+geo: "53.60382,11.49709"
 name: "GOYA Restaurant"
 typ: "gastronomie"
 lage: "im Ort"

@@ -1,4 +1,5 @@
 ---
+geo: "53.60293,11.50294"
 title: Jagdschloss Raben Steinfeld
 bereich: entdecken
 order: 10

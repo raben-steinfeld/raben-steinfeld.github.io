@@ -16,7 +16,7 @@ const route = d.geo ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#ma
 const branche = tx(lang, d, 'branche');
 const kurz = tx(lang, d, 'kurz');
 ---
-<div class={compact ? 'card compact' : 'card'}>
+<div class={compact ? 'card compact' : 'card'} id={Astro.props.o.id}>
   {compact ? null : bild
     ? <div class="pic" style={`background-image:url('${bild}')`}>
         {d.bildnachweis && <a class="credit" href={d.bildlink} rel="license noopener">{u.photo}: {d.bildnachweis}</a>}

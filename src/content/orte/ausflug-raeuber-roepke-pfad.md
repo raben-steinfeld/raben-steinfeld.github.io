@@ -1,4 +1,5 @@
 ---
+geo: "53.60214,11.54849"
 name: "Räuber-Röpke-Pfad"
 bild: "/fotos/roepke-pfad.jpg"
 bildnachweis: "© Kulturverein Sagenland MV e.V."

@@ -1,4 +1,5 @@
 ---
+geo: "53.62447,11.41817"
 name: "Schweriner Schloss"
 typ: "ausflug"
 lage: "Umgebung"

@@ -1,4 +1,5 @@
 ---
+geo: "53.59922,11.50421"
 name: "dr. mihm & fahje Steuerberatungsgesellschaft"
 typ: "gewerbe"
 branche: "Steuern & Beratung"

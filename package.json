@@ -12,5 +12,8 @@
   "devDependencies": {
     "astro": "^5.13.0",
     "pagefind": "^1.6.0"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
   }
 }

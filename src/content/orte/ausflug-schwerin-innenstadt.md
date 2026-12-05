@@ -1,4 +1,5 @@
 ---
+geo: "53.62894,11.41483"
 name: "Schweriner Innenstadt"
 typ: "ausflug"
 lage: "Umgebung"

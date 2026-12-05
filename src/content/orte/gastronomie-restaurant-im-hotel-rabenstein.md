@@ -1,4 +1,5 @@
 ---
+geo: "53.59951,11.50207"
 name: "Restaurant im Hotel Rabenstein"
 typ: "gastronomie"
 adresse: "Residence Park 1-7, 19065 Raben Steinfeld"

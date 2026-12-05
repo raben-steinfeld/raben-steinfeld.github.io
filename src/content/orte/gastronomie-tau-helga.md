@@ -1,4 +1,5 @@
 ---
+geo: "53.59989,11.483"
 name: "Tau Helga"
 typ: "gastronomie"
 lage: "Umgebung"

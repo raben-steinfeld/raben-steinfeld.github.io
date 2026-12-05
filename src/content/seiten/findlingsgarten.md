@@ -1,4 +1,5 @@
 ---
+geo: "53.59837,11.50305"
 title: Findlingsgarten
 bereich: entdecken
 order: 45

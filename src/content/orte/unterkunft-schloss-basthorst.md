@@ -1,4 +1,5 @@
 ---
+geo: "53.63813,11.62679"
 name: "Schloss Basthorst"
 typ: "unterkunft"
 lage: "Umgebung"

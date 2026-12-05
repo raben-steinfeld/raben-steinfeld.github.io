@@ -1,4 +1,5 @@
 ---
+geo: "53.59951,11.50207"
 name: "Hotel Rabenstein"
 typ: "unterkunft"
 kurz: "Hotel im Residence Park mit Restaurant."

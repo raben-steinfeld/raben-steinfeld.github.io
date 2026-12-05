@@ -1,4 +1,5 @@
 ---
+geo: "53.65095,11.59402"
 name: "WINSTONgolf"
 typ: "ausflug"
 lage: "Umgebung"

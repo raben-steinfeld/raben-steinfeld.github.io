@@ -1,4 +1,5 @@
 ---
+geo: "53.60093,11.50392"
 name: "Tagespflege „Rabensch(w)ätzchen“"
 typ: "gewerbe"
 branche: "Pflege & Gesundheit"

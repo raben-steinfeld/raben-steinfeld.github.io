@@ -43,6 +43,8 @@ const seiten = defineCollection({
     bild: z.string().optional(),
     bildnachweis: z.string().optional(),
     bildlink: z.string().optional(),
+    // "lat,lon" für die Karte aller Orte auf der Anreise-Seite
+    geo: z.string().optional(),
     // true: Seite wird gebaut, steht aber in keiner Übersicht und Navigation (Entwurf, noindex).
     versteckt: z.boolean().default(false),
     // false: Bild nur als Kachel (Übersicht), Seite ohne großes Titelbild, z. B. bei Hochformat-Porträts.

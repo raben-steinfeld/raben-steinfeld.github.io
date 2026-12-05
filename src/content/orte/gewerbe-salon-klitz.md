@@ -1,4 +1,5 @@
 ---
+geo: "53.60104,11.50469"
 name: "Salon Klitz"
 typ: "gewerbe"
 branche: "Friseur & Kosmetik"

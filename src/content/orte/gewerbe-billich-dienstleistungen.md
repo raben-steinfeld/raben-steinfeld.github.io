@@ -1,4 +1,5 @@
 ---
+geo: "53.59254,11.49596"
 name: "Billich Dienstleistungen"
 typ: "gewerbe"
 branche: "Dienstleistungen"

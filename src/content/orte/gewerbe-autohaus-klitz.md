@@ -1,4 +1,5 @@
 ---
+geo: "53.60299,11.50724"
 name: "Autohaus Hans-Jürgen Klitz"
 typ: "gewerbe"
 branche: "Auto & Werkstatt"
