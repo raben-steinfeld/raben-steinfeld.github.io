@@ -14,8 +14,8 @@ const u = ui[lang];
 const b = bereich(slug);
 const txt = b[lang];
 const H = {
-  de: { vereine: 'Vereine', unterkunft: 'Unterkünfte', gastronomie: 'Gastronomie', ausflug: 'Ausflüge in der Nähe' },
-  en: { vereine: 'Clubs and associations', unterkunft: 'Where to stay', gastronomie: 'Food & drink', ausflug: 'Day trips nearby' },
+  de: { vereine: 'Vereine', unterkunft: 'Unterkünfte', gastronomie: 'Gastronomie', ausflug: 'Ausflüge in der Nähe', umgebung: 'In der Umgebung' },
+  en: { vereine: 'Clubs and associations', unterkunft: 'Where to stay', gastronomie: 'Food & drink', ausflug: 'Day trips nearby', umgebung: 'Around the area' },
 }[lang];
 
 const { deZuEn } = await seitenPaare();
@@ -30,7 +30,7 @@ const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug))
   })
   .filter(Boolean) as { href: string; title: string; teaser: string; bild?: string; status: string }[];
 const vereine = slug === 'dorfleben' ? (await getCollection('vereine')).sort((a, c) => a.data.order - c.data.order) : [];
-const orte = slug === 'zu-gast' ? await getCollection('orte') : [];
+const orte = slug === 'zu-gast' || slug === 'entdecken' ? await getCollection('orte') : [];
 const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
   .sort((a, c) => (a.data.lage === c.data.lage ? a.data.name.localeCompare(c.data.name) : a.data.lage === 'im Ort' ? -1 : 1));
 ---
@@ -58,6 +58,13 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
             );
           })}
         </div>
+      </>
+    )}
+
+    {slug === 'entdecken' && (
+      <>
+        <h2>{H.umgebung}</h2>
+        <div class="grid">{ofTyp('ausflug').map((o) => <Ort o={o} lang={lang} />)}</div>
       </>
     )}
 
