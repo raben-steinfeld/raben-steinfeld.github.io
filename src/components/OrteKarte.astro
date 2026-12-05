@@ -4,8 +4,8 @@
 import { getCollection } from 'astro:content';
 import { url, tx, type Lang } from '../i18n';
 import { seitenPaare } from '../data/paare';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; liste?: boolean }
+const { lang, liste = true } = Astro.props;
 const en = lang === 'en';
 const { deZuEn } = await seitenPaare();
 const KAT = {
@@ -30,25 +30,36 @@ for (const o of await getCollection('orte', (o) => !!o.data.geo)) {
   if (!ziel[k]) continue;
   punkte.push({ lat, lon, kat: k, name: tx(lang, o.data, 'name'), href: `${url(lang, ziel[k])}#${o.id}` });
 }
+punkte.sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: en ? v.en : v.de, farbe: v.farbe }]));
 ---
 <div class="orte-karte">
-  <div id="orte-karte" data-punkte={JSON.stringify(punkte)} data-kats={JSON.stringify(kats)} data-mehr={en ? 'Open →' : 'Ansehen →'} role="region" aria-label={en ? 'Map of all places' : 'Karte aller Orte'}></div>
+  <div class="orte-karte-map" data-punkte={JSON.stringify(punkte)} data-kats={JSON.stringify(kats)} data-mehr={en ? 'Open →' : 'Ansehen →'} data-dorf={en ? 'Raben Steinfeld (village centre)' : 'Raben Steinfeld (Ortsmitte)'} role="region" aria-label={en ? 'Map of all places' : 'Karte aller Orte'}></div>
+  {liste && <>
   <ul class="orte-legende">
     {Object.entries(kats).map(([k, v]: any) => <li><span style={`background:${v.farbe}`}></span>{v.name}</li>)}
   </ul>
+  <div class="orte-liste">
+    {Object.entries(kats).map(([k, v]: any) => (
+      <div><h3><span style={`background:${v.farbe}`}></span>{v.name}</h3>
+        <ul>{punkte.filter((p) => p.kat === k).map((p) => <li><a href={p.href}>{p.name}</a></li>)}</ul></div>
+    ))}
+  </div>
   <p class="map-credit"><a href="https://www.openstreetmap.org/copyright">{en ? 'Map: © OpenStreetMap contributors' : 'Karte: © OpenStreetMap-Mitwirkende'}</a></p>
+  </>}
 </div>
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
-  const el = document.getElementById('orte-karte');
-  if (el) {
+  const DORF: [number, number] = [53.6005, 11.5025];
+  document.querySelectorAll<HTMLElement>('.orte-karte-map').forEach((el) => {
     const punkte = JSON.parse(el.dataset.punkte || '[]');
     const kats = JSON.parse(el.dataset.kats || '{}');
-    const map = L.map(el, { scrollWheelZoom: false }).setView([53.5995, 11.5005], 13);
+    const map = L.map(el, { scrollWheelZoom: false });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-    const bounds: [number, number][] = [];
+    L.circleMarker(DORF, { radius: 12, color: '#1f5130', weight: 3, fillColor: '#fff', fillOpacity: 1 })
+      .bindTooltip(el.dataset.dorf || '', { permanent: true, direction: 'top', offset: [0, -10], className: 'orte-dorf' }).addTo(map);
+    const nah: [number, number][] = [DORF];
     for (const p of punkte) {
       const k = kats[p.kat];
       const a = document.createElement('a'); a.href = p.href; a.textContent = el.dataset.mehr || '';
@@ -56,10 +67,11 @@ const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: 
       const b = document.createElement('strong'); b.textContent = p.name;
       const c = document.createElement('div'); c.className = 'orte-kat'; c.textContent = k.name;
       box.append(b, c, a);
-      L.circleMarker([p.lat, p.lon], { radius: 8, color: '#fff', weight: 2, fillColor: k.farbe, fillOpacity: 0.95 })
+      L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 2, fillColor: k.farbe, fillOpacity: 0.95 })
         .bindPopup(box).bindTooltip(p.name).addTo(map);
-      bounds.push([p.lat, p.lon]);
+      // Start: Dorf und nähere Umgebung (Mueß, Pinnow); Schwerin, Basthorst, Vorbeck per Zoom.
+      if (Math.abs(p.lat - DORF[0]) < 0.025 && Math.abs(p.lon - DORF[1]) < 0.05) nah.push([p.lat, p.lon]);
     }
-    if (bounds.length) map.fitBounds(bounds, { padding: [24, 24] });
-  }
+    map.fitBounds(nah, { padding: [20, 20], maxZoom: 15 });
+  });
 </script>
