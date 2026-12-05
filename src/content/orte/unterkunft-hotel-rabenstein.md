@@ -8,6 +8,7 @@ email: "info@hotel-rabenstein.com"
 web: "https://www.hotel-rabenstein.com"
 lage: "im Ort"
 status: "entwurf"
+bild: "/fotos/rabenstein.jpg"
 en:
   kurz: "Hotel in the Residence Park, with restaurant."
 ---

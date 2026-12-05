@@ -8,6 +8,7 @@ Dorfwebseite, Astro 5, statisch. Jeder Push auf `main` geht in 1–2 Minuten liv
 - Jede neue oder geänderte Seite bekommt ihre englische Fassung im selben Commit (siehe „Englisch“). Namen von Vereinen, Betrieben und Straßen bleiben deutsch.
 - Keine fremden Texte wörtlich übernehmen (Zeitungen, andere Webseiten). Selbst formulieren, Quelle verlinken.
 - Fotos nur mit geklärten Rechten. Fotograf als `© Name` angeben.
+- Freie Fotos (z. B. Wikimedia Commons, nur CC BY, CC BY-SA oder gemeinfrei) bei Orten mit `bildnachweis: "Urheber · Lizenz"` und `bildlink:` (Seite der Quelle). Die Kachel zeigt den Nachweis auf dem Foto.
 - Keine personenbezogenen Daten ohne Einverständnis (private Telefonnummern, Adressen).
 - Vor jedem Push: `npm run build` muss grün sein. Das Schema in `src/content.config.ts` prüft die Felder.
 - Commit-Nachricht auf Deutsch, was und warum: `Termin: Adventsnachmittag 13.12.`

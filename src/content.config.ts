@@ -61,6 +61,9 @@ const orte = defineCollection({
     web: z.string().optional(),
     ort: z.string().optional(),
     bild: z.string().optional(),
+    // Pflicht bei Fotos mit freier Lizenz (z. B. Wikimedia): Urheber · Lizenz, dazu Link zur Quelle.
+    bildnachweis: z.string().optional(),
+    bildlink: z.string().optional(),
     en: z.object({ name: z.string().optional(), kurz: z.string().optional(), branche: z.string().optional() }).optional(),
     status,
   }),

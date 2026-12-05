@@ -8,13 +8,19 @@ const d = Astro.props.o.data;
 const u = ui[lang];
 const st = u.status as Record<string, string>;
 const bild = foto(d.bild);
+// Ohne Foto: ruhige Fläche mit Symbol je Typ, damit alle Kacheln gleich hoch sind.
+const symbol = ({ unterkunft: '⌂', gastronomie: '✻', ausflug: '✦', gewerbe: '⚒' } as Record<string, string>)[d.typ] ?? '✦';
 const tel = d.telefon?.replace(/[^\d+]/g, '');
 const route = d.adresse ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(d.adresse)}` : undefined;
 const branche = tx(lang, d, 'branche');
 const kurz = tx(lang, d, 'kurz');
 ---
 <div class="card">
-  {bild && <div class="pic" style={`background-image:url('${bild}')`}></div>}
+  {bild
+    ? <div class="pic" style={`background-image:url('${bild}')`}>
+        {d.bildnachweis && <a class="credit" href={d.bildlink} rel="license noopener">{u.photo}: {d.bildnachweis}</a>}
+      </div>
+    : <div class="pic none same">{symbol}</div>}
   <div class="body">
     <span class={`tag ${d.lage === 'Umgebung' ? 'weit' : ''}`}>{d.lage === 'Umgebung' ? (d.ort ? `${u.nearby} · ${d.ort}` : u.nearby) : u.inVillage}</span>
     <h3>{tx(lang, d, 'name')} {d.status !== 'fertig' && <span class={`badge ${d.status}`}>{st[d.status]}</span>}</h3>

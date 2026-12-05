@@ -201,3 +201,8 @@ body:not(.vorschau) .badge { display: none; }
   .langsw { margin-left: auto; }
   .langsw + .sos { margin-left: .5rem; }
 }
+
+/* Orte: Kachelbild, auch ohne Foto gleich hoch; Bildnachweis für frei lizenzierte Fotos */
+.card .pic { position: relative; }
+.card .pic.none.same { aspect-ratio: 16/10; font-size: 2.4rem; background: linear-gradient(135deg, #2f5f49, #3a7a95); opacity: .9; }
+.card .pic .credit { position: absolute; right: .4rem; bottom: .4rem; font-size: .68rem; color: #fff; background: rgba(0,0,0,.45); padding: .1rem .4rem; border-radius: 4px; text-decoration: none; }
