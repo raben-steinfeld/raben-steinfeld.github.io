@@ -1,8 +1,8 @@
 ---
 de: anreise
 title: "Getting here"
-teaser: "Map, directions on your phone, and how to get here by car, bus or bike."
-status: fehlt
+teaser: "Right by the A 14, a short drive from Schwerin. One tap and the route is on your phone."
+status: entwurf
 ---
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=53.5921,11.4963"><img src="/fotos/karte.jpg" alt="Map: Raben Steinfeld south-east of Schwerin, by the A 14 and the B 321" width="1400" height="900" loading="lazy" /></a>
 <p class="map-credit"><a href="https://www.openstreetmap.org/copyright">Map: © OpenStreetMap contributors</a></p>

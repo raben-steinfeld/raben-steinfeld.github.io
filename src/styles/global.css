@@ -212,3 +212,14 @@ body:not(.vorschau) .badge { display: none; }
 .map img { width: 100%; height: auto; aspect-ratio: 14/9; object-fit: cover; }
 .map-credit { font-size: .78rem; margin: 0 0 1rem; }
 .map-credit a { color: var(--muted); }
+
+/* Anreise-Banner auf „Zu Gast“: Karte links, Text und Routen rechts; mobil gestapelt. */
+.anreise { display: grid; grid-template-columns: 1.4fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-bottom: 1.6rem; box-shadow: 0 6px 24px rgba(20,40,30,.08); }
+.anreise-map { display: block; min-height: 15rem; }
+.anreise-map img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.anreise-map:hover img { transform: scale(1.03); }
+.anreise-text { padding: 1.6rem 1.7rem; display: flex; flex-direction: column; justify-content: center; }
+.anreise-text h2 { margin: .2rem 0 .4rem; }
+.anreise-text p { color: var(--muted); margin: 0; }
+.anreise-text .map-credit { font-size: .72rem; color: var(--muted); margin-top: 1rem; }
+@media (max-width: 760px) { .anreise { grid-template-columns: 1fr; } .anreise-map { aspect-ratio: 16/10; min-height: 0; } .anreise-text { padding: 1.2rem; } }

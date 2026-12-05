@@ -24,11 +24,19 @@ const enSeiten = lang === 'en' ? await getCollection('seitenEn') : [];
 const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug))
   .sort((a, c) => a.data.order - c.data.order)
   .map((s) => {
-    if (lang === 'de') return { href: url('de', slug, s.id), title: s.data.title, teaser: s.data.teaser, bild: s.data.bild, status: s.data.status };
+    if (lang === 'de') return { id: s.id, href: url('de', slug, s.id), title: s.data.title, teaser: s.data.teaser, bild: s.data.bild, status: s.data.status };
     const e = enSeiten.find((x) => x.id === deZuEn.get(s.id));
-    return e && { href: url('en', slug, e.id), title: e.data.title, teaser: e.data.teaser, bild: s.data.bild, status: e.data.status };
+    return e && { id: s.id, href: url('en', slug, e.id), title: e.data.title, teaser: e.data.teaser, bild: s.data.bild, status: e.data.status };
   })
-  .filter(Boolean) as { href: string; title: string; teaser: string; bild?: string; status: string }[];
+  .filter(Boolean) as { id: string; href: string; title: string; teaser: string; bild?: string; status: string }[];
+// Anreise steht auf „Zu Gast“ als breites Kartenbanner mit Routen-Knöpfen, nicht als Kachel.
+const anreise = slug === 'zu-gast' ? seiten.find((s) => s.id === 'anreise') : undefined;
+const kacheln = seiten.filter((s) => s !== anreise);
+const ziel = '53.5921,11.4963';
+const A = {
+  de: { eyebrow: 'Karte & Route', route: 'Route mit Google Maps', apple: 'Apple Karten', more: 'Bus, Rad, Parken →', alt: 'Karte: Raben Steinfeld südöstlich von Schwerin', credit: 'Karte: © OpenStreetMap-Mitwirkende' },
+  en: { eyebrow: 'Map & directions', route: 'Directions in Google Maps', apple: 'Apple Maps', more: 'Bus, bike, parking →', alt: 'Map: Raben Steinfeld south-east of Schwerin', credit: 'Map: © OpenStreetMap contributors' },
+}[lang];
 const vereine = slug === 'dorfleben' ? (await getCollection('vereine')).sort((a, c) => a.data.order - c.data.order) : [];
 const orte = slug === 'zu-gast' || slug === 'entdecken' ? await getCollection('orte') : [];
 const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
@@ -39,8 +47,24 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
     <div class="wrap"><h1>{txt.label}</h1><p>{txt.intro}</p></div>
   </section>
   <div class="wrap section">
+    {anreise && (
+      <section class="anreise">
+        <a class="anreise-map" href={anreise.href}><img src="/fotos/karte.jpg" alt={A.alt} width="1400" height="900" loading="lazy" /></a>
+        <div class="anreise-text">
+          <span class="eyebrow">{A.eyebrow}</span>
+          <h2>{anreise.title}</h2>
+          <p>{anreise.teaser}</p>
+          <div class="actions">
+            <a class="primary" href={`https://www.google.com/maps/dir/?api=1&destination=${ziel}`}>{A.route}</a>
+            <a href={`https://maps.apple.com/?daddr=${ziel}`}>{A.apple}</a>
+            <a href={anreise.href}>{A.more}</a>
+          </div>
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright">{A.credit}</a>
+        </div>
+      </section>
+    )}
     <div class="grid">
-      {seiten.map((s) => <Card lang={lang} href={s.href} title={s.title} text={s.teaser} bild={s.bild} icon={b.icon} status={s.status} />)}
+      {kacheln.map((s) => <Card lang={lang} href={s.href} title={s.title} text={s.teaser} bild={s.bild} icon={b.icon} status={s.status} />)}
     </div>
 
     {vereine.length > 0 && (

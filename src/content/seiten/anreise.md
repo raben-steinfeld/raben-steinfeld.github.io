@@ -2,9 +2,9 @@
 title: Anreise
 bereich: zu-gast
 order: 10
-teaser: Karte, Route aufs Handy, und wie man mit Auto, Bus oder Rad herkommt.
+teaser: Direkt an der A 14, wenige Minuten von Schwerin. Ein Tipp, und die Route ist auf dem Handy.
 bild: /fotos/anreise.jpg
-status: fehlt
+status: entwurf
 ---
 
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=53.5921,11.4963"><img src="/fotos/karte.jpg" alt="Karte: Raben Steinfeld südöstlich von Schwerin, an der A 14 und der B 321" width="1400" height="900" loading="lazy" /></a>
