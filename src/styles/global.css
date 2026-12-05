@@ -259,3 +259,11 @@ body:not(.vorschau) .badge { display: none; }
 .bus-linien { list-style: none; padding: 0; }
 .bus-linien li { display: flex; gap: .8rem; align-items: flex-start; padding: .6rem 0; border-top: 1px solid var(--line); }
 .bus-linien .bus-linie { margin-top: .15rem; }
+
+/* Schmale Handys: Untertitel und Sprachwahl im Kopf weg (Sprachwahl bleibt im Service-Menü und im Footer),
+   damit Name und Notrufe sauber in eine Zeile passen. */
+@media (max-width: 420px) {
+  .brand small { display: none; }
+  .top .langsw { display: none; }
+  .sos { padding: .35rem .65rem; margin-left: auto; }
+}

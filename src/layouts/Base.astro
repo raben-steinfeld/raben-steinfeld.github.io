@@ -84,7 +84,7 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
         </div>
       </details>
       <a class="langsw" href={alt} hreflang={other(lang)} lang={other(lang)} title={t.switchTo}>{t.switchShort}</a>
-      <a class="sos" href={notrufHref} title={t.emergency}>112</a>
+      <a class="sos" href={notrufHref} title={t.emergency}>{t.emergencyShort}</a>
     </div>
   </header>
 
