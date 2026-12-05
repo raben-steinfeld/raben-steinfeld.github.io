@@ -22,13 +22,14 @@ for (const s of await getCollection('seiten', (s) => !!s.data.geo && !s.data.ver
   if (!slug) continue;
   const [lat, lon] = s.data.geo!.split(',').map(Number);
   const t = en ? (await getCollection('seitenEn', (e) => e.id === slug))[0]?.data.title : s.data.title;
-  punkte.push({ lat, lon, kat: 'entdecken', name: t ?? s.data.title, href: url(lang, s.data.bereich as any, slug) });
+  const kurz = en ? (await getCollection('seitenEn', (e) => e.id === slug))[0]?.data.teaser : s.data.teaser;
+  punkte.push({ lat, lon, kat: 'entdecken', name: t ?? s.data.title, kurz: kurz ?? '', href: url(lang, s.data.bereich as any, slug) });
 }
 for (const o of await getCollection('orte', (o) => !!o.data.geo)) {
   const [lat, lon] = o.data.geo!.split(',').map(Number);
   const k = o.data.typ as keyof typeof ziel;
   if (!ziel[k]) continue;
-  punkte.push({ lat, lon, kat: k, name: tx(lang, o.data, 'name'), href: `${url(lang, ziel[k])}#${o.id}` });
+  punkte.push({ lat, lon, kat: k, name: tx(lang, o.data, 'name'), kurz: tx(lang, o.data, 'kurz') ?? '', href: `${url(lang, ziel[k])}#${o.id}` });
 }
 punkte.sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: en ? v.en : v.de, farbe: v.farbe }]));
@@ -59,16 +60,21 @@ const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
     L.circleMarker(DORF, { radius: 12, color: '#1f5130', weight: 3, fillColor: '#fff', fillOpacity: 1 })
       .bindTooltip(el.dataset.dorf || '', { permanent: true, direction: 'top', offset: [0, -10], className: 'orte-dorf' }).addTo(map);
+    // Hover-Details (Desktop): Name, Kategorie, Kurztext. Auf dem Handy führt ein Tipp direkt zur Seite.
+    const tip = (p: any, kat: string) => {
+      const box = document.createElement('div');
+      const b = document.createElement('strong'); b.textContent = p.name;
+      const c = document.createElement('div'); c.className = 'orte-kat'; c.textContent = kat;
+      box.append(b, c);
+      if (p.kurz) { const t = document.createElement('div'); t.className = 'orte-kurz'; t.textContent = p.kurz.length > 110 ? p.kurz.slice(0, 107) + '…' : p.kurz; box.append(t); }
+      return box;
+    };
     const nah: [number, number][] = [DORF];
     for (const p of punkte) {
       const k = kats[p.kat];
-      const a = document.createElement('a'); a.href = p.href; a.textContent = el.dataset.mehr || '';
-      const box = document.createElement('div');
-      const b = document.createElement('strong'); b.textContent = p.name;
-      const c = document.createElement('div'); c.className = 'orte-kat'; c.textContent = k.name;
-      box.append(b, c, a);
+      // Klick führt direkt auf die Seite bzw. Kachel; der Name erscheint beim Darüberfahren.
       L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 2, fillColor: k.farbe, fillOpacity: 0.95 })
-        .bindPopup(box).bindTooltip(p.name).addTo(map);
+        .bindTooltip(tip(p, k.name), { direction: 'top', className: 'orte-tip' }).on('click', () => { location.href = p.href; }).addTo(map);
       // Start: alle Orte im Bild, auch Schweriner Schloss, Basthorst und WINSTONgolf.
       nah.push([p.lat, p.lon]);
     }
