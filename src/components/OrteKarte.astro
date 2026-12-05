@@ -69,9 +69,9 @@ const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: 
       box.append(b, c, a);
       L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 2, fillColor: k.farbe, fillOpacity: 0.95 })
         .bindPopup(box).bindTooltip(p.name).addTo(map);
-      // Start: Dorf und nähere Umgebung (Mueß, Pinnow); Schwerin, Basthorst, Vorbeck per Zoom.
-      if (Math.abs(p.lat - DORF[0]) < 0.025 && Math.abs(p.lon - DORF[1]) < 0.05) nah.push([p.lat, p.lon]);
+      // Start: alle Orte im Bild, auch Schweriner Schloss, Basthorst und WINSTONgolf.
+      nah.push([p.lat, p.lon]);
     }
-    map.fitBounds(nah, { padding: [20, 20], maxZoom: 15 });
+    map.fitBounds(nah, { padding: [28, 28], maxZoom: 15 });
   });
 </script>
