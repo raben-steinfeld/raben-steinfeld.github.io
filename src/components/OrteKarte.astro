@@ -80,8 +80,20 @@ const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
     // Doppelklick bzw. Doppeltipp setzt auf die Startansicht zurück (statt hineinzuzoomen); zoomen per Finger, +/− oder Mausrad.
     const map = L.map(el, { scrollWheelZoom: gross, touchZoom: true, doubleClickZoom: false, maxBoundsViscosity: 1.0 });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-    L.circleMarker(DORF, { radius: 12, color: '#1f5130', weight: 3, fillColor: '#fff', fillOpacity: 1 })
+    const mitte = L.circleMarker(DORF, { radius: 12, color: '#1f5130', weight: 3, fillColor: '#fff', fillOpacity: 1 })
       .bindTooltip(el.dataset.dorf || '', { permanent: true, direction: 'top', offset: [0, -10], className: 'orte-dorf' }).addTo(map);
+    // Handy (kein Hover): Beschriftungen verdecken sonst die Karte. Jede Sprechblase verschwindet nach kurzer Zeit,
+    // die Ortsmitte-Marke nach dem ersten Blick; ein Tipp auf die Ortsmitte zeigt sie wieder kurz.
+    if (matchMedia('(hover: none)').matches) {
+      const timer = new WeakMap<L.Tooltip, number>();
+      map.on('tooltipopen', (e: L.LeafletEvent & { tooltip: L.Tooltip }) => {
+        const t = e.tooltip;
+        clearTimeout(timer.get(t));
+        timer.set(t, window.setTimeout(() => map.closeTooltip(t), t.options.permanent ? 3500 : 2500));
+      });
+      mitte.openTooltip();
+      mitte.on('click', () => mitte.openTooltip());
+    }
     // Hover-Details (Desktop): Name, Kategorie, Kurztext. Auf dem Handy führt ein Tipp direkt zur Seite.
     const tip = (p: any, kat: string) => {
       const box = document.createElement('div');
