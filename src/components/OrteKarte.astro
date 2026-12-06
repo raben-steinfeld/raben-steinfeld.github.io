@@ -171,6 +171,18 @@ const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
     map.setMinZoom(Math.max(startZoom - 1, 8));
     const zurueck = () => map.setView(startMitte, startZoom, { animate: true });
     map.on('dblclick', zurueck);
+    // Tablet/Handy: Browser feuern dblclick nach Fingertipps nicht zuverlässig (iPad), daher Doppeltipp selbst erkennen.
+    let tippZeit = 0, tippX = 0, tippY = 0;
+    el.addEventListener('touchend', (e) => {
+      if (e.touches.length || e.changedTouches.length !== 1) return;
+      const z = e.target as HTMLElement;
+      if (z.closest('.leaflet-control, .leaflet-interactive, .leaflet-tooltip')) { tippZeit = 0; return; }
+      const t = e.changedTouches[0], jetzt = Date.now();
+      if (jetzt - tippZeit < 350 && Math.hypot(t.clientX - tippX, t.clientY - tippY) < 40) {
+        tippZeit = 0; e.preventDefault(); zurueck();
+      } else { tippZeit = jetzt; tippX = t.clientX; tippY = t.clientY; }
+    }, { passive: false });
+    el.addEventListener('touchstart', (e) => { if (e.touches.length > 1) tippZeit = 0; }, { passive: true });
     const en = document.documentElement.lang === 'en';
     const Knopf = L.Control.extend({
       onAdd() {
