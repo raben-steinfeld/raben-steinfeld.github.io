@@ -446,3 +446,13 @@ img.bg[fetchpriority="high"] { opacity: 1; transition: none; }
 .karte-seite .actions { margin-top: .4rem; }
 .karte-teaser { margin: 0 0 2rem; }
 .karte-teaser .mehr { display: inline-block; margin-top: .5rem; font-weight: 600; }
+
+/* Verweis auf die zentrale Karte (Entdecken, Seite Anreise) */
+.karte-link { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 2rem; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--fg); transition: border-color .2s, transform .2s; }
+.karte-link:hover { border-color: var(--wald); transform: translateY(-1px); }
+.karte-link-icon { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--wald); color: #fff; font-size: 1.5rem; }
+.karte-link-text { display: flex; flex-direction: column; gap: .15rem; }
+.karte-link-text b { font-family: var(--serif); font-size: 1.15rem; }
+.karte-link-text span { color: var(--muted); font-size: .92rem; }
+.karte-link-go { margin-left: auto; font-weight: 600; color: var(--wald); white-space: nowrap; }
+@media (max-width: 640px) { .karte-link { flex-wrap: wrap; } .karte-link-go { margin-left: 4rem; } }

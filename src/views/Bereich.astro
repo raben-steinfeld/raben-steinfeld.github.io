@@ -1,6 +1,6 @@
 ---
 import Bild from '../components/Bild.astro';
-import OrteKarte from '../components/OrteKarte.astro';
+import KarteLink from '../components/KarteLink.astro';
 // Übersicht je Bereich: redaktionelle Seiten als Karten, dazu Vereine (Dorfleben) bzw. Orte (Zu Gast).
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
@@ -54,13 +54,13 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
   <div class="wrap section">
     {anreise && (
       <section class="anreise">
-        <a class="anreise-map hasbg" href={karteUrl(lang)} aria-label={ui[lang].mapAll}><Bild p={foto(anreise.bild ?? b.bild)} sizes="(max-width: 760px) 100vw, 58vw" /></a>
+        <a class="anreise-map hasbg" href={`${karteUrl(lang)}#gastronomie,unterkunft`} aria-label={ui[lang].mapAll}><Bild p={foto(anreise.bild ?? b.bild)} sizes="(max-width: 760px) 100vw, 58vw" /></a>
         <div class="anreise-text">
           <span class="eyebrow">{A.eyebrow}</span>
           <h2>{anreise.title}</h2>
           <p>{anreise.teaser}</p>
           <div class="actions">
-            <a class="primary" href={karteUrl(lang)}>{ui[lang].map}</a>
+            <a class="primary" href={`${karteUrl(lang)}#gastronomie,unterkunft`}>{ui[lang].map}</a>
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${ziel}`}>{A.route}</a>
             <a href={`https://maps.apple.com/?daddr=${ziel}`}>{A.apple}</a>
             <a href={anreise.href}>{A.more}</a>
@@ -72,11 +72,7 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
       {kacheln.map((s) => <Card lang={lang} href={s.href} title={s.title} text={s.teaser} bild={s.bild} icon={b.icon} status={s.status} />)}
     </div>
     {slug === 'entdecken' && (
-      <section class="karte-teaser">
-        <h2>{ui[lang].map}</h2>
-        <OrteKarte lang={lang} liste={false} nur={['entdecken', 'ausflug']} />
-        <a class="mehr" href={karteUrl(lang)}>{ui[lang].mapAll}</a>
-      </section>
+      <KarteLink lang={lang} ebenen={['entdecken', 'ausflug']} />
     )}
 
     {vereine.length > 0 && (

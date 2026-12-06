@@ -10,11 +10,11 @@ import Muellplan from '../components/Muellplan.astro';
 import Busfahrplan from '../components/Busfahrplan.astro';
 import Zeitleiste from '../components/Zeitleiste.astro';
 import DamalsHeute from '../components/DamalsHeute.astro';
-import OrteKarte from '../components/OrteKarte.astro';
+import KarteLink from '../components/KarteLink.astro';
 import Card from '../components/Card.astro';
 
 // Seiten mit lebenden Daten: Komponente je deutscher Seiten-ID, erscheint über dem Text.
-const widgets: Record<string, any> = { muellplan: Muellplan, busfahrplan: Busfahrplan, geschichte: Zeitleiste, schloss: DamalsHeute, anreise: OrteKarte };
+const widgets: Record<string, any> = { muellplan: Muellplan, busfahrplan: Busfahrplan, geschichte: Zeitleiste, schloss: DamalsHeute, anreise: KarteLink };
 // Komponenten, die an einer Markierung im Text erscheinen: <!-- zeitleiste --> in der Markdown-Datei.
 const eingebettet: Record<string, any> = { geschichte: Zeitleiste, schloss: DamalsHeute };
 

@@ -1,0 +1,12 @@
+---
+// Verweis auf die eine zentrale Karte (/karte/). ebenen: welche Ebenen dort vorgewählt sind (Anker #a,b).
+import { ui, karteUrl, type Lang } from '../i18n';
+interface Props { lang: Lang; ebenen?: string[] }
+const { lang, ebenen } = Astro.props;
+const href = karteUrl(lang) + (ebenen?.length ? `#${ebenen.join(',')}` : '');
+---
+<a class="karte-link" href={href}>
+  <span class="karte-link-icon" aria-hidden="true">◎</span>
+  <span class="karte-link-text"><b>{ui[lang].map}</b><span>{ui[lang].mapIntro}</span></span>
+  <span class="karte-link-go">{ui[lang].mapAll}</span>
+</a>
