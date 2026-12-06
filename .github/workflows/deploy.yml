@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # Adresse, unter der Pages die Seite gerade ausliefert (github.io oder später die eigene Domain). Für das Vorschaubild beim Teilen.
+      - id: pages
+        uses: actions/configure-pages@v5
       # Fahrplandaten Nahverkehr Deutschland (DELFI über gtfs.de, CC BY 4.0). Schlägt der Download fehl, bleiben die alten Busdaten.
       - run: curl -sSfL -o "$RUNNER_TEMP/gtfs.zip" https://download.gtfs.de/germany/nv_free/latest.zip || echo "GTFS-Download fehlgeschlagen"
       - run: npm run build
@@ -31,6 +34,7 @@ jobs:
           MATOMO_URL: ${{ vars.MATOMO_URL }}
           MATOMO_SITE_ID: ${{ vars.MATOMO_SITE_ID }}
           GTFS_ZIP: ${{ runner.temp }}/gtfs.zip
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
