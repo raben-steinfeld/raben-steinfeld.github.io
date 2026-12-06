@@ -54,18 +54,17 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
   <div class="wrap section">
     {anreise && (
       <section class="anreise">
-        <div class="anreise-map"><OrteKarte lang={lang} liste={false} nur={['gastronomie', 'unterkunft']} /></div>
+        <a class="anreise-map hasbg" href={karteUrl(lang)} aria-label={ui[lang].mapAll}><Bild p={foto(anreise.bild ?? b.bild)} sizes="(max-width: 760px) 100vw, 58vw" /></a>
         <div class="anreise-text">
           <span class="eyebrow">{A.eyebrow}</span>
           <h2>{anreise.title}</h2>
           <p>{anreise.teaser}</p>
           <div class="actions">
-            <a class="primary" href={`https://www.google.com/maps/dir/?api=1&destination=${ziel}`}>{A.route}</a>
+            <a class="primary" href={karteUrl(lang)}>{ui[lang].map}</a>
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${ziel}`}>{A.route}</a>
             <a href={`https://maps.apple.com/?daddr=${ziel}`}>{A.apple}</a>
             <a href={anreise.href}>{A.more}</a>
-            <a href={karteUrl(lang)}>{ui[lang].mapAll}</a>
           </div>
-          <a class="map-credit" href="https://www.openstreetmap.org/copyright">{A.credit}</a>
         </div>
       </section>
     )}
@@ -82,7 +81,7 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
 
     {vereine.length > 0 && (
       <>
-        <h2>{H.vereine}</h2>
+        <h2 id="vereine">{H.vereine}</h2>
         <div class="grid">
           {vereine.map((v) => {
             const kurz = tx(lang, v.data, 'kurz');
@@ -101,14 +100,14 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
 
     {slug === 'entdecken' && (
       <>
-        <h2>{H.umgebung}</h2>
+        <h2 id="ausflugsziele">{H.umgebung}</h2>
         <div class="grid">{ofTyp('ausflug').map((o) => <Ort o={o} lang={lang} />)}</div>
       </>
     )}
 
     {slug === 'zu-gast' && (
       <>
-        <h2>{H.unterkunft}</h2>
+        <h2 id="unterkuenfte">{H.unterkunft}</h2>
         <div class="grid">{ofTyp('unterkunft').map((o) => <Ort o={o} lang={lang} />)}</div>
         <h2 id="gastronomie">{H.gastronomie}</h2>
         <div class="grid">{ofTyp('gastronomie').map((o) => <Ort o={o} lang={lang} />)}</div>

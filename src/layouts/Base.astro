@@ -35,6 +35,29 @@ const unterseiten = (slug: string) => alleSeiten
     return e && { href: url('en', slug as Pfad, e.id), title: e.data.title };
   })
   .filter(Boolean) as { href: string; title: string }[];
+// Abschnitte der Bereichsseite (Orte, Vereine, Termine) als Sprungziele im Ausklapp-Menü, nur wenn es Einträge gibt.
+const orteAlle = await getCollection('orte');
+const anzahl = {
+  ausflug: orteAlle.filter((o) => o.data.typ === 'ausflug').length,
+  unterkunft: orteAlle.filter((o) => o.data.typ === 'unterkunft').length,
+  gastronomie: orteAlle.filter((o) => o.data.typ === 'gastronomie').length,
+  vereine: (await getCollection('vereine')).length,
+};
+const ABSCHNITTE: Record<string, { id: string; n: number; de: string; en: string }[]> = {
+  entdecken: [{ id: 'ausflugsziele', n: anzahl.ausflug, de: 'Ausflugsziele', en: 'Places to visit' }],
+  'zu-gast': [
+    { id: 'unterkuenfte', n: anzahl.unterkunft, de: 'Unterkünfte', en: 'Where to stay' },
+    { id: 'gastronomie', n: anzahl.gastronomie, de: 'Gastronomie', en: 'Food & drink' },
+  ],
+  dorfleben: [{ id: 'vereine', n: anzahl.vereine, de: 'Vereine', en: 'Clubs and associations' }],
+  aktuelles: [{ id: 'termine', n: 1, de: 'Termine', en: 'Events' }, { id: 'meldungen', n: 1, de: 'Meldungen', en: 'News' }],
+};
+const menue = (slug: string) => [
+  ...unterseiten(slug),
+  ...(ABSCHNITTE[slug] ?? []).filter((a) => a.n > 0).map((a) => ({ href: `${url(lang, slug as Pfad)}#${a.id}`, title: a[lang] })),
+  // Besucher suchen die Karte dort, wo sie Ziele und Unterkünfte suchen.
+  ...(slug === 'entdecken' || slug === 'zu-gast' ? [{ href: karteUrl(lang), title: t.map }] : []),
+];
 const svcHref = (x: (typeof service)[number]) =>
   lang === 'en' ? url('en', x.bereich, deZuEn.get(x.seite)) : url('de', x.bereich, x.seite);
 const label = (slug: string) => bereich(slug)[lang].label;
@@ -116,7 +139,7 @@ const svcListe = [...service].sort((a, b) => Number(b.seite === 'notrufe') - Num
       </a>
       <nav class="mainnav" aria-label={t.mainNav}>
         {navOrder.map((slug) => {
-          const sub = unterseiten(slug);
+          const sub = menue(slug);
           return (
             <div class:list={['nav-item', { 'has-sub': sub.length > 0 }]}>
               <a href={url(lang, slug)} aria-current={current === slug ? 'page' : undefined}>{label(slug)}</a>

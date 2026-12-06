@@ -37,7 +37,7 @@ const news = (await getCollection('news', (n) => !n.data.draft))
   <div class="wrap section">
     <div class="split">
       <div>
-        <h2 style="margin-top:0">{T.events}</h2>
+        <h2 id="termine" style="margin-top:0">{T.events}</h2>
         <div class="list">
           {termine.length ? termine.map((t) => <Termin t={t} lang={lang} />) : <div class="empty">{u.noEvents}</div>}
         </div>
@@ -48,7 +48,7 @@ const news = (await getCollection('news', (n) => !n.data.draft))
         <a href="/termine.ics">{T.ics}</a>
       </aside>
     </div>
-    <h2>{T.news}</h2>
+    <h2 id="meldungen">{T.news}</h2>
     <div class="grid">
       {news.map((n) => <Card lang={lang} href={n.href} title={n.title} meta={fmtDate(n.date, undefined, lang)} text={n.summary} icon="◷" />)}
     </div>
