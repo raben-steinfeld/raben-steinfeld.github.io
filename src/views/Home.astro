@@ -1,4 +1,5 @@
 ---
+import Bild from '../components/Bild.astro';
 // Startseite als Schaufenster: das Dorf erzählen, nicht verwalten. Services liegen in der Navigation.
 import Base from '../layouts/Base.astro';
 import Termin from '../components/Termin.astro';
@@ -78,7 +79,6 @@ const T = {
   },
 }[lang];
 
-const bg = (p: string) => `background-image:url('${foto(p) ?? ''}')`;
 const now = new Date();
 const termine = (await getCollection('termine')).filter((t) => t.data.status !== 'fehlt' && (t.data.ende ?? t.data.start) >= now)
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf()).slice(0, 3);
@@ -96,7 +96,7 @@ const hotels = await getCollection('orte', (o) => o.data.typ === 'unterkunft' &&
 const visit = url(lang, 'zu-gast');
 ---
 <Base lang={lang} alt={home(other(lang))}>
-  <section class="hero" style={bg('/fotos/start5.jpg')}>
+  <section class="hero hasbg"><Bild p="/fotos/start5.jpg" sizes="100vw" prio />
     <div class="wrap">
       <div class="eyebrow">{T.eyebrow}</div>
       <h1>{site.name}</h1>
@@ -117,7 +117,7 @@ const visit = url(lang, 'zu-gast');
   </section>
 
   <section class="wrap feature">
-    <div class="feature-img" style={bg('/fotos/schloss4.jpg')}></div>
+    <div class="feature-img hasbg"><Bild p="/fotos/schloss4.jpg" sizes="(max-width: 760px) 100vw, 50vw" /></div>
     <div>
       <div class="eyebrow">{T.lodgeEyebrow}</div>
       <h2>{T.lodgeH}</h2>
@@ -127,7 +127,7 @@ const visit = url(lang, 'zu-gast');
   </section>
 
   <section class="wrap feature rev">
-    <div class="feature-img" style={bg('/fotos/eiche.jpg')}></div>
+    <div class="feature-img hasbg"><Bild p="/fotos/eiche.jpg" sizes="(max-width: 760px) 100vw, 50vw" /></div>
     <div>
       <div class="eyebrow">{T.oaksEyebrow}</div>
       <h2>{T.oaksH}</h2>
@@ -140,13 +140,13 @@ const visit = url(lang, 'zu-gast');
     <div class="eyebrow">{T.villageEyebrow}</div>
     <h2 style="margin-top:.3rem">{T.villageH}</h2>
     <div class="mosaic">
-      <a href={seite('entdecken', 'gestuetswaerterhaeuser')} style={bg('/fotos/gestuet.jpg')}><div><h3>{T.m1[0]}</h3><p>{T.m1[1]}</p></div></a>
-      <a href={seite('entdecken', 'rabenkreisel')} style={bg('/fotos/kreisel.jpg')}><div><h3>{T.m2[0]}</h3><p>{T.m2[1]}</p></div></a>
-      <a href={seite('entdecken', 'findlingsgarten')} style={bg('/fotos/findlinge.jpg')}><div><h3>{T.m3[0]}</h3><p>{T.m3[1]}</p></div></a>
+      <a href={seite('entdecken', 'gestuetswaerterhaeuser')} class="hasbg"><Bild p="/fotos/gestuet.jpg" sizes="(max-width: 760px) 100vw, 66vw" /><div><h3>{T.m1[0]}</h3><p>{T.m1[1]}</p></div></a>
+      <a href={seite('entdecken', 'rabenkreisel')} class="hasbg"><Bild p="/fotos/kreisel.jpg" sizes="(max-width: 760px) 100vw, 33vw" /><div><h3>{T.m2[0]}</h3><p>{T.m2[1]}</p></div></a>
+      <a href={seite('entdecken', 'findlingsgarten')} class="hasbg"><Bild p="/fotos/findlinge.jpg" sizes="(max-width: 760px) 100vw, 33vw" /><div><h3>{T.m3[0]}</h3><p>{T.m3[1]}</p></div></a>
     </div>
   </section>
 
-  <section class="band" style={bg('/fotos/start3.jpg')}>
+  <section class="band hasbg"><Bild p="/fotos/start3.jpg" sizes="100vw" />
     <div class="wrap">
       <div class="eyebrow">{T.natureEyebrow}</div>
       <h2>{T.natureH}</h2>
@@ -166,7 +166,7 @@ const visit = url(lang, 'zu-gast');
   </section>
 
   <section class="wrap feature">
-    <div class="feature-img" style={bg('/fotos/start7.jpg')}></div>
+    <div class="feature-img hasbg"><Bild p="/fotos/start7.jpg" sizes="(max-width: 760px) 100vw, 50vw" /></div>
     <div>
       <div class="eyebrow">{T.visitEyebrow}</div>
       <h2>{T.visitH}</h2>

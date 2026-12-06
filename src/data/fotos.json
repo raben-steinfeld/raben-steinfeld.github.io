@@ -1,0 +1,348 @@
+{
+ "/fotos/anreise.jpg": {
+  "width": 1600,
+  "height": 900,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/blick-auf-schwerin.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/der-grieche.jpg": {
+  "width": 1600,
+  "height": 1066,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/eiche.jpg": {
+  "width": 798,
+  "height": 1600,
+  "breiten": [
+   480,
+   798
+  ]
+ },
+ "/fotos/findlinge.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/freilichtmuseum.jpg": {
+  "width": 1600,
+  "height": 1067,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/geologisches-museum.jpg": {
+  "width": 1091,
+  "height": 820,
+  "breiten": [
+   480,
+   960,
+   1091
+  ]
+ },
+ "/fotos/gestuet.jpg": {
+  "width": 1280,
+  "height": 963,
+  "breiten": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "/fotos/goldene-gans.jpg": {
+  "width": 1500,
+  "height": 1000,
+  "breiten": [
+   480,
+   960,
+   1500
+  ]
+ },
+ "/fotos/goya.jpg": {
+  "width": 1600,
+  "height": 945,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/historie.jpg": {
+  "width": 1600,
+  "height": 1126,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/karte.jpg": {
+  "width": 1400,
+  "height": 900,
+  "breiten": [
+   480,
+   960,
+   1400
+  ]
+ },
+ "/fotos/kranichhaus.jpg": {
+  "width": 490,
+  "height": 330,
+  "breiten": [
+   480,
+   490
+  ]
+ },
+ "/fotos/kreisel.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/lernort.jpg": {
+  "width": 1600,
+  "height": 900,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/park.jpg": {
+  "width": 1200,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1200
+  ]
+ },
+ "/fotos/rabenstein-restaurant.jpg": {
+  "width": 1600,
+  "height": 1066,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/rabenstein.jpg": {
+  "width": 1280,
+  "height": 719,
+  "breiten": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "/fotos/reppiner-burg.jpg": {
+  "width": 1200,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1200
+  ]
+ },
+ "/fotos/roepke-pfad.jpg": {
+  "width": 866,
+  "height": 542,
+  "breiten": [
+   480,
+   866
+  ]
+ },
+ "/fotos/schloss-basthorst.jpg": {
+  "width": 1600,
+  "height": 1067,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/schloss-damals.jpg": {
+  "width": 1200,
+  "height": 800,
+  "breiten": [
+   480,
+   960,
+   1200
+  ]
+ },
+ "/fotos/schloss-heute.jpg": {
+  "width": 1200,
+  "height": 800,
+  "breiten": [
+   480,
+   960,
+   1200
+  ]
+ },
+ "/fotos/schloss1.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/schloss4.jpg": {
+  "width": 1600,
+  "height": 1069,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/schwerin-markt.jpg": {
+  "width": 1200,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1200
+  ]
+ },
+ "/fotos/schweriner-schloss.jpg": {
+  "width": 1600,
+  "height": 1132,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/start1.jpg": {
+  "width": 1600,
+  "height": 900,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/start2.jpg": {
+  "width": 1600,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/start3.jpg": {
+  "width": 1600,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/start4.jpg": {
+  "width": 1600,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/start5.jpg": {
+  "width": 1600,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/start6.jpg": {
+  "width": 1600,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/start7.jpg": {
+  "width": 1600,
+  "height": 1600,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/tau-helga.jpg": {
+  "width": 1600,
+  "height": 750,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/wasserturm.jpg": {
+  "width": 1920,
+  "height": 600,
+  "breiten": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/fotos/wilhelmina-hendrik-1901-hoch.jpg": {
+  "width": 900,
+  "height": 1388,
+  "breiten": [
+   480,
+   900
+  ]
+ },
+ "/fotos/wilhelmina-hendrik-1901.jpg": {
+  "width": 1459,
+  "height": 711,
+  "breiten": [
+   480,
+   960,
+   1459
+  ]
+ },
+ "/fotos/winstongolf.jpg": {
+  "width": 576,
+  "height": 355,
+  "breiten": [
+   480,
+   576
+  ]
+ }
+}

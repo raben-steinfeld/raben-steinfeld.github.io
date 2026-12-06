@@ -1,0 +1,15 @@
+---
+// Foto als füllendes Hintergrundbild (object-fit: cover) mit WebP-Varianten je Breite.
+// Ersetzt background-image: der Browser lädt nur die passende Größe, unterhalb des Sichtbereichs erst beim Scrollen.
+// prio: fürs Titelbild oben (sofort laden, hohe Priorität).
+import masse from '../data/fotos.json';
+interface Props { p?: string; sizes?: string; prio?: boolean; pos?: string }
+const { p, sizes = '(max-width: 760px) 100vw, 33vw', prio = false, pos } = Astro.props;
+const m = p ? (masse as Record<string, { breiten: number[] }>)[p] : undefined;
+const base = p?.replace(/^\/fotos\//, '').replace(/\.[^.]+$/, '');
+const srcset = m?.breiten.map((w) => `/fotos/w/${base}-${w}.webp ${w}w`).join(', ');
+const src = m ? `/fotos/w/${base}-${m.breiten.find((w) => w >= 960) ?? m.breiten.at(-1)}.webp` : p;
+---
+{p && <img class="bg" src={src} srcset={srcset} sizes={sizes} alt="" aria-hidden="true"
+  loading={prio ? 'eager' : 'lazy'} fetchpriority={prio ? 'high' : 'auto'} decoding="async"
+  style={pos ? `object-position:${pos}` : undefined} />}

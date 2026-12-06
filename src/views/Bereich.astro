@@ -1,4 +1,5 @@
 ---
+import Bild from '../components/Bild.astro';
 import OrteKarte from '../components/OrteKarte.astro';
 // Übersicht je Bereich: redaktionelle Seiten als Karten, dazu Vereine (Dorfleben) bzw. Orte (Zu Gast).
 import Base from '../layouts/Base.astro';
@@ -47,7 +48,7 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
   .sort((a, c) => (a.data.lage === c.data.lage ? a.data.name.localeCompare(c.data.name) : a.data.lage === 'im Ort' ? -1 : 1));
 ---
 <Base lang={lang} alt={url(other(lang), slug)} title={txt.label} description={txt.intro} current={slug}>
-  <section class="hero small" style={`background-image:url('${foto(b.bild) ?? ''}')`}>
+  <section class="hero small hasbg"><Bild p={foto(b.bild)} sizes="100vw" prio />
     <div class="wrap"><h1>{txt.label}</h1><p>{txt.intro}</p></div>
   </section>
   <div class="wrap section">

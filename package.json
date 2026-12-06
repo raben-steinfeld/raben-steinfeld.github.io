@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "astro dev",
     "import": "node scripts/import-muell.mjs && node scripts/import-bus.mjs",
-    "prebuild": "npm run import",
+    "prebuild": "npm run fotos && npm run import",
     "build": "astro build && pagefind --site dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "fotos": "node scripts/fotos.mjs"
   },
   "devDependencies": {
     "astro": "^5.13.0",

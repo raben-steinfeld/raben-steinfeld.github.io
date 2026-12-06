@@ -29,6 +29,10 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
 <!doctype html>
 <html lang={lang}>
 <head>
+  <script is:inline>
+    // Einblenden beim Scrollen nur mit erlaubter Bewegung; ohne JS bleibt alles sichtbar.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{fullTitle}</title>
@@ -157,6 +161,21 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
     document.addEventListener('click', (e) => {
       document.querySelectorAll('details.svc[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
     });
+  </script>
+  <script is:inline>
+    // Abschnitte einblenden, Kopfschatten beim Scrollen, Fotos nach dem Laden einblenden.
+    (() => {
+      const top = document.querySelector('.top');
+      const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      document.querySelectorAll('img.bg').forEach((img) => {
+        if (img.complete && img.naturalWidth) img.classList.add('da');
+        else { img.addEventListener('load', () => img.classList.add('da')); img.addEventListener('error', () => img.classList.add('da')); }
+      });
+      if (!document.documentElement.classList.contains('reveal')) return;
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('main > section:not(.hero), .feature, .mosaic').forEach((el) => io.observe(el));
+    })();
   </script>
 </body>
 </html>

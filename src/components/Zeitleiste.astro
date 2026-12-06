@@ -1,4 +1,5 @@
 ---
+import Bild from './Bild.astro';
 // Zeitleiste mit Bildern für die Seite Geschichte. Daten: src/data/zeitleiste.ts.
 import { getCollection } from 'astro:content';
 import { zeitleiste } from '../data/zeitleiste';
@@ -27,7 +28,7 @@ const mehr = lang === 'en' ? 'Read more' : 'Mehr dazu';
       <li class={bild ? 'mit-bild' : ''}>
         <span class="jahr">{e.jahr[lang]}</span>
         <div class="ereignis">
-          {bild && (h ? <a href={h} class="zl-bild" style={`background-image:url('${bild}')`} aria-hidden="true" tabindex="-1"></a> : <span class="zl-bild" style={`background-image:url('${bild}')`}></span>)}
+          {bild && (h ? <a href={h} class="zl-bild hasbg" aria-hidden="true" tabindex="-1"><Bild p={bild} sizes="(max-width: 760px) 100vw, 640px" /></a> : <span class="zl-bild hasbg"><Bild p={bild} sizes="(max-width: 760px) 100vw, 640px" /></span>)}
           <p>{e[lang]}{h && <> <a href={h}>{mehr} →</a></>}</p>
         </div>
       </li>
