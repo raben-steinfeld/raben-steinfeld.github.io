@@ -465,3 +465,6 @@ main:focus { outline: none; }
 /* Karte: Knopf zurück zur Übersicht, unter den Zoom-Knöpfen */
 .orte-reset { width: 34px; height: 34px; border: 2px solid rgba(0,0,0,.2); border-radius: 4px; background: #fff; font-size: 18px; line-height: 1; cursor: pointer; color: var(--wald); }
 .orte-reset:hover { background: #f4f4f4; }
+/* Handy-Karte: Namen klein neben den Punkten, halbtransparenter Hintergrund, Farbe der Kategorie */
+.leaflet-tooltip.orte-label { background: rgba(255,255,255,.72); border: 0; box-shadow: none; padding: 1px 5px; font-size: .72rem; font-weight: 700; line-height: 1.25; border-radius: 4px; white-space: nowrap; }
+.leaflet-tooltip.orte-label::before { display: none; }

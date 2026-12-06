@@ -84,10 +84,12 @@ const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
       .bindTooltip(el.dataset.dorf || '', { permanent: true, direction: 'top', offset: [0, -10], className: 'orte-dorf' }).addTo(map);
     // Handy (kein Hover): Beschriftungen verdecken sonst die Karte. Jede Sprechblase verschwindet nach kurzer Zeit,
     // die Ortsmitte-Marke nach dem ersten Blick; ein Tipp auf die Ortsmitte zeigt sie wieder kurz.
-    if (matchMedia('(hover: none)').matches) {
+    const mobil = matchMedia('(hover: none)').matches;
+    if (mobil) {
       const timer = new WeakMap<L.Tooltip, number>();
       map.on('tooltipopen', (e: L.LeafletEvent & { tooltip: L.Tooltip }) => {
         const t = e.tooltip;
+        if (String(t.options.className).includes('orte-label')) return;
         clearTimeout(timer.get(t));
         timer.set(t, window.setTimeout(() => map.closeTooltip(t), t.options.permanent ? 3500 : 2500));
       });
@@ -109,11 +111,31 @@ const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
       const k = kats[p.kat];
       if (!k) continue;
       ebenen[p.kat] ??= L.layerGroup().addTo(map);
-      L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 2, fillColor: k.farbe, fillOpacity: 0.95 })
-        .bindTooltip(tip(p, k.name), { direction: 'top', className: 'orte-tip' }).on('click', () => { location.href = p.href; }).addTo(ebenen[p.kat]);
+      const m = L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 2, fillColor: k.farbe, fillOpacity: 0.95 });
+      if (mobil) {
+        // Handy: Name dauerhaft klein neben dem Punkt, in der Farbe der Kategorie.
+        const n = document.createElement('span'); n.textContent = p.name; n.style.color = k.farbe;
+        m.bindTooltip(n, { permanent: true, direction: 'auto', offset: [8, 0], className: 'orte-label' });
+      } else {
+        m.bindTooltip(tip(p, k.name), { direction: 'top', className: 'orte-tip' });
+      }
+      m.on('click', () => { location.href = p.href; }).addTo(ebenen[p.kat]);
       nah.push([p.lat, p.lon]);
     }
     map.fitBounds(nah, { padding: [28, 28], maxZoom: 15 });
+    // Handy: Namen, die sich überlappen, werden ausgeblendet (zuerst eingetragene gewinnen); beim Zoomen erscheinen mehr.
+    const entzerren = () => {
+      if (!mobil) return;
+      const frei: DOMRect[] = [];
+      el.querySelectorAll<HTMLElement>('.orte-dorf, .orte-label').forEach((t) => {
+        t.style.visibility = '';
+        const r = t.getBoundingClientRect();
+        const stoesst = frei.some((f) => r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top);
+        if (stoesst) t.style.visibility = 'hidden'; else frei.push(r);
+      });
+    };
+    map.on('zoomend moveend layeradd layerremove tooltipclose', () => requestAnimationFrame(entzerren));
+    requestAnimationFrame(entzerren);
     // Filter-Knöpfe (große Karte): Ebene ein/aus, Liste darunter passt sich an.
     const box = el.closest('.orte-karte')!;
     box.querySelectorAll<HTMLButtonElement>('.orte-filter button').forEach((btn) => {

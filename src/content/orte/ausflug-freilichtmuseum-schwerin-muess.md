@@ -6,7 +6,7 @@ kurz: "Mecklenburgisches Dorfleben zum Anfassen: 17 historische Gebäude im alte
 adresse: "Alte Crivitzer Landstraße 13, 19063 Schwerin"
 telefon: "0385 208410"
 email: "freilichtmuseum@schwerin.de"
-geo: "53.6003,11.4675"
+geo: "53.6011,11.4806"
 status: "entwurf"
 bild: "/fotos/freilichtmuseum.jpg"
 bildnachweis: "Oliver Abels · CC BY-SA 3.0"
