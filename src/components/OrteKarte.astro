@@ -126,12 +126,16 @@ const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
         // Desktop: beim Darüberfahren wird aus dem Namen der Kasten mit Kategorie und Kurztext.
         const d = tip(p, k.name);
         m.on('mouseover', () => {
-          const t = m.getTooltip()!; t.setContent(d);
+          // Erst die Klasse setzen, dann den Inhalt: Leaflet misst beim Positionieren die Breite. Sonst sitzt der
+          // große Kasten links vom Punkt mit der Breite des kleinen Namens daneben (fällt beim Hineinzoomen auf).
+          const t = m.getTooltip()!;
           const e = t.getElement(); if (e) { e.classList.add('orte-tip'); e.style.visibility = ''; e.style.zIndex = '1000'; }
+          t.setContent(d); t.update();
         });
         m.on('mouseout', () => {
-          const t = m.getTooltip()!; t.setContent(n);
+          const t = m.getTooltip()!;
           const e = t.getElement(); if (e) { e.classList.remove('orte-tip'); e.style.zIndex = ''; }
+          t.setContent(n); t.update();
           requestAnimationFrame(entzerren);
         });
       }
