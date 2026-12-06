@@ -43,5 +43,5 @@ Do you have old photos, postcards or letters from Raben Steinfeld? Of the palace
 
 - [Wikipedia: Raben Steinfeld (German)](https://de.wikipedia.org/wiki/Raben_Steinfeld)
 - [historische-haeuser.com (German)](https://historische-haeuser.com/schloss-raben-steinfeld/)
-- Amt Crivitz: village profile of Raben Steinfeld
+- [Amt Crivitz: village profile of Raben Steinfeld](https://www.amt-crivitz.de/unsere-gemeinden/raben-steinfeld/)
 - Hans-Dieter Krienke, Karsten Obst: [Raben Steinfeld und die Eiszeit](https://lbgr.brandenburg.de/sixcms/media.php/9/BGB-1-2_11_Krienke_107-123.pdf) (2011, German)

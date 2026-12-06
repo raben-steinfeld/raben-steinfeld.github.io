@@ -15,4 +15,4 @@ From 2013 an EU regulation on road infrastructure safety management caused some 
 
 ## Sources
 
-- Schweriner Volkszeitung, svz.de/3964986 (2021), quoted on the former village website
+- Schweriner Volkszeitung, [svz.de/3964986](https://www.svz.de/3964986) (2021), quoted on the former village website

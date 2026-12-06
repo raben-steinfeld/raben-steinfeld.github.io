@@ -22,4 +22,4 @@ That night, remaining members of the Waffen-SS still murdered 71 prisoners. On 3
 ## Sources and further reading
 
 - [Wikipedia: Raben Steinfeld (German)](https://de.wikipedia.org/wiki/Raben_Steinfeld)
-- Margot Krempien et al.: *Mahn- und Gedenkstätte Raben Steinfeld.* Historisches Museum Schwerin, 2nd ed. 1986
+- Margot Krempien et al.: *Mahn- und Gedenkstätte Raben Steinfeld.* Historisches Museum Schwerin, 2nd ed. 1986 · [German National Library catalogue](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Mahn-+und+Gedenkst%C3%A4tte+Raben+Steinfeld)

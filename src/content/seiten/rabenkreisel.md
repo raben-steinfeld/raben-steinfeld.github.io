@@ -19,4 +19,4 @@ Ab 2013 sorgte eine EU-Verordnung zum Sicherheitsmanagement der Straßeninfrastr
 
 ## Quellen
 
-- Schweriner Volkszeitung, svz.de/3964986 (2021), zitiert auf der früheren Dorfseite
+- Schweriner Volkszeitung, [svz.de/3964986](https://www.svz.de/3964986) (2021), zitiert auf der früheren Dorfseite

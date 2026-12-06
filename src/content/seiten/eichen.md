@@ -33,6 +33,6 @@ Im Eichenweg, im Schlosspark, am Forstweg zum See, auf dem Feld vor dem Reitvere
 ## Quellen und zum Weiterlesen
 
 - Rainer Lippert: [Monumentale Eichen: Raben Steinfeld](https://www.monumentale-eichen.de/mecklenburg-vorpommern/raben-steinfeld/)
-- Hans-Dieter Krienke, Dietrich Aldefeld, Hilde Krienke: *Die Raben Steinfelder Eichen. 34 Naturdenkmale zwischen Schweriner und Pinnower See* (2008)
-- Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten.* PLANET AG, 2001. ISBN 3-934264-99-9
-- Jeroen Pater: *Riesige Eichen.* Kosmos 2017, S. 84–85
+- Hans-Dieter Krienke, Dietrich Aldefeld, Hilde Krienke: *Die Raben Steinfelder Eichen. 34 Naturdenkmale zwischen Schweriner und Pinnower See* (2008) · [Katalog der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Die+Raben+Steinfelder+Eichen)
+- Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten.* PLANET AG, 2001. ISBN 3-934264-99-9 · [Katalog der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=3934264999)
+- Jeroen Pater: *Riesige Eichen.* Kosmos 2017, S. 84–85 · [Katalog der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Riesige+Eichen)

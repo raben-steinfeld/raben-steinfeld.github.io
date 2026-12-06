@@ -44,9 +44,9 @@ The palace within the village’s history, from the castle around 1160 to today:
 
 ## Sources and further reading
 
-- Wilhelmina: *Einsam und doch nicht allein.* Stuttgart 1961, pp. 95, 101–103, 112–113 (Dutch original: *Eenzaam maar niet alleen*)
-- Bernd Kasten: *Prinz Schnaps.* 2009, pp. 67–71
-- Günter Millahn: *Raben Steinfeld. Geschichte einer Forstschule.* Bjoern-Verlag, Krefeld 1997. ISBN 3-922348-03-3
+- Wilhelmina: *Einsam und doch nicht allein.* Stuttgart 1961, pp. 95, 101–103, 112–113 (Dutch original: *Eenzaam maar niet alleen*) · [German National Library catalogue](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Einsam+und+doch+nicht+allein)
+- Bernd Kasten: *Prinz Schnaps.* 2009, pp. 67–71 · [German National Library catalogue](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Prinz+Schnaps)
+- Günter Millahn: *Raben Steinfeld. Geschichte einer Forstschule.* Bjoern-Verlag, Krefeld 1997. ISBN 3-922348-03-3 · [German National Library catalogue](https://portal.dnb.de/opac.htm?method=simpleSearch&query=3922348033)
 - [Leifels Architekten: feasibility study (German)](https://www.leifels-architekten.de/portfolio/sanierung-schloss-raben-steinfeld/)
 - [historische-haeuser.com (German)](https://historische-haeuser.com/schloss-raben-steinfeld/)
 - [Wikipedia: Duke Henry of Mecklenburg-Schwerin](https://en.wikipedia.org/wiki/Duke_Henry_of_Mecklenburg-Schwerin)

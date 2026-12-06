@@ -48,9 +48,9 @@ Das Schloss in der Dorfgeschichte, von der Burg um 1160 bis heute: [Zeitleiste](
 
 ## Quellen und zum Weiterlesen
 
-- Wilhelmina: *Einsam und doch nicht allein.* Stuttgart 1961, S. 95, 101–103, 112–113
-- Bernd Kasten: *Prinz Schnaps. Schwarze Schafe im mecklenburgischen Fürstenhaus.* 2009, S. 67–71
-- Günter Millahn: *Raben Steinfeld. Geschichte einer Forstschule.* Bjoern-Verlag, Krefeld 1997. ISBN 3-922348-03-3
+- Wilhelmina: *Einsam und doch nicht allein.* Stuttgart 1961, S. 95, 101–103, 112–113 · [Katalog der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Einsam+und+doch+nicht+allein)
+- Bernd Kasten: *Prinz Schnaps. Schwarze Schafe im mecklenburgischen Fürstenhaus.* 2009, S. 67–71 · [Katalog der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Prinz+Schnaps)
+- Günter Millahn: *Raben Steinfeld. Geschichte einer Forstschule.* Bjoern-Verlag, Krefeld 1997. ISBN 3-922348-03-3 · [Katalog der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=3922348033)
 - [Leifels Architekten: Machbarkeitsstudie Schloss Raben Steinfeld](https://www.leifels-architekten.de/portfolio/sanierung-schloss-raben-steinfeld/)
 - [historische-haeuser.com: Schloss Raben Steinfeld](https://historische-haeuser.com/schloss-raben-steinfeld/)
 - [Wikipedia: Heinrich zu Mecklenburg](https://de.wikipedia.org/wiki/Heinrich_zu_Mecklenburg)

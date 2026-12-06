@@ -30,6 +30,6 @@ On Eichenweg, in the palace park, along the forest track to the lake, in the fie
 ## Sources and further reading
 
 - Rainer Lippert: [Monumental oaks: Raben Steinfeld (German)](https://www.monumentale-eichen.de/mecklenburg-vorpommern/raben-steinfeld/)
-- Hans-Dieter Krienke, Dietrich Aldefeld, Hilde Krienke: *Die Raben Steinfelder Eichen* (2008)
-- Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten.* PLANET AG, 2001. ISBN 3-934264-99-9
-- Jeroen Pater: *Riesige Eichen.* Kosmos 2017, pp. 84–85
+- Hans-Dieter Krienke, Dietrich Aldefeld, Hilde Krienke: *Die Raben Steinfelder Eichen* (2008) · [German National Library catalogue](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Die+Raben+Steinfelder+Eichen)
+- Eberhard Voß: *Steinfelder Eichen erinnern sich. Ein Dorf und seine Bewohner im Wandel der Zeiten.* PLANET AG, 2001. ISBN 3-934264-99-9 · [German National Library catalogue](https://portal.dnb.de/opac.htm?method=simpleSearch&query=3934264999)
+- Jeroen Pater: *Riesige Eichen.* Kosmos 2017, pp. 84–85 · [German National Library catalogue](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Riesige+Eichen)

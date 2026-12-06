@@ -25,4 +25,4 @@ In der Nacht danach ermordeten verbliebene Angehörige der Waffen-SS noch 71 Hä
 ## Quellen und zum Weiterlesen
 
 - [Wikipedia: Raben Steinfeld](https://de.wikipedia.org/wiki/Raben_Steinfeld)
-- Margot Krempien u. a.: *Mahn- und Gedenkstätte Raben Steinfeld.* Historisches Museum Schwerin, 2. Aufl. 1986
+- Margot Krempien u. a.: *Mahn- und Gedenkstätte Raben Steinfeld.* Historisches Museum Schwerin, 2. Aufl. 1986 · [Katalog der Deutschen Nationalbibliothek](https://portal.dnb.de/opac.htm?method=simpleSearch&query=Mahn-+und+Gedenkst%C3%A4tte+Raben+Steinfeld)
