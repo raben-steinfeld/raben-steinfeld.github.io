@@ -1,0 +1,26 @@
+---
+// Kartenseite: alle Orte mit Koordinaten, Ebenen zum An- und Abschalten, darunter alle Orte als Links.
+// Eigener Navigationspunkt (Kopf und Handy-Tab-Leiste); Entdecken und Zu Gast zeigen dieselbe Karte vorgefiltert.
+import Base from '../layouts/Base.astro';
+import OrteKarte from '../components/OrteKarte.astro';
+import { site } from '../data/site';
+import { ui, karteUrl, other, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const [lat, lon] = site.dorf.geo;
+const R = lang === 'en'
+  ? { route: 'Directions in Google Maps', apple: 'Apple Maps' }
+  : { route: 'Route mit Google Maps', apple: 'Apple Karten' };
+---
+<Base lang={lang} alt={karteUrl(other(lang))} title={t.map} description={t.mapIntro} current="karte">
+  <div class="wrap section karte-seite">
+    <h1>{t.mapTitle}</h1>
+    <p class="lead">{t.mapIntro}</p>
+    <OrteKarte lang={lang} filter gross />
+    <div class="actions">
+      <a class="primary" href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`}>{R.route}</a>
+      <a href={`https://maps.apple.com/?daddr=${lat},${lon}`}>{R.apple}</a>
+    </div>
+  </div>
+</Base>

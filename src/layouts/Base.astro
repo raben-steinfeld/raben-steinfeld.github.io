@@ -3,7 +3,7 @@
 // Zweisprachig: lang steuert Texte und Pfade, alt ist dieselbe Seite in der anderen Sprache (Sprachumschalter, hreflang).
 import '../styles/global.css';
 import { site, bereiche, service, matomo, indexable, bereich } from '../data/site';
-import { ui, url, home, other, type Lang, type Pfad } from '../i18n';
+import { ui, url, home, other, karteUrl, type Lang, type Pfad } from '../i18n';
 import { seitenPaare } from '../data/paare';
 import { getCollection } from 'astro:content';
 
@@ -19,7 +19,8 @@ const deUrl = lang === 'de' ? here : alt;
 const enUrl = lang === 'en' ? here : alt;
 // Schaufenster zuerst: Bereiche für Gäste vorn, Bürgerinfo als Service-Menü.
 const navOrder = ['entdecken', 'zu-gast', 'dorfleben', 'aktuelles', 'gewerbe'] as Pfad[];
-const tabs = ['entdecken', 'zu-gast', 'aktuelles'] as Pfad[];
+// Handy: Karte statt Aktuelles in der Tab-Leiste (Gäste unterwegs); Aktuelles steht unter „Mehr“.
+const tabs = ['entdecken', 'zu-gast'] as Pfad[];
 const serviceAktiv = current === 'buergerinfo';
 const { deZuEn } = await seitenPaare();
 // Unterseiten je Bereich für die Ausklapp-Menüs (wie bei der Wintereule: alles mit einem Blick erreichbar).
@@ -37,7 +38,8 @@ const unterseiten = (slug: string) => alleSeiten
 const svcHref = (x: (typeof service)[number]) =>
   lang === 'en' ? url('en', x.bereich, deZuEn.get(x.seite)) : url('de', x.bereich, x.seite);
 const label = (slug: string) => bereich(slug)[lang].label;
-const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
+// Notrufe stehen als erster, rot markierter Punkt im Bürgerservice (kein eigener Knopf im Kopf).
+const svcListe = [...service].sort((a, b) => Number(b.seite === 'notrufe') - Number(a.seite === 'notrufe'));
 ---
 <!doctype html>
 <html lang={lang}>
@@ -62,7 +64,7 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#24533e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Raben Steinfeld" />
+  <meta name="apple-mobile-web-app-title" content={site.name} />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
   <script is:inline>
@@ -127,16 +129,16 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
             </div>
           );
         })}
+        <div class="nav-item"><a href={karteUrl(lang)} aria-current={current === 'karte' ? 'page' : undefined}>{t.map}</a></div>
       </nav>
       <details class="svc">
         <summary aria-current={serviceAktiv ? 'page' : undefined}>{t.service}</summary>
         <div class="svc-panel">
-          {service.map((x) => <a href={svcHref(x)}><span>{x.icon}</span>{x[lang]}</a>)}
+          {svcListe.map((x) => <a href={svcHref(x)} class:list={{ notruf: x.seite === 'notrufe' }}><span>{x.icon}</span>{x[lang]}</a>)}
           <a class="all" href={url(lang, 'buergerinfo')}>{t.allService} →</a>
         </div>
       </details>
       <a class="langsw" href={alt} hreflang={other(lang)} lang={other(lang)} title={t.switchTo}>{t.switchShort}</a>
-      <a class="sos" href={notrufHref} title={t.emergency}>{t.emergencyShort}</a>
     </div>
   </header>
 
@@ -166,12 +168,14 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
     {tabs.map((slug) => (
       <a href={url(lang, slug)} aria-current={current === slug ? 'page' : undefined}><span>{bereich(slug).icon}</span>{label(slug)}</a>
     ))}
+    <a href={karteUrl(lang)} aria-current={current === 'karte' ? 'page' : undefined}><span>⌖</span>{t.map}</a>
     <details class="svc tab">
       <summary aria-current={serviceAktiv ? 'page' : undefined}><span>☰</span>{t.serviceTab}</summary>
       <div class="svc-panel">
         <b>{t.service}</b>
-        {service.map((x) => <a href={svcHref(x)}><span>{x.icon}</span>{x[lang]}</a>)}
+        {svcListe.map((x) => <a href={svcHref(x)} class:list={{ notruf: x.seite === 'notrufe' }}><span>{x.icon}</span>{x[lang]}</a>)}
         <b>{t.more}</b>
+        <a href={url(lang, 'aktuelles')}><span>◷</span>{label('aktuelles')}</a>
         <a href={url(lang, 'dorfleben')}><span>♣</span>{label('dorfleben')}</a>
         <a href={url(lang, 'gewerbe')}><span>⚒</span>{label('gewerbe')}</a>
         <a href={url(lang, 'buergerinfo')}><span>ℹ</span>{t.allService}</a>

@@ -1,29 +1,32 @@
 ---
-// Interaktive Karte aller Orte mit Koordinaten (Feld geo): Entdecken-Seiten und Orte.
+// Interaktive Karte aller Orte mit Koordinaten (Feld geo): Entdecken-Seiten, Orte und Vereine.
 // Leaflet + OpenStreetMap-Kacheln; jeder Punkt verlinkt auf seine Seite bzw. Kachel.
+// Eine Komponente für alle Stellen: große Kartenseite (filter, liste), Entdecken und Zu Gast (nur = vorgewählte Ebenen).
+// Gleiche Datei in Raben Steinfeld und Pinnow; Ortsmitte kommt aus site.dorf.
 import { getCollection } from 'astro:content';
 import { url, tx, type Lang } from '../i18n';
+import { site } from '../data/site';
 import { seitenPaare } from '../data/paare';
-interface Props { lang: Lang; liste?: boolean }
-const { lang, liste = true } = Astro.props;
+interface Props { lang: Lang; liste?: boolean; filter?: boolean; nur?: string[]; gross?: boolean }
+const { lang, liste = true, filter = false, nur, gross = false } = Astro.props;
 const en = lang === 'en';
 const { deZuEn } = await seitenPaare();
 const KAT = {
-  entdecken: { de: 'Entdecken', en: 'Discover', farbe: '#1f5130' },
+  entdecken: { de: 'Sehenswertes', en: 'Sights', farbe: '#1f5130' },
   ausflug: { de: 'Ausflugsziele', en: 'Day trips', farbe: '#2a6fb0' },
   gastronomie: { de: 'Essen & Trinken', en: 'Food & drink', farbe: '#c8662a' },
   unterkunft: { de: 'Übernachten', en: 'Places to stay', farbe: '#7a3f9a' },
+  vereine: { de: 'Vereine & Sport', en: 'Clubs & sports', farbe: '#c2185b' },
   gewerbe: { de: 'Gewerbe', en: 'Businesses', farbe: '#6b6b6b' },
 } as const;
 const ziel = { ausflug: 'entdecken', gastronomie: 'zu-gast', unterkunft: 'zu-gast', gewerbe: 'gewerbe' } as const;
-const punkte: any[] = [];
+let punkte: any[] = [];
 for (const s of await getCollection('seiten', (s) => !!s.data.geo && !s.data.versteckt)) {
   const slug = en ? deZuEn.get(s.id) : s.id;
   if (!slug) continue;
   const [lat, lon] = s.data.geo!.split(',').map(Number);
-  const t = en ? (await getCollection('seitenEn', (e) => e.id === slug))[0]?.data.title : s.data.title;
-  const kurz = en ? (await getCollection('seitenEn', (e) => e.id === slug))[0]?.data.teaser : s.data.teaser;
-  punkte.push({ lat, lon, kat: 'entdecken', name: t ?? s.data.title, kurz: kurz ?? '', href: url(lang, s.data.bereich as any, slug) });
+  const e = en ? (await getCollection('seitenEn', (x) => x.id === slug))[0]?.data : undefined;
+  punkte.push({ lat, lon, kat: 'entdecken', name: e?.title ?? s.data.title, kurz: e?.teaser ?? s.data.teaser ?? '', href: url(lang, s.data.bereich as any, slug) });
 }
 for (const o of await getCollection('orte', (o) => !!o.data.geo)) {
   const [lat, lon] = o.data.geo!.split(',').map(Number);
@@ -31,18 +34,34 @@ for (const o of await getCollection('orte', (o) => !!o.data.geo)) {
   if (!ziel[k]) continue;
   punkte.push({ lat, lon, kat: k, name: tx(lang, o.data, 'name'), kurz: tx(lang, o.data, 'kurz') ?? '', href: `${url(lang, ziel[k])}#${o.id}` });
 }
+for (const v of await getCollection('vereine', (v) => !!(v.data as any).geo)) {
+  const [lat, lon] = (v.data as any).geo.split(',').map(Number);
+  punkte.push({ lat, lon, kat: 'vereine', name: v.data.name, kurz: v.data.kurz ?? '', href: `${url(lang, 'dorfleben')}#${v.id}` });
+}
+if (nur) punkte = punkte.filter((p) => nur.includes(p.kat));
 punkte.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: en ? v.en : v.de, farbe: v.farbe }]));
+// Nur Ebenen zeigen, die auch Punkte haben.
+const kats = Object.fromEntries(Object.entries(KAT).filter(([k]) => punkte.some((p) => p.kat === k)).map(([k, v]) => [k, { name: en ? v.en : v.de, farbe: v.farbe }]));
+const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
 ---
-<div class="orte-karte">
-  <div class="orte-karte-map" data-punkte={JSON.stringify(punkte)} data-kats={JSON.stringify(kats)} data-dorf={en ? 'Raben Steinfeld (village centre)' : 'Raben Steinfeld (Ortsmitte)'} role="region" aria-label={en ? 'Map of all places' : 'Karte aller Orte'}></div>
+<div class:list={['orte-karte', { gross }]}>
+  {filter && (
+    <div class="orte-filter" role="group" aria-label={en ? 'Show on map' : 'Auf der Karte zeigen'}>
+      {Object.entries(kats).map(([k, v]: any) => (
+        <button type="button" data-kat={k} aria-pressed="true"><span style={`background:${v.farbe}`}></span>{v.name} <small>{punkte.filter((p) => p.kat === k).length}</small></button>
+      ))}
+    </div>
+  )}
+  <div class="orte-karte-map" data-punkte={JSON.stringify(punkte)} data-kats={JSON.stringify(kats)} data-dorf={dorfName} data-dorfgeo={JSON.stringify(site.dorf.geo)} role="region" aria-label={en ? 'Map of places' : 'Karte der Orte'}></div>
   {liste && <>
-  <ul class="orte-legende">
-    {Object.entries(kats).map(([k, v]: any) => <li><span style={`background:${v.farbe}`}></span>{v.name}</li>)}
-  </ul>
+  {!filter && (
+    <ul class="orte-legende">
+      {Object.entries(kats).map(([k, v]: any) => <li><span style={`background:${v.farbe}`}></span>{v.name}</li>)}
+    </ul>
+  )}
   <div class="orte-liste">
     {Object.entries(kats).map(([k, v]: any) => (
-      <div><h3><span style={`background:${v.farbe}`}></span>{v.name}</h3>
+      <div data-kat={k}><h3><span style={`background:${v.farbe}`}></span>{v.name}</h3>
         <ul>{punkte.filter((p) => p.kat === k).map((p) => <li><a href={p.href}>{p.name}</a></li>)}</ul></div>
     ))}
   </div>
@@ -52,11 +71,13 @@ const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: 
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
-  const DORF: [number, number] = [53.6005, 11.5025];
   document.querySelectorAll<HTMLElement>('.orte-karte-map').forEach((el) => {
     const punkte = JSON.parse(el.dataset.punkte || '[]');
     const kats = JSON.parse(el.dataset.kats || '{}');
-    const map = L.map(el, { scrollWheelZoom: true, touchZoom: true, doubleClickZoom: true });
+    const DORF = JSON.parse(el.dataset.dorfgeo || '[0,0]') as [number, number];
+    // Kleine Karten in Seiten: Mausrad scrollt die Seite, nicht die Karte. Die große Kartenseite zoomt mit dem Rad.
+    const gross = !!el.closest('.orte-karte.gross');
+    const map = L.map(el, { scrollWheelZoom: gross, touchZoom: true, doubleClickZoom: true });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
     L.circleMarker(DORF, { radius: 12, color: '#1f5130', weight: 3, fillColor: '#fff', fillOpacity: 1 })
       .bindTooltip(el.dataset.dorf || '', { permanent: true, direction: 'top', offset: [0, -10], className: 'orte-dorf' }).addTo(map);
@@ -69,15 +90,27 @@ const kats = Object.fromEntries(Object.entries(KAT).map(([k, v]) => [k, { name: 
       if (p.kurz) { const t = document.createElement('div'); t.className = 'orte-kurz'; t.textContent = p.kurz.length > 110 ? p.kurz.slice(0, 107) + '…' : p.kurz; box.append(t); }
       return box;
     };
+    const ebenen: Record<string, L.LayerGroup> = {};
     const nah: [number, number][] = [DORF];
     for (const p of punkte) {
       const k = kats[p.kat];
-      // Klick führt direkt auf die Seite bzw. Kachel; der Name erscheint beim Darüberfahren.
+      if (!k) continue;
+      ebenen[p.kat] ??= L.layerGroup().addTo(map);
       L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 2, fillColor: k.farbe, fillOpacity: 0.95 })
-        .bindTooltip(tip(p, k.name), { direction: 'top', className: 'orte-tip' }).on('click', () => { location.href = p.href; }).addTo(map);
-      // Start: alle Orte im Bild, auch Schweriner Schloss, Basthorst und WINSTONgolf.
+        .bindTooltip(tip(p, k.name), { direction: 'top', className: 'orte-tip' }).on('click', () => { location.href = p.href; }).addTo(ebenen[p.kat]);
       nah.push([p.lat, p.lon]);
     }
     map.fitBounds(nah, { padding: [28, 28], maxZoom: 15 });
+    // Filter-Knöpfe (große Karte): Ebene ein/aus, Liste darunter passt sich an.
+    const box = el.closest('.orte-karte')!;
+    box.querySelectorAll<HTMLButtonElement>('.orte-filter button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.kat!;
+        const an = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(an));
+        if (an) ebenen[k]?.addTo(map); else ebenen[k]?.remove();
+        box.querySelectorAll<HTMLElement>(`.orte-liste [data-kat="${k}"]`).forEach((d) => { d.hidden = !an; });
+      });
+    });
   });
 </script>

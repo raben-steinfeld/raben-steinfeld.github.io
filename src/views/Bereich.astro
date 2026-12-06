@@ -6,8 +6,8 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Ort from '../components/Ort.astro';
 import { getCollection } from 'astro:content';
-import { bereich, foto } from '../data/site';
-import { url, other, tx, ui, type Lang, type Pfad } from '../i18n';
+import { bereich, foto, site } from '../data/site';
+import { url, other, tx, ui, karteUrl, type Lang, type Pfad } from '../i18n';
 import { seitenPaare } from '../data/paare';
 
 interface Props { lang: Lang; slug: Pfad }
@@ -37,7 +37,7 @@ const seiten = (await getCollection('seiten', (s) => s.data.bereich === slug && 
 // Anreise steht auf „Zu Gast“ als breites Kartenbanner mit Routen-Knöpfen, nicht als Kachel.
 const anreise = slug === 'zu-gast' ? seiten.find((s) => s.id === 'anreise') : undefined;
 const kacheln = seiten.filter((s) => s !== anreise);
-const ziel = '53.5991,11.5009';
+const ziel = site.dorf.geo.join(',');
 const A = {
   de: { eyebrow: 'Karte & Route', route: 'Route mit Google Maps', apple: 'Apple Karten', more: 'Alle Orte mit Links, Bus, Rad, Parken →', alt: 'Karte: Raben Steinfeld südöstlich von Schwerin', credit: 'Karte: © OpenStreetMap-Mitwirkende' },
   en: { eyebrow: 'Map & directions', route: 'Directions in Google Maps', apple: 'Apple Maps', more: 'All places with links, bus, bike, parking →', alt: 'Map: Raben Steinfeld south-east of Schwerin', credit: 'Map: © OpenStreetMap contributors' },
@@ -54,7 +54,7 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
   <div class="wrap section">
     {anreise && (
       <section class="anreise">
-        <div class="anreise-map"><OrteKarte lang={lang} liste={false} /></div>
+        <div class="anreise-map"><OrteKarte lang={lang} liste={false} nur={['gastronomie', 'unterkunft']} /></div>
         <div class="anreise-text">
           <span class="eyebrow">{A.eyebrow}</span>
           <h2>{anreise.title}</h2>
@@ -63,6 +63,7 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
             <a class="primary" href={`https://www.google.com/maps/dir/?api=1&destination=${ziel}`}>{A.route}</a>
             <a href={`https://maps.apple.com/?daddr=${ziel}`}>{A.apple}</a>
             <a href={anreise.href}>{A.more}</a>
+            <a href={karteUrl(lang)}>{ui[lang].mapAll}</a>
           </div>
           <a class="map-credit" href="https://www.openstreetmap.org/copyright">{A.credit}</a>
         </div>
@@ -71,6 +72,13 @@ const ofTyp = (typ: string) => orte.filter((o) => o.data.typ === typ)
     <div class="grid">
       {kacheln.map((s) => <Card lang={lang} href={s.href} title={s.title} text={s.teaser} bild={s.bild} icon={b.icon} status={s.status} />)}
     </div>
+    {slug === 'entdecken' && (
+      <section class="karte-teaser">
+        <h2>{ui[lang].map}</h2>
+        <OrteKarte lang={lang} liste={false} nur={['entdecken', 'ausflug']} />
+        <a class="mehr" href={karteUrl(lang)}>{ui[lang].mapAll}</a>
+      </section>
+    )}
 
     {vereine.length > 0 && (
       <>

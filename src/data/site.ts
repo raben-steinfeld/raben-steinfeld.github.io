@@ -12,6 +12,8 @@ export const site = {
   claim: 'Am Schweriner See',
   url: 'https://www.raben-steinfeld.de',
   description: 'Das Dorf Raben Steinfeld am Schweriner See: Aktuelles, Termine, Vereine, Sehenswertes und Gemeinde.',
+  // Ortsmitte für Karten (weißer Punkt mit Namen) und Routenlinks.
+  dorf: { name: 'Raben Steinfeld', geo: [53.6005, 11.5025] as [number, number] },
   amt: { name: 'Amt Crivitz', url: 'https://www.amt-crivitz.de' },
 };
 
