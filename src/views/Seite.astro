@@ -59,11 +59,11 @@ const weiterH = lang === 'en' ? 'Read on' : 'Weiterlesen';
 <Base lang={lang} alt={alt} title={entry.data.title} description={entry.data.teaser} current={b.slug} noindex={de.data.versteckt}>
   {bild
     ? <section class="hero small hasbg"><Bild p={bild} sizes="100vw" prio />
-        <div class="wrap"><div class="eyebrow"><a href={bereichHref} style="color:inherit">{b[lang].label}</a></div><h1>{entry.data.title}</h1><p>{entry.data.teaser}</p></div>
+        <div class="wrap"><div class="eyebrow crumbs"><a class="backnav" href={bereichHref} data-back><span class="arw" aria-hidden="true">←</span> {lang === 'en' ? 'back' : 'zurück'}</a><span class="sep">·</span><a href={bereichHref}>{b[lang].label}</a></div><h1>{entry.data.title}</h1><p>{entry.data.teaser}</p></div>
         {de.data.bildnachweis && <a class="hero-credit" href={de.data.bildlink} rel="noopener">{lang === 'en' ? 'Photo' : 'Foto'}: {de.data.bildnachweis}</a>}
       </section>
     : <div class="wrap" style="padding-top:2.5rem">
-        <div class="eyebrow"><a href={bereichHref} style="color:inherit">{b[lang].label}</a></div>
+        <div class="eyebrow crumbs"><a class="backnav" href={bereichHref} data-back><span class="arw" aria-hidden="true">←</span> {lang === 'en' ? 'back' : 'zurück'}</a><span class="sep">·</span><a href={bereichHref}>{b[lang].label}</a></div>
         <h1>{entry.data.title}</h1><p class="lead">{entry.data.teaser}</p>
       </div>}
   <div class={`wrap section${historisch ? ' historisch' : ''}`}>

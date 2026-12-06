@@ -5,6 +5,7 @@ import '../styles/global.css';
 import { site, bereiche, service, matomo, indexable, bereich } from '../data/site';
 import { ui, url, home, other, type Lang, type Pfad } from '../i18n';
 import { seitenPaare } from '../data/paare';
+import { getCollection } from 'astro:content';
 
 // links=false für Seiten ohne feste Adresse (404): dann weder canonical noch hreflang.
 interface Props { title?: string; description?: string; current?: string; lang?: Lang; alt?: string; links?: boolean; noindex?: boolean }
@@ -21,6 +22,18 @@ const navOrder = ['entdecken', 'zu-gast', 'dorfleben', 'aktuelles', 'gewerbe'] a
 const tabs = ['entdecken', 'zu-gast', 'aktuelles'] as Pfad[];
 const serviceAktiv = current === 'buergerinfo';
 const { deZuEn } = await seitenPaare();
+// Unterseiten je Bereich für die Ausklapp-Menüs (wie bei der Wintereule: alles mit einem Blick erreichbar).
+const alleSeiten = (await getCollection('seiten')).filter((x) => !x.data.versteckt);
+const enSeitenNav = await getCollection('seitenEn');
+const unterseiten = (slug: string) => alleSeiten
+  .filter((x) => x.data.bereich === slug)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((x) => {
+    if (lang === 'de') return { href: url('de', slug as Pfad, x.id), title: x.data.title };
+    const e = enSeitenNav.find((y) => y.id === deZuEn.get(x.id));
+    return e && { href: url('en', slug as Pfad, e.id), title: e.data.title };
+  })
+  .filter(Boolean) as { href: string; title: string }[];
 const svcHref = (x: (typeof service)[number]) =>
   lang === 'en' ? url('en', x.bereich, deZuEn.get(x.seite)) : url('de', x.bereich, x.seite);
 const label = (slug: string) => bereich(slug)[lang].label;
@@ -100,9 +113,20 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
         <span><b>{site.name}</b><small>{t.claim}</small></span>
       </a>
       <nav class="mainnav" aria-label={t.mainNav}>
-        {navOrder.map((slug) => (
-          <a href={url(lang, slug)} aria-current={current === slug ? 'page' : undefined}>{label(slug)}</a>
-        ))}
+        {navOrder.map((slug) => {
+          const sub = unterseiten(slug);
+          return (
+            <div class:list={['nav-item', { 'has-sub': sub.length > 0 }]}>
+              <a href={url(lang, slug)} aria-current={current === slug ? 'page' : undefined}>{label(slug)}</a>
+              {sub.length > 0 && (
+                <div class="nav-dd">
+                  <a class="dd-all" href={url(lang, slug)}>{label(slug)} <span>· {lang === 'en' ? 'overview' : 'Übersicht'}</span></a>
+                  {sub.map((x, i) => <a href={x.href}><span class="n">{String(i + 1).padStart(2, '0')}</span>{x.title}</a>)}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </nav>
       <details class="svc">
         <summary aria-current={serviceAktiv ? 'page' : undefined}>{t.service}</summary>
@@ -175,6 +199,38 @@ const notrufHref = svcHref(service.find((x) => x.seite === 'notrufe')!);
       if (!document.documentElement.classList.contains('reveal')) return;
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('main > section:not(.hero), .feature, .mosaic').forEach((el) => io.observe(el));
+    })();
+  </script>
+  <script is:inline>
+    // Navigation wie bei der Wintereule: „zurück“ führt an die vorige Stelle (nicht nach oben),
+    // die Scroll-Position wird beim Zurückgehen wiederhergestellt; Menüs per Klick auf Touchgeräten.
+    (function () {
+      var KEY = 'rs-scroll:' + location.pathname;
+      var save = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} };
+      var nav = performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'back_forward') {
+        var y = null; try { y = sessionStorage.getItem(KEY); } catch (e) {}
+        if (y !== null) { var yy = parseInt(y, 10); window.scrollTo(0, yy); addEventListener('load', function () { window.scrollTo(0, yy); }); }
+      }
+      addEventListener('pagehide', save);
+      var t; addEventListener('scroll', function () { if (t) return; t = setTimeout(function () { save(); t = null; }, 200); }, { passive: true });
+      document.querySelectorAll('[data-back]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var vonHier = document.referrer && document.referrer.indexOf(location.origin + '/') === 0;
+          if (vonHier && history.length > 1) { e.preventDefault(); history.back(); }
+        });
+      });
+      // Ausklapp-Menüs: auf Geräten ohne Maus öffnet der erste Tipp das Menü, der zweite folgt dem Link.
+      if (!matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.nav-item.has-sub > a').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var it = a.parentNode;
+            if (!it.classList.contains('open')) { e.preventDefault(); document.querySelectorAll('.nav-item.open').forEach(function (o) { o.classList.remove('open'); }); it.classList.add('open'); }
+          });
+        });
+        document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item.open').forEach(function (o) { o.classList.remove('open'); }); });
+      }
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.nav-item.open').forEach(function (o) { o.classList.remove('open'); }); });
     })();
   </script>
 </body>
