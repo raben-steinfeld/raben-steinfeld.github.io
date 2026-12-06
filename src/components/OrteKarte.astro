@@ -77,7 +77,8 @@ const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
     const DORF = JSON.parse(el.dataset.dorfgeo || '[0,0]') as [number, number];
     // Kleine Karten in Seiten: Mausrad scrollt die Seite, nicht die Karte. Die große Kartenseite zoomt mit dem Rad.
     const gross = !!el.closest('.orte-karte.gross');
-    const map = L.map(el, { scrollWheelZoom: gross, touchZoom: true, doubleClickZoom: true });
+    // Doppelklick bzw. Doppeltipp setzt auf die Startansicht zurück (statt hineinzuzoomen); zoomen per Finger, +/− oder Mausrad.
+    const map = L.map(el, { scrollWheelZoom: gross, touchZoom: true, doubleClickZoom: false, maxBoundsViscosity: 1.0 });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
     L.circleMarker(DORF, { radius: 12, color: '#1f5130', weight: 3, fillColor: '#fff', fillOpacity: 1 })
       .bindTooltip(el.dataset.dorf || '', { permanent: true, direction: 'top', offset: [0, -10], className: 'orte-dorf' }).addTo(map);
@@ -121,5 +122,24 @@ const dorfName = `${site.dorf.name} (${en ? 'village centre' : 'Ortsmitte'})`;
       const sicht = punkte.filter((p) => wahl.includes(p.kat)).map((p) => [p.lat, p.lon] as [number, number]);
       if (sicht.length) map.fitBounds(sicht, { padding: [28, 28], maxZoom: 15 });
     }
+    // Startansicht merken; die Karte darf nicht wegrutschen: Grenzen um alle Orte, höchstens eine Stufe weiter heraus als der Start.
+    const startMitte = map.getCenter(), startZoom = map.getZoom();
+    map.setMaxBounds(L.latLngBounds(nah).pad(0.5));
+    map.setMinZoom(Math.max(startZoom - 1, 8));
+    const zurueck = () => map.setView(startMitte, startZoom, { animate: true });
+    map.on('dblclick', zurueck);
+    const en = document.documentElement.lang === 'en';
+    const Knopf = L.Control.extend({
+      onAdd() {
+        const b = L.DomUtil.create('button', 'orte-reset');
+        b.type = 'button';
+        b.textContent = '⌂';
+        b.title = b.ariaLabel = en ? 'Back to overview (or double-tap the map)' : 'Zurück zur Übersicht (oder Doppeltipp auf die Karte)';
+        L.DomEvent.disableClickPropagation(b);
+        L.DomEvent.on(b, 'click', zurueck);
+        return b;
+      },
+    });
+    new Knopf({ position: 'topleft' }).addTo(map);
   });
 </script>

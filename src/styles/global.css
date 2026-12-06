@@ -456,3 +456,12 @@ img.bg[fetchpriority="high"] { opacity: 1; transition: none; }
 .karte-link-text span { color: var(--muted); font-size: .92rem; }
 .karte-link-go { margin-left: auto; font-weight: 600; color: var(--wald); white-space: nowrap; }
 @media (max-width: 640px) { .karte-link { flex-wrap: wrap; } .karte-link-go { margin-left: 4rem; } }
+
+/* Zum Inhalt springen: nur bei Tastaturfokus sichtbar */
+.skip { position: absolute; left: .75rem; top: -4rem; z-index: 2000; background: #fff; color: var(--wald); padding: .6rem 1rem; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.2); text-decoration: none; }
+.skip:focus { top: .75rem; }
+main:focus { outline: none; }
+
+/* Karte: Knopf zurück zur Übersicht, unter den Zoom-Knöpfen */
+.orte-reset { width: 34px; height: 34px; border: 2px solid rgba(0,0,0,.2); border-radius: 4px; background: #fff; font-size: 18px; line-height: 1; cursor: pointer; color: var(--wald); }
+.orte-reset:hover { background: #f4f4f4; }
